@@ -1,0 +1,73 @@
+# Alien Ice Cocktails — plataforma de pedidos
+
+Web de pedidos (domicilio, recoger, mesa por QR) + panel de barra (KDS) para Alien Ice Cocktails, Niquía (Bello, Antioquia). Plan aprobado: `~/.claude/plans/sequential-purring-pie.md`.
+
+## Stack
+
+- Next.js 16 (App Router, Turbopack) · React 19 · TypeScript `strict`
+- Tailwind CSS v4 (tokens en `src/app/globals.css`) · shadcn/ui (Radix)
+- 3D: three + @react-three/fiber + drei (carga diferida, tiers de calidad)
+- Supabase: Postgres + Auth + Realtime Broadcast + Storage. **Sin Docker**: no usar `supabase start`; se trabaja contra proyectos cloud `dev` y `prod`.
+- Zod v4 · Zustand (carrito) · Vitest · Playwright
+- Deploy: Vercel. Gestor de paquetes: **npm**.
+
+## Comandos (PowerShell)
+
+```powershell
+npm run dev          # servidor local en http://localhost:3000
+npm run build        # build de producción
+npm run lint         # ESLint (sin warnings)
+npm run typecheck    # tsc --noEmit
+npm test             # Vitest (dominio)
+npm run test:e2e     # Playwright
+npm run format       # Prettier
+npx supabase db push --db-url $env:SUPABASE_DB_URL   # aplica migraciones
+```
+
+## Estructura
+
+```
+src/app/        rutas delgadas: validan con Zod y llaman servicios de dominio
+src/domains/    lógica de negocio por dominio
+  <dominio>/*.logic.ts    puro, sin I/O, con tests *.test.ts al lado
+  <dominio>/*.schema.ts   Zod compartido cliente/servidor
+  <dominio>/*.service.ts  server-only (import "server-only")
+  <dominio>/*.repo.ts     acceso a Supabase
+src/features/   composiciones de UI cliente (configurador, carrito, checkout, kds)
+src/three/      escena 3D (Cup, Liquid, Toppings, Ufo, Starfield, calidad)
+src/ui/         sistema de diseño
+src/lib/        utilidades transversales (env, money, time, supabase)
+supabase/migrations/  SQL versionado · supabase/seed.sql  carta real
+```
+
+## Convenciones
+
+- Dinero: enteros COP (`COP` en `src/lib/money.ts`), mostrar con `formatCOP` → `$12.000`.
+- Tiempo: siempre `America/Bogota` vía `toLocalClock` (`src/lib/time.ts`). Bogotá no tiene horario de verano.
+- Precios, promos, envío, horario y disponibilidad **solo** se calculan en servidor con `quoteOrder` (`src/domains/ordering/order-totals.logic.ts`). El cliente nunca envía precios.
+- Estados del pedido: `src/domains/ordering/order-status.logic.ts` es la única fuente de transiciones válidas.
+- Nada de lógica de negocio en `ui/` ni `features/`. Sin `any`, sin código muerto.
+- Textos en español de Colombia, tono cercano/paisa con humor espacial, sin exagerar.
+- Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`…), pequeños.
+- Secretos solo en `.env.local`; documentar toda variable nueva en `.env.example` y en `src/lib/env.ts`.
+
+## Marca
+
+- Colores (medidos del logo): `void #000A14`, `void-2 #00140A`, `carbon #2A2A2A` (carta), `neon #00E600`, `alien #32DC6E`, `jungle #00C850`, `lilac #E8A6E6`, `white #FAFAFA`.
+- Contraste: texto sobre neón siempre oscuro (blanco sobre neón no cumple AA).
+- Tipografía: Unbounded (display), Kaushan Script (acento), Manrope (texto). Self-hosted con `next/font`.
+
+## Decisiones
+
+- Pago al lanzar: efectivo/contraentrega + Nequi/Daviplata con comprobante. Pasarela (Wompi) entra como un `PaymentProvider` más.
+- Granizado: 3 toppings gratis, extra $1.000 c/u (configurable); jeringa de shot $2.000.
+- 2x1 miércoles: por cada 2 granizados, el de menor precio base sale gratis; extras se cobran.
+- Barra: tablet vinculada (usuario Supabase tipo device) + PIN de 4 dígitos por empleado. Admin con correo.
+- Vapers fuera de la web; nargila solo en mesa.
+- QR de mesa: token HMAC con versión (rotar versión invalida QR impresos).
+- Rate limiting en Postgres (`hit_rate_limit`), no en memoria.
+- Datos marcados `EJEMPLO` en `supabase/seed.sql` (horarios, zonas, toppings, cuentas) están pendientes de confirmar con el negocio.
+
+## Next.js 16
+
+Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentación de referencia está en `node_modules/next/dist/docs/`. Cache Components y Partial Prefetching están activos (`next.config.ts`).
