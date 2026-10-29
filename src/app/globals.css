@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/*
+ * Tokens de marca Alien Ice Cocktails (medidos del logo y la carta).
+ * La marca es nocturna: no hay tema claro.
+ */
+@theme {
+  --color-void: #000a14;
+  --color-void-2: #00140a;
+  --color-carbon: #2a2a2a;
+  --color-surface: #0b1712;
+  --color-surface-2: #12221a;
+  --color-line: #1f3a2b;
+  --color-neon: #00e600;
+  --color-alien: #32dc6e;
+  --color-jungle: #00c850;
+  --color-lilac: #e8a6e6;
+  --color-ink: #fafafa;
+  /* Texto secundario: ≥ 7:1 sobre void. */
+  --color-ink-muted: #b8c7bf;
+  --color-danger: #ff5c7a;
+  --color-warn: #ffc83d;
+
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-kaushan), cursive;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-neon: 0 0 0 1px rgb(0 230 0 / 0.35), 0 0 24px rgb(0 230 0 / 0.25);
+  --radius-card: 1.25rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Foco visible y consistente en toda la app. */
+:focus-visible {
+  outline: 3px solid var(--color-neon);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
