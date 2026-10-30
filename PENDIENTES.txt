@@ -1,0 +1,79 @@
+ALIEN ICE COCKTAILS — PENDIENTES
+Actualizado: 30 de octubre de 2026
+Se mantiene al día en cada fase. [ ] = pendiente · [x] = resuelto
+
+═══════════════════════════════════════════════════════════════
+1. DATOS DEL NEGOCIO POR CONFIRMAR (los cambia el dueño desde el panel cuando exista)
+═══════════════════════════════════════════════════════════════
+[ ] Horario real de atención (hoy es de ejemplo: lun–jue y dom 4 p. m.–12 a. m., vie–sáb hasta 3 a. m.)
+[ ] Zonas de domicilio reales, barrios que cubre cada una, costo de envío y pedido mínimo
+    (hoy son de ejemplo: Niquía, Bello Centro, Cabañas, Hermosa Provincia, Copacabana)
+[ ] Lista real de toppings y precio del topping extra (hoy: 7 toppings de ejemplo, extra $1.000)
+[ ] Licor de la jeringa de shot (hoy: "Jeringa de shot", $2.000)
+[ ] Nombre real del "Sabor del mes" (sin licor)
+[ ] Números y titular de las cuentas Nequi y Daviplata (hoy usan el número del WhatsApp)
+[ ] Número real de mesas (hoy hay 15)
+[ ] Tiempo promedio de preparación (hoy 15 min, se usa para la hora estimada de recogida)
+[ ] Dominio propio (ej. alienicecocktails.com); mientras tanto se usa el de Vercel
+[ ] Confirmar la regla del 2x1 de los miércoles: hoy "por cada 2 granizados, el de menor precio
+    base sale gratis; toppings extra y jeringas se cobran; aplica en domicilio, recoger y mesa"
+[ ] Más fotos/videos del producto y del local (mejoran mucho la web)
+[ ] El producto "Quate" aparece así en la carta; confirmar si es "Quatro"
+
+═══════════════════════════════════════════════════════════════
+2. CUENTAS Y CLAVES PARA PRODUCCIÓN (las crea el dueño; Claude guía el paso a paso)
+═══════════════════════════════════════════════════════════════
+[x] Proyecto Supabase de desarrollo (alien-dev)
+[ ] Proyecto Supabase de producción (alien-prod) + aplicar migraciones y seed
+[ ] Cuenta de Vercel y conexión del repositorio (idealmente subirlo a GitHub privado)
+[ ] Cuenta de Cloudflare Turnstile y claves reales (hoy se usan claves de prueba que siempre aprueban)
+[ ] Secretos de producción nuevos (TABLE_TOKEN_SECRET, STAFF_SESSION_SECRET, IP_HASH_SALT)
+    — distintos a los de desarrollo; al cambiar TABLE_TOKEN_SECRET hay que reimprimir los QR
+[ ] Primer usuario administrador del panel: el dueño lo crea con
+    $env:ADMIN_PASSWORD="su-clave"; npm run admin:create -- correo@ejemplo.com "Nombre"
+
+═══════════════════════════════════════════════════════════════
+3. PENDIENTES TÉCNICOS
+═══════════════════════════════════════════════════════════════
+Rendimiento / 3D
+[ ] Medir Lighthouse móvil con PageSpeed Insights sobre el deploy de Vercel (meta ≥ 90 en las 4).
+    En este PC no es confiable (CPU ~7 veces más lenta que un PC normal).
+[ ] Probar el 3D en un celular real de gama media (meta ~60 fps) y en un iPhone (giroscopio)
+[ ] Volver a correr `npm run render:cups` cada vez que se agregue un sabor con color nuevo
+
+Pedidos
+[ ] Prueba E2E del límite de pedidos (rate limit) con el flujo completo
+[ ] Prueba E2E de "fuera de horario no deja pedir" (hoy cubierto solo con tests unitarios)
+[ ] Content Security Policy (CSP) y cabeceras de seguridad (HSTS, frame-ancestors) — Fase 6
+[ ] Política de retención: borrar/anonimizar datos de pedidos de más de 1 año (Ley 1581)
+
+Panel
+[ ] Tras marcar algo agotado, la primera visita a la carta puede mostrarlo disponible (la página
+    se regenera en esa visita). No es riesgo: el servidor rechaza el pedido con mensaje claro.
+[ ] Historial de pedidos con búsqueda en el panel (hoy: resumen del día + tablero en vivo)
+[ ] Editar categorías (nombre/orden) desde el panel; hoy solo productos, tamaños y opciones
+[ ] Subir fotos de productos desde el panel (hoy se usan los renders del vaso e íconos)
+[ ] Recuperar contraseña del admin por correo (hoy se cambia con npm run admin:create)
+
+Diseño
+[ ] El alien y la nave están hechos por código; si se contrata un diseñador 3D se pueden
+    reemplazar por modelos esculpidos (.glb) sin cambiar el resto de la página
+
+═══════════════════════════════════════════════════════════════
+4. FASES
+═══════════════════════════════════════════════════════════════
+[x] F1 Fundaciones
+[x] F2 Diseño y sitio público
+[x] F3 3D (rehecho: vaso real, alien piloto, nave, vasos 3D en tarjetas)
+[x] F4 Pedido completo (checkout, pagos, QR de mesa, seguimiento en vivo, anti-spam)
+[x] F5 Panel (barra en tablet, agotados, menú, horarios, zonas, mesas y QR, personal)
+[ ] F6 Reportes, revisión final, publicación en Vercel, README, manual del personal
+
+═══════════════════════════════════════════════════════════════
+5. MEJORAS FUTURAS (después del lanzamiento)
+═══════════════════════════════════════════════════════════════
+[ ] Pasarela de pago en línea (Wompi): la arquitectura ya está lista (PaymentProvider)
+[ ] Programa de puntos "Comunidad Alien"
+[ ] Promociones configurables más allá del 2x1 (combos, cupones, happy hour)
+[ ] Impresora térmica para comandas
+[ ] Mapa de cobertura de domicilios (en vez de lista de barrios)

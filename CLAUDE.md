@@ -90,3 +90,14 @@ Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentaci�
 - Next guarda páginas ocultas con React Activity: el canvas oculto no renderiza y el heap se mantiene estable (probado con 20 montajes). No forzar `forceContextLoss` a mano.
 - Renders por sabor: `npm run render:cups` (con `npm run dev` en otro puerto, `RENDER_BASE_URL`) fotografía el vaso 3D por cada color de la BD → `public/cups/<hex>.webp` + `src/three/cup-renders.json`. Volver a correrlo al agregar sabores.
 - Toppings: física simple propia (gravedad + rebote sobre el domo), un `InstancedMesh` por forma. Sin motor de física.
+
+## Panel y barra (F5)
+- Rutas: `/panel/ingresar` (admin, correo+contraseña) · `/panel/*` (grupo `(admin)`, layout con `requireAdmin`) · `/barra` (entrada: PIN o vincular) · `/barra/vincular` · `/barra/pedidos` (KDS).
+- Autorización SIEMPRE en servidor: cada función exportada de `domains/admin/*.service.ts` y `kitchen.service.ts` empieza con `requireAdmin()` o `requireOperator()`. Mantenerlo así.
+- Tablet = usuario de Supabase Auth registrado en `devices`; personal = PIN argon2 en `staff_members` + cookie firmada `alien_staff` (12 h). 5 PIN errados → bloqueo 15 min.
+- `src/proxy.ts` (antes "middleware") solo refresca la sesión de Supabase en /panel y /barra.
+- Las verificaciones de sesión llaman `connection()`: supabase-js mira la hora y Next 16 exige marcar esas lecturas como por-petición.
+- Realtime: la barra escucha el canal privado `kitchen` (RLS en `realtime.messages`); el cliente escucha `order:<token>` (público, token de 128 bits).
+- Mutaciones del menú/agotados: `updateTag(CATALOG_TAG)`; de operación: `updateTag(STORE_TAG)`. La primera visita tras el cambio puede ver la versión anterior (el servidor revalida al pedir).
+- Primer admin: `npm run admin:create -- correo "Nombre"` (con `$env:ADMIN_PASSWORD`).
+- E2E usan `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` de `.env.local` (admin de prueba en la BD de desarrollo) y limpian lo que crean.
