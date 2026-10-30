@@ -4,7 +4,7 @@ import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import { MathUtils, type Group } from "three";
-import { Cup } from "./cup";
+import { Cup, type ToppingPiece } from "./cup";
 import type { QualityTier } from "./quality";
 import { Starfield } from "./starfield";
 import { Beam, Ufo } from "./ufo";
@@ -14,8 +14,26 @@ export interface HeroSceneProps {
   tier: Exclude<QualityTier, 0>;
   /** false pausa el render (contenedor fuera de pantalla). */
   active: boolean;
+  /** false: escena quieta (prefers-reduced-motion). */
+  motion: boolean;
   onReady: () => void;
 }
+
+// Perlas rojas y verdes con gomitas, como en la foto del producto.
+const HERO_TOPPINGS: ToppingPiece[] = [
+  ...Array.from({ length: 9 }, (_, i) => ({
+    key: `r${i}`,
+    color: "#d0142c",
+    shape: "pearl" as const,
+  })),
+  ...Array.from({ length: 9 }, (_, i) => ({
+    key: `g${i}`,
+    color: "#6fe03a",
+    shape: "pearl" as const,
+  })),
+  { key: "o1", color: "#ff8a1f", shape: "gummy" },
+  { key: "o2", color: "#ffd21f", shape: "gummy" },
+];
 
 /** Inclinación objetivo, de -1 a 1, según el mouse o el giroscopio. */
 function useTilt() {
@@ -40,49 +58,49 @@ function useTilt() {
   return tilt;
 }
 
-function Rig({ color }: { color: string }) {
+function Rig({ color, motion }: { color: string; motion: boolean }) {
   const cup = useRef<Group>(null);
   const rig = useRef<Group>(null);
   const tilt = useTilt();
 
   useFrame(({ clock }, delta) => {
-    const t = clock.elapsedTime;
     const c = cup.current;
-    if (c) {
-      c.rotation.y = t * 0.45;
+    if (c && motion) {
+      const t = clock.elapsedTime;
+      c.rotation.y = 0.5 + t * 0.4;
       c.position.y = Math.sin(t * 1.1) * 0.08;
-      c.rotation.z = Math.sin(t * 0.7) * 0.05;
+      c.rotation.z = Math.sin(t * 0.7) * 0.04;
     }
     const r = rig.current;
+    // La inclinación responde a la persona (mouse/giroscopio): se permite también sin movimiento.
     if (r) {
       r.rotation.y = MathUtils.damp(r.rotation.y, tilt.current.x * 0.25, 3, delta);
-      r.rotation.x = MathUtils.damp(r.rotation.x, tilt.current.y * 0.12, 3, delta);
+      r.rotation.x = MathUtils.damp(r.rotation.x, tilt.current.y * 0.1, 3, delta);
     }
   });
 
   return (
     <group ref={rig}>
-      <Ufo position={[0, 2.9, 0]} />
-      <Beam top={2.8} bottom={-0.25} />
-      <group position={[0, 0, 0]}>
-        <Cup color={color} groupRef={cup} />
+      <Ufo position={[0, 3.05, 0]} motion={motion} />
+      <Beam top={2.95} bottom={-0.25} motion={motion} />
+      <group rotation={[0, 0.5, 0]}>
+        <Cup color={color} groupRef={cup} toppings={HERO_TOPPINGS} syringes={1} motion={motion} />
       </group>
     </group>
   );
 }
 
 /** Hero 3D: el ovni abduce el vaso de la marca. Se carga diferido (ver HeroVisual). */
-export default function HeroScene({ color, tier, active, onReady }: HeroSceneProps) {
+export default function HeroScene({ color, tier, active, motion, onReady }: HeroSceneProps) {
   const [dpr, setDpr] = useState(tier === 2 ? 1.75 : 1);
   return (
     <Canvas
       dpr={dpr}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0, 1.45, 6.6], fov: 38 }}
+      camera={{ position: [0, 2.7, 6.2], fov: 38 }}
       gl={{ antialias: tier === 2, powerPreference: "high-performance", alpha: true }}
       onCreated={({ camera }) => {
         camera.lookAt(0, 1.35, 0);
-        // Un cuadro después de crear el contexto la escena ya está pintada.
         requestAnimationFrame(onReady);
       }}
       aria-hidden="true"
@@ -91,12 +109,13 @@ export default function HeroScene({ color, tier, active, onReady }: HeroScenePro
         onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
         onIncline={() => setDpr((d) => Math.min(tier === 2 ? 1.75 : 1.25, d + 0.25))}
       />
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[2.5, 4, 3]} intensity={2.2} />
-      <pointLight position={[0, 2.3, 0.6]} color="#32dc6e" intensity={6} distance={5} />
-      <pointLight position={[-2, 0.5, 2]} color={color} intensity={4} distance={5} />
-      <Starfield count={tier === 2 ? 500 : 220} />
-      <Rig color={color} />
+      <hemisphereLight args={["#e9fff0", "#0a2a14", 0.9]} />
+      <directionalLight position={[2.5, 5, 3.5]} intensity={2.4} />
+      <pointLight position={[0, 2.6, 0.4]} color="#32dc6e" intensity={7} distance={5} />
+      <pointLight position={[-2.2, 0.8, 2]} color="#39ff6a" intensity={5} distance={6} />
+      <pointLight position={[2, 1.6, 1.5]} color={color} intensity={3} distance={5} />
+      <Starfield count={tier === 2 ? 500 : 220} motion={motion} />
+      <Rig color={color} motion={motion} />
     </Canvas>
   );
 }

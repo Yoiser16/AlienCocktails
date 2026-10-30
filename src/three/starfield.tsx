@@ -16,7 +16,7 @@ function seeded(seed: number) {
 }
 
 /** Estrellas en una cáscara esférica alrededor de la escena, girando muy lento. */
-export function Starfield({ count = 400 }: { count?: number }) {
+export function Starfield({ count = 400, motion = true }: { count?: number; motion?: boolean }) {
   const points = useRef<Points>(null);
   const geometry = useMemo(() => {
     const random = seeded(51);
@@ -36,7 +36,7 @@ export function Starfield({ count = 400 }: { count?: number }) {
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame((_, delta) => {
-    if (points.current) points.current.rotation.y += delta * 0.01;
+    if (points.current && motion) points.current.rotation.y += delta * 0.01;
   });
 
   return (

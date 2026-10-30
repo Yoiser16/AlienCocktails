@@ -15,6 +15,10 @@ describe("qualityTier", () => {
     expect(qualityTier(desktop)).toBe(2);
   });
 
+  it("movimiento reducido no apaga el 3D", () => {
+    expect(qualityTier({ ...desktop, reducedMotion: true })).toBe(2);
+  });
+
   it("celular: ligero", () => {
     expect(qualityTier({ ...desktop, coarsePointer: true, memoryGb: 4 })).toBe(1);
   });
@@ -24,7 +28,6 @@ describe("qualityTier", () => {
   });
 
   it.each<[string, Partial<DeviceSignals>]>([
-    ["movimiento reducido", { reducedMotion: true }],
     ["ahorro de datos", { saveData: true }],
     ["sin WebGL", { webgl: false }],
     ["2 GB de memoria", { memoryGb: 2 }],

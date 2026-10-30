@@ -10,6 +10,8 @@ interface SceneGate {
   load: boolean;
   /** Si el contenedor está en pantalla ahora (para pausar el render fuera de vista). */
   visible: boolean;
+  /** false si la persona prefiere menos movimiento: la escena se muestra quieta. */
+  motion: boolean;
 }
 
 /**
@@ -21,10 +23,13 @@ export function useSceneGate(ref: RefObject<HTMLElement | null>): SceneGate {
   const [idle, setIdle] = useState(false);
   const [visible, setVisible] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [motion, setMotion] = useState(true);
 
   useEffect(() => {
     const done = () => {
-      setTier(qualityTier(readDeviceSignals()));
+      const signals = readDeviceSignals();
+      setTier(qualityTier(signals));
+      setMotion(!signals.reducedMotion);
       setIdle(true);
     };
     if ("requestIdleCallback" in window) {
@@ -50,5 +55,5 @@ export function useSceneGate(ref: RefObject<HTMLElement | null>): SceneGate {
     return () => observer.disconnect();
   }, [ref]);
 
-  return { tier, load: idle && seen && tier !== null && tier > 0, visible };
+  return { tier, load: idle && seen && tier !== null && tier > 0, visible, motion };
 }

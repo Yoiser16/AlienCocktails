@@ -14,14 +14,14 @@ interface ConfiguratorVisualProps {
   /** Escala del vaso según el tamaño elegido. */
   scale: number;
   toppings: ToppingPiece[];
-  /** Cambia con cada elección para disparar el escaneo del vaso. */
-  scanKey: string;
+  /** Jeringas de shot elegidas (se ven clavadas en el vaso). */
+  syringes: number;
 }
 
 /** Vista del granizado: SVG al instante y el vaso 3D encima en equipos que lo soportan. */
-export function ConfiguratorVisual({ color, scale, toppings, scanKey }: ConfiguratorVisualProps) {
+export function ConfiguratorVisual({ color, scale, toppings, syringes }: ConfiguratorVisualProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const { tier, load, visible } = useSceneGate(ref);
+  const { tier, load, visible, motion } = useSceneGate(ref);
   const [ready, setReady] = useState(false);
 
   return (
@@ -51,9 +51,10 @@ export function ConfiguratorVisual({ color, scale, toppings, scanKey }: Configur
             color={color}
             scale={scale}
             toppings={toppings}
-            scanKey={scanKey}
+            syringes={syringes}
             tier={tier === 2 ? 2 : 1}
             active={visible}
+            motion={motion}
             onReady={() => setReady(true)}
           />
         </div>

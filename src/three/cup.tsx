@@ -2,8 +2,8 @@
 
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import type { CanvasTexture, Group, InstancedMesh, Mesh, MeshStandardMaterial } from "three";
 import {
+  BackSide,
   Color,
   DoubleSide,
   LatheGeometry,
@@ -12,44 +12,52 @@ import {
   Quaternion,
   Vector2,
   Vector3,
+  type CanvasTexture,
+  type Group,
+  type InstancedMesh,
+  type MeshStandardMaterial,
+  type Texture,
 } from "three";
-import { createLabelTexture } from "./label-texture";
+import { createFoamBumpTexture, createLabelTexture, createSlushTexture } from "./label-texture";
 
-// Medidas del vaso en unidades de escena (≈ 1 unidad = 10 cm).
-const BOTTOM_R = 0.42;
-const TOP_R = 0.56;
-const HEIGHT = 1.5;
-const DOME_R = 0.58;
-const DOME_H = 0.34;
-const LABEL = { from: 0.42, to: 1.08 };
+// Vaso de icopor de 16 oz (≈ 1 unidad = 10 cm).
+const BOTTOM_R = 0.4;
+const TOP_R = 0.57;
+const HEIGHT = 1.62;
+const WALL = 0.035;
+const LABEL = { from: 0.06, to: 1.3 };
+/** Nivel del granizado: casi a ras del borde, como en la foto. */
+const LIQUID_Y = HEIGHT - 0.09;
 
 const radiusAt = (y: number) => BOTTOM_R + ((TOP_R - BOTTOM_R) * y) / HEIGHT;
+const LIQUID_R = radiusAt(LIQUID_Y) - WALL;
 
-function cupGeometry() {
-  const profile = [
-    new Vector2(0, 0),
-    new Vector2(BOTTOM_R, 0),
-    new Vector2(TOP_R, HEIGHT),
-    new Vector2(TOP_R + 0.03, HEIGHT + 0.01),
-    new Vector2(TOP_R + 0.03, HEIGHT + 0.06),
-    new Vector2(TOP_R - 0.01, HEIGHT + 0.06),
-  ];
-  return new LatheGeometry(profile, 48);
+function lathe(points: [number, number][], segments = 64) {
+  return new LatheGeometry(
+    points.map(([r, y]) => new Vector2(r, y)),
+    segments,
+  );
 }
 
-function labelGeometry() {
-  const steps = 8;
-  const profile = Array.from({ length: steps + 1 }, (_, i) => {
-    const y = LABEL.from + ((LABEL.to - LABEL.from) * i) / steps;
-    return new Vector2(radiusAt(y) + 0.004, y);
-  });
-  return new LatheGeometry(profile, 48);
-}
-
-/** Altura de la superficie del domo de granizado a una distancia r del eje. */
-export function domeSurfaceY(r: number): number {
-  const t = Math.min(1, r / DOME_R);
-  return HEIGHT + 0.04 + DOME_H * Math.sqrt(1 - t * t);
+function cupGeometries() {
+  const outer = lathe([
+    [0, 0],
+    [BOTTOM_R - 0.02, 0],
+    [BOTTOM_R, 0.02],
+    [TOP_R, HEIGHT],
+  ]);
+  const inner = lathe([
+    [TOP_R - WALL, HEIGHT],
+    [BOTTOM_R - WALL, 0.05],
+  ]);
+  const steps = 10;
+  const label = lathe(
+    Array.from({ length: steps + 1 }, (_, i) => {
+      const y = LABEL.from + ((LABEL.to - LABEL.from) * i) / steps;
+      return [radiusAt(y) + 0.003, y] as [number, number];
+    }),
+  );
+  return { outer, inner, label };
 }
 
 export type ToppingShape = "pearl" | "gummy";
@@ -61,102 +69,142 @@ export interface ToppingPiece {
 }
 
 interface Particle {
-  key: string;
   pos: Vector3;
-  vel: Vector3;
-  spin: Vector3;
+  vel: number;
   rot: Vector3;
-  resting: boolean;
-  size: number;
+  spin: Vector3;
+  floating: boolean;
+  phase: number;
 }
 
-const GRAVITY = -6;
-const dummy = new Matrix4();
+const GRAVITY = -7;
+const MAX_PIECES = 30;
+const matrix = new Matrix4();
 const quat = new Quaternion();
+const qx = new Quaternion();
+const qy = new Quaternion();
+const posV = new Vector3();
 const scaleV = new Vector3();
-const spinX = new Quaternion();
-const spinY = new Quaternion();
 const AXIS_X = new Vector3(1, 0, 0);
 const AXIS_Y = new Vector3(0, 1, 0);
 
-function spawn(key: string, size: number, index: number): Particle {
-  // Ángulo determinista por índice para que no se amontonen.
-  const angle = index * 2.399 + Math.random() * 0.4;
-  const r = 0.08 + Math.random() * 0.34;
+/** Posición de reposo determinista (espiral de Fibonacci) para que no se amontonen. */
+function restSpot(index: number): [number, number] {
+  const r = LIQUID_R * 0.82 * Math.sqrt((index + 0.5) / MAX_PIECES);
+  const a = index * 2.39996;
+  return [Math.cos(a) * r, Math.sin(a) * r];
+}
+
+function spawn(index: number, falling: boolean): Particle {
+  const [x, z] = restSpot(index);
   return {
-    key,
-    pos: new Vector3(Math.cos(angle) * r, 3 + Math.random() * 0.8, Math.sin(angle) * r),
-    vel: new Vector3(0, -0.5 - Math.random(), 0),
-    spin: new Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6),
-    rot: new Vector3(),
-    resting: false,
-    size,
+    pos: new Vector3(x, falling ? LIQUID_Y + 1.6 + (index % 5) * 0.18 : LIQUID_Y, z),
+    vel: 0,
+    rot: new Vector3(index, index * 0.7, 0),
+    spin: new Vector3(3 + (index % 3), 2 + (index % 4), 0),
+    floating: !falling,
+    phase: index * 1.3,
   };
 }
 
-/** Toppings que caen dentro del vaso y se quedan sobre el domo. Un InstancedMesh por forma. */
-function Toppings({ pieces, shape }: { pieces: ToppingPiece[]; shape: ToppingShape }) {
+/** Toppings: caen dentro del vaso y quedan flotando en el granizado. Un InstancedMesh por forma. */
+function Toppings({
+  pieces,
+  shape,
+  motion,
+}: {
+  pieces: ToppingPiece[];
+  shape: ToppingShape;
+  motion: boolean;
+}) {
   const mesh = useRef<InstancedMesh>(null);
   const particles = useRef(new Map<string, Particle>());
-  const max = 24;
-  const size = shape === "pearl" ? 0.055 : 0.05;
+  const size = shape === "pearl" ? 0.05 : 0.045;
+  const offset = shape === "gummy" ? 13 : 0;
 
   useEffect(() => {
     const current = particles.current;
     const wanted = new Set(pieces.map((p) => p.key));
     for (const key of current.keys()) if (!wanted.has(key)) current.delete(key);
     pieces.forEach((p, i) => {
-      if (!current.has(p.key)) current.set(p.key, spawn(p.key, size, i));
+      if (!current.has(p.key)) current.set(p.key, spawn(i + offset, motion));
     });
     const m = mesh.current;
     if (!m) return;
     const color = new Color();
-    pieces.slice(0, max).forEach((p, i) => m.setColorAt(i, color.set(p.color)));
+    pieces.slice(0, MAX_PIECES).forEach((p, i) => m.setColorAt(i, color.set(p.color)));
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
-    m.count = Math.min(pieces.length, max);
-  }, [pieces, size]);
+    m.count = Math.min(pieces.length, MAX_PIECES);
+  }, [pieces, offset, motion]);
 
-  useFrame((_, rawDelta) => {
+  useFrame(({ clock }, rawDelta) => {
     const m = mesh.current;
     if (!m) return;
     const delta = Math.min(rawDelta, 1 / 30);
+    const t = clock.elapsedTime;
     let i = 0;
-    for (const piece of pieces.slice(0, max)) {
+    for (const piece of pieces.slice(0, MAX_PIECES)) {
       const p = particles.current.get(piece.key);
       if (!p) continue;
-      if (!p.resting) {
-        p.vel.y += GRAVITY * delta;
-        p.pos.addScaledVector(p.vel, delta);
+      if (!p.floating) {
+        p.vel += GRAVITY * delta;
+        p.pos.y += p.vel * delta;
         p.rot.addScaledVector(p.spin, delta);
-        const floor = domeSurfaceY(Math.hypot(p.pos.x, p.pos.z)) + p.size * 0.6;
-        if (p.pos.y <= floor) {
-          p.pos.y = floor;
-          if (Math.abs(p.vel.y) > 0.6) {
-            p.vel.y *= -0.32;
-            p.spin.multiplyScalar(0.5);
-          } else {
-            p.resting = true;
-          }
+        if (p.pos.y <= LIQUID_Y) {
+          p.pos.y = LIQUID_Y;
+          p.floating = true;
         }
       }
+      const bob = p.floating && motion ? Math.sin(t * 1.6 + p.phase) * 0.006 : 0;
       quat
-        .copy(spinX.setFromAxisAngle(AXIS_X, p.rot.x))
-        .multiply(spinY.setFromAxisAngle(AXIS_Y, p.rot.y));
-      scaleV.set(1, shape === "gummy" ? 1.3 : 1, 1);
-      m.setMatrixAt(i++, dummy.compose(p.pos, quat, scaleV));
+        .copy(qx.setFromAxisAngle(AXIS_X, p.rot.x))
+        .multiply(qy.setFromAxisAngle(AXIS_Y, p.rot.y));
+      scaleV.set(1, shape === "gummy" ? 1.35 : 1, 1);
+      posV.set(p.pos.x, p.pos.y + size * 0.35 + bob, p.pos.z);
+      m.setMatrixAt(i++, matrix.compose(posV, quat, scaleV));
     }
     m.instanceMatrix.needsUpdate = true;
   });
 
   return (
-    <instancedMesh ref={mesh} args={[undefined, undefined, max]} frustumCulled={false}>
+    <instancedMesh ref={mesh} args={[undefined, undefined, MAX_PIECES]} frustumCulled={false}>
       {shape === "pearl" ? (
-        <sphereGeometry args={[size, 14, 10]} />
+        <sphereGeometry args={[size, 16, 12]} />
       ) : (
-        <capsuleGeometry args={[size * 0.8, size * 0.9, 3, 8]} />
+        <capsuleGeometry args={[size * 0.75, size * 0.9, 4, 10]} />
       )}
-      <meshStandardMaterial roughness={shape === "pearl" ? 0.15 : 0.45} metalness={0} />
+      <meshStandardMaterial roughness={shape === "pearl" ? 0.08 : 0.4} metalness={0} />
     </instancedMesh>
+  );
+}
+
+/** Jeringa de shot clavada en el granizado (barril translúcido, émbolo y aletas). */
+function Syringe({ angle, tint }: { angle: number; tint: string }) {
+  return (
+    <group position={[Math.cos(angle) * 0.22, LIQUID_Y - 0.15, Math.sin(angle) * 0.22]}>
+      <group rotation={[Math.sin(angle) * 0.45, 0, -Math.cos(angle) * 0.45]}>
+        <mesh position={[0, 0.45, 0]}>
+          <cylinderGeometry args={[0.055, 0.055, 0.8, 16, 1, true]} />
+          <meshStandardMaterial color="#eef6ff" transparent opacity={0.35} roughness={0.05} />
+        </mesh>
+        <mesh position={[0, 0.3, 0]}>
+          <cylinderGeometry args={[0.048, 0.048, 0.5, 14]} />
+          <meshStandardMaterial color={tint} transparent opacity={0.75} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0.85, 0]}>
+          <boxGeometry args={[0.22, 0.02, 0.07]} />
+          <meshStandardMaterial color="#f4f8ff" transparent opacity={0.6} />
+        </mesh>
+        <mesh position={[0, 1.0, 0]}>
+          <cylinderGeometry args={[0.012, 0.012, 0.32, 8]} />
+          <meshStandardMaterial color="#f4f8ff" transparent opacity={0.7} />
+        </mesh>
+        <mesh position={[0, 1.17, 0]}>
+          <cylinderGeometry args={[0.06, 0.06, 0.015, 16]} />
+          <meshStandardMaterial color="#f4f8ff" transparent opacity={0.7} />
+        </mesh>
+      </group>
+    </group>
   );
 }
 
@@ -166,128 +214,130 @@ export interface CupProps {
   /** Escala por tamaño (8 oz ≈ 0.86, 16 oz ≈ 1.12). */
   scale?: number;
   toppings?: ToppingPiece[];
-  /** Cambia para disparar el "escaneo alien" (el vaso se vuelve translúcido un momento). */
-  scanKey?: string;
-  /** Recibe el grupo del vaso para que la escena lo anime (flotar, girar). */
+  /** Jeringas de shot clavadas en el vaso (máximo 3 visibles). */
+  syringes?: number;
+  /** false: sin movimiento autónomo (prefers-reduced-motion); los toppings aparecen en su sitio. */
+  motion?: boolean;
+  /** Grupo del vaso para que la escena lo anime. */
   groupRef?: RefObject<Group | null>;
 }
 
-const SCAN_SECONDS = 1.4;
+interface CupTextures {
+  label: CanvasTexture;
+  foam: Texture;
+  slush: Texture;
+}
 
-export function Cup({ color, scale = 1, toppings = [], scanKey, groupRef }: CupProps) {
+export function Cup({
+  color,
+  scale = 1,
+  toppings = [],
+  syringes = 0,
+  motion = true,
+  groupRef,
+}: CupProps) {
   const localGroup = useRef<Group>(null);
   const group = groupRef ?? localGroup;
-  const [label, setLabel] = useState<CanvasTexture | null>(null);
-  const geometry = useMemo(() => ({ cup: cupGeometry(), label: labelGeometry() }), []);
+  const [textures, setTextures] = useState<CupTextures | null>(null);
+  const geometry = useMemo(() => cupGeometries(), []);
   const target = useMemo(() => new Color(color), [color]);
   const slush = useRef<MeshStandardMaterial>(null);
-  const liquid = useRef<MeshStandardMaterial>(null);
-  const foam = useRef<MeshStandardMaterial>(null);
-  const labelMat = useRef<MeshStandardMaterial>(null);
-  const scanRing = useRef<Mesh>(null);
-  const scan = useRef({ t: SCAN_SECONDS, key: scanKey });
+  const pearls = useMemo(() => toppings.filter((t) => t.shape === "pearl"), [toppings]);
+  const gummies = useMemo(() => toppings.filter((t) => t.shape === "gummy"), [toppings]);
 
   useEffect(() => {
     let disposed = false;
-    let created: CanvasTexture | null = null;
+    let created: CupTextures | null = null;
     createLabelTexture()
-      .then((t) => {
-        created = t;
-        if (disposed) t.dispose();
-        else setLabel(t);
+      .then((label) => {
+        created = { label, foam: createFoamBumpTexture(), slush: createSlushTexture() };
+        if (disposed) Object.values(created).forEach((t) => t.dispose());
+        else setTextures(created);
       })
-      .catch(() => setLabel(null));
+      .catch(() => setTextures(null));
     return () => {
       disposed = true;
-      created?.dispose();
+      if (created) Object.values(created).forEach((t) => t.dispose());
     };
   }, []);
 
-  useEffect(
-    () => () => {
-      geometry.cup.dispose();
-      geometry.label.dispose();
-    },
-    [geometry],
-  );
+  useEffect(() => () => Object.values(geometry).forEach((g) => g.dispose()), [geometry]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 1 / 20);
-    if (scan.current.key !== scanKey) scan.current = { t: 0, key: scanKey };
-    scan.current.t = Math.min(SCAN_SECONDS, scan.current.t + delta);
-    // 0 → 1 → 0 a lo largo del escaneo.
-    const s = Math.sin((scan.current.t / SCAN_SECONDS) * Math.PI);
-
-    for (const mat of [slush.current, liquid.current]) {
-      if (!mat) continue;
-      mat.color.lerp(target, 1 - Math.exp(-6 * delta));
-      mat.emissive.copy(mat.color).multiplyScalar(0.18 + s * 0.35);
-    }
-    if (foam.current) {
-      foam.current.opacity = 1 - s * 0.78;
-      foam.current.emissive.setRGB(0, 0.9 * s, 0);
-    }
-    if (labelMat.current) labelMat.current.opacity = 1 - s * 0.85;
-    if (scanRing.current) {
-      scanRing.current.visible = s > 0.02;
-      const y = (scan.current.t / SCAN_SECONDS) * (HEIGHT + 0.3);
-      scanRing.current.position.y = y;
-      const r = radiusAt(Math.min(y, HEIGHT)) + 0.02;
-      scanRing.current.scale.setScalar(r);
+    const mat = slush.current;
+    if (mat) {
+      // Transición de color al cambiar de sabor (con movimiento reducido también: no desplaza nada).
+      mat.color.lerp(target, 1 - Math.exp(-5 * delta));
+      mat.emissive.copy(mat.color).multiplyScalar(0.22);
     }
     const g = group.current;
     if (g) g.scale.setScalar(MathUtils.damp(g.scale.x, scale, 5, delta));
   });
 
-  const byShape = (shape: ToppingShape) => toppings.filter((t) => t.shape === shape);
+  // key: three no recompila el shader si el mapa aparece después de montar el material.
+  const texKey = textures ? "tex" : "plain";
 
   return (
     <group ref={group}>
-      {/* Vaso de icopor */}
-      <mesh geometry={geometry.cup}>
+      {/* Icopor por fuera */}
+      <mesh geometry={geometry.outer}>
         <meshStandardMaterial
-          ref={foam}
-          color="#f3f5f2"
-          roughness={0.92}
-          side={DoubleSide}
-          transparent
-          depthWrite
+          key={texKey}
+          color="#fbfbf7"
+          roughness={0.95}
+          bumpMap={textures?.foam ?? null}
+          bumpScale={0.6}
         />
+      </mesh>
+      {/* Icopor por dentro (lo que se ve sobre el granizado) */}
+      <mesh geometry={geometry.inner}>
+        <meshStandardMaterial
+          key={texKey}
+          color="#f1f2ec"
+          roughness={0.95}
+          side={BackSide}
+          bumpMap={textures?.foam ?? null}
+          bumpScale={0.4}
+        />
+      </mesh>
+      {/* Borde enrollado */}
+      <mesh position={[0, HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[TOP_R - WALL / 2, WALL * 0.9, 12, 64]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.9} />
       </mesh>
       {/* Etiqueta */}
       <mesh geometry={geometry.label}>
-        {/* key: three no recompila el shader al pasar de sin textura a con textura. */}
         <meshStandardMaterial
-          key={label ? "with-label" : "plain"}
-          ref={labelMat}
-          map={label}
-          color={label ? "#ffffff" : "#00c850"}
-          roughness={0.6}
-          transparent
+          key={texKey}
+          map={textures?.label ?? null}
+          color={textures ? "#ffffff" : "#8fd43f"}
+          roughness={0.55}
         />
       </mesh>
-      {/* Líquido interior (se ve durante el escaneo) */}
-      <mesh position={[0, HEIGHT / 2, 0]}>
-        <cylinderGeometry args={[TOP_R - 0.05, BOTTOM_R - 0.05, HEIGHT - 0.06, 32, 1, true]} />
-        <meshStandardMaterial ref={liquid} color={color} roughness={0.35} side={DoubleSide} />
+      {/* Granizado */}
+      <mesh position={[0, LIQUID_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[LIQUID_R + 0.004, 48]} />
+        <meshStandardMaterial
+          key={texKey}
+          ref={slush}
+          color={color}
+          map={textures?.slush ?? null}
+          roughness={0.32}
+        />
       </mesh>
-      {/* Domo de granizado */}
-      <mesh position={[0, HEIGHT + 0.04, 0]} scale={[1, DOME_H / DOME_R, 1]}>
-        <sphereGeometry args={[DOME_R, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial ref={slush} color={color} roughness={0.5} />
-      </mesh>
-      {/* Pitillo */}
-      <mesh position={[0.16, HEIGHT + 0.55, 0.05]} rotation={[0, 0, -0.22]}>
-        <cylinderGeometry args={[0.035, 0.035, 1.1, 12]} />
-        <meshStandardMaterial color="#ff4fa3" roughness={0.4} />
-      </mesh>
-      {/* Anillo del escaneo */}
-      <mesh ref={scanRing} rotation={[Math.PI / 2, 0, 0]} visible={false}>
-        <torusGeometry args={[1, 0.012, 6, 64]} />
-        <meshBasicMaterial color="#00e600" toneMapped={false} />
-      </mesh>
-      <Toppings pieces={byShape("pearl")} shape="pearl" />
-      <Toppings pieces={byShape("gummy")} shape="gummy" />
+      {/* Pitillo rojo */}
+      <group position={[-0.24, LIQUID_Y - 0.4, 0.08]} rotation={[0.12, 0, 0.32]}>
+        <mesh position={[0, 0.75, 0]}>
+          <cylinderGeometry args={[0.04, 0.04, 1.5, 14, 1, true]} />
+          <meshStandardMaterial color="#ff3b3f" roughness={0.3} side={DoubleSide} />
+        </mesh>
+      </group>
+      {Array.from({ length: Math.min(3, syringes) }, (_, i) => (
+        <Syringe key={i} angle={0.6 + i * 1.7} tint="#d7263d" />
+      ))}
+      <Toppings pieces={pearls} shape="pearl" motion={motion} />
+      <Toppings pieces={gummies} shape="gummy" motion={motion} />
     </group>
   );
 }

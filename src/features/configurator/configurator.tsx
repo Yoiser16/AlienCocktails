@@ -72,8 +72,9 @@ export function Configurator({ product }: { product: MenuProduct }) {
   const cupColor = chosenFlavor?.colorHex ?? product.accentHex ?? "#32dc6e";
   const variant = product.variants.find((v) => v.id === variantId);
   const toppings = toppingVisuals(product, picks);
-  // Cada cambio de sabor o de toppings dispara el escaneo del vaso 3D.
-  const scanKey = [chosenFlavor?.id, ...toppings.map((t) => t.key)].join("|");
+  const syringes = product.optionGroups
+    .filter((g) => g.allowRepeat)
+    .reduce((sum, g) => sum + groupUnits(g, picks), 0);
 
   const onAdd = () => {
     if (!priced) return;
@@ -104,7 +105,7 @@ export function Configurator({ product }: { product: MenuProduct }) {
         color={cupColor}
         scale={cupScale(variant?.sizeOz ?? null)}
         toppings={toppings}
-        scanKey={scanKey}
+        syringes={syringes}
       />
 
       <div className="min-w-0">

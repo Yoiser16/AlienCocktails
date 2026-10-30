@@ -4,6 +4,8 @@
  * 1 = 3D ligero (celulares: dpr 1, menos partículas),
  * 2 = 3D completo (escritorio con GPU decente).
  * El PerformanceMonitor de la escena puede bajar de 2 a 1 en vivo si caen los fps.
+ * `prefers-reduced-motion` no apaga el 3D: lo deja quieto (ver useSceneGate().motion). Windows
+ * activa esa preferencia al desactivar los "efectos de animación", algo muy común en PCs lentos.
  */
 export type QualityTier = 0 | 1 | 2;
 
@@ -18,7 +20,7 @@ export interface DeviceSignals {
 }
 
 export function qualityTier(s: DeviceSignals): QualityTier {
-  if (s.reducedMotion || s.saveData || !s.webgl) return 0;
+  if (s.saveData || !s.webgl) return 0;
   if (s.memoryGb !== null && s.memoryGb <= 2) return 0;
   if (s.cores !== null && s.cores <= 2) return 0;
   if (s.coarsePointer) return 1;

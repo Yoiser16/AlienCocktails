@@ -15,7 +15,14 @@ import {
 const LIGHTS = 10;
 
 /** Ovni low-poly con luces que parpadean en secuencia. */
-export function Ufo({ position = [0, 2.6, -0.6] as [number, number, number] }) {
+export function Ufo({
+  position = [0, 2.6, -0.6],
+  motion = true,
+}: {
+  position?: [number, number, number];
+  /** false: ovni quieto y luces fijas (prefers-reduced-motion). */
+  motion?: boolean;
+}) {
   const group = useRef<Group>(null);
   const lights = useRef<(MeshStandardMaterial | null)[]>([]);
   const saucer = useMemo(() => {
@@ -31,6 +38,7 @@ export function Ufo({ position = [0, 2.6, -0.6] as [number, number, number] }) {
   useEffect(() => () => saucer.dispose(), [saucer]);
 
   useFrame(({ clock }) => {
+    if (!motion) return;
     const t = clock.elapsedTime;
     const g = group.current;
     if (g) {
@@ -75,6 +83,7 @@ export function Ufo({ position = [0, 2.6, -0.6] as [number, number, number] }) {
               }}
               color="#00e600"
               emissive="#00e600"
+              emissiveIntensity={1.6}
               toneMapped={false}
             />
           </mesh>
@@ -109,11 +118,14 @@ export function Beam({
   bottom = -0.2,
   radiusTop = 0.38,
   radiusBottom = 1.15,
+  motion = true,
 }: {
   top?: number;
   bottom?: number;
   radiusTop?: number;
   radiusBottom?: number;
+  /** false: bandas del rayo quietas. */
+  motion?: boolean;
 }) {
   const material = useRef<ShaderMaterial>(null);
   const uniforms = useMemo(
@@ -123,7 +135,7 @@ export function Beam({
 
   useFrame(({ clock }) => {
     const m = material.current;
-    if (m) m.uniforms.uTime!.value = clock.elapsedTime;
+    if (m && motion) m.uniforms.uTime!.value = clock.elapsedTime;
   });
 
   const height = top - bottom;

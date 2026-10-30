@@ -25,7 +25,7 @@ const HeroScene = dynamic(() => import("@/three/hero-scene"), { ssr: false });
 /** Visual del hero: SVG + CSS al instante, y el 3D encima cuando está listo. */
 export function HeroVisual({ flavorColor }: { flavorColor: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { tier, load, visible } = useSceneGate(ref);
+  const { tier, load, visible, motion } = useSceneGate(ref);
   const [ready, setReady] = useState(false);
   const [gyroAsked, setGyroAsked] = useState(false);
 
@@ -62,6 +62,7 @@ export function HeroVisual({ flavorColor }: { flavorColor: string }) {
             color={flavorColor}
             tier={tier === 2 ? 2 : 1}
             active={visible}
+            motion={motion}
             onReady={() => setReady(true)}
           />
         </div>
