@@ -71,3 +71,9 @@ supabase/migrations/  SQL versionado · supabase/seed.sql  carta real
 ## Next.js 16
 
 Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentación de referencia está en `node_modules/next/dist/docs/`. Cache Components y Partial Prefetching están activos (`next.config.ts`).
+
+## Rendimiento (cómo medir)
+- Este equipo tiene un `benchmarkIndex` de Lighthouse ~140 (un PC normal >1000), ya más lento que un celular de gama media. Medir en local con `--throttling.cpuSlowdownMultiplier=1`; la medición oficial es PageSpeed Insights sobre el deploy de Vercel.
+- La verificación de edad va en el HTML inicial (`<dialog open>` + script de arranque en `<head>`); no reabrirla con `showModal()` porque se repinta y se vuelve el LCP.
+- Listas largas de enlaces (`ProductRow`, espectro de sabores) usan `prefetch={false}`.
+- El vaso SVG es un sprite (`CupSprite` en el layout del sitio + `<use>`); no duplicar el dibujo por instancia.

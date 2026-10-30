@@ -18,7 +18,7 @@ export default async function MenuPage() {
 
       <nav
         aria-label="Categorías"
-        className="sticky top-16 z-30 -mx-4 mt-6 border-b border-ink/8 bg-void/85 backdrop-blur-md"
+        className="sticky top-16 z-30 -mx-4 mt-6 border-b border-ink/8 bg-void/95"
       >
         <ul className="flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-3">
           {menu.map((c) => (

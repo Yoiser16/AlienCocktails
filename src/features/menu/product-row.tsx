@@ -19,6 +19,8 @@ export function ProductRow({ product }: { product: MenuProduct }) {
     <li>
       <Link
         href={`/menu/${product.slug}`}
+        // Listas largas: precargar cada destino gasta datos y CPU en celulares de gama media.
+        prefetch={false}
         aria-disabled={!product.available}
         className={cn(
           "flex items-center gap-4 rounded-2xl px-2 py-3 transition-colors hover:bg-ink/5",

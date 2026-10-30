@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kaushan_Script, Manrope, Unbounded } from "next/font/google";
+import { AGE_GATE_BOOT_SCRIPT } from "@/features/site/age-gate";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -43,8 +44,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-CO"
+      // El script de arranque agrega data-age-ok antes de hidratar.
+      suppressHydrationWarning
       className={`${unbounded.variable} ${kaushan.variable} ${manrope.variable} h-full antialiased`}
     >
+      <head>
+        {/* Debe correr antes de pintar para no mostrar la verificación de edad a quien ya confirmó. */}
+        <script dangerouslySetInnerHTML={{ __html: AGE_GATE_BOOT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

@@ -233,7 +233,7 @@ export function Configurator({ product }: { product: MenuProduct }) {
 
         <div
           data-sticky-bar
-          className="sticky bottom-0 -mx-4 mt-10 border-t border-ink/10 bg-void/90 px-4 py-4 backdrop-blur-md md:static md:mx-0 md:border-0 md:bg-transparent md:p-0"
+          className="sticky bottom-0 -mx-4 mt-10 border-t border-ink/10 bg-void/95 px-4 py-4 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0"
         >
           {problem && (
             <p className="mb-3 text-sm font-bold text-warn" role="status">

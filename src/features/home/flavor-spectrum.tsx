@@ -26,6 +26,8 @@ export function FlavorSpectrum({
           <li key={f.id} className="snap-start">
             <Link
               href={`/menu/${productSlug}?sabor=${f.id}`}
+              // Listas largas: precargar cada destino gasta datos y CPU en celulares de gama media.
+              prefetch={false}
               aria-disabled={!f.available}
               className="group flex w-36 flex-col items-center rounded-[var(--radius-card)] border border-ink/10 bg-surface px-3 pt-5 pb-4 text-center transition-colors hover:border-[var(--flavor)] aria-disabled:pointer-events-none aria-disabled:opacity-50"
               style={{ ["--flavor" as string]: f.colorHex ?? "#00e600" }}

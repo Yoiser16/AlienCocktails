@@ -4,7 +4,7 @@ import { CartButton } from "@/features/cart/cart-button";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/8 bg-void/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-ink/8 bg-void/95">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-2" aria-label="Alien Ice Cocktails, inicio">
           <Image src="/brand/logo.png" alt="" width={44} height={44} priority />

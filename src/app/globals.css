@@ -50,6 +50,10 @@ body {
   border-radius: 6px;
 }
 
+html[data-age-ok] .age-gate {
+  display: none;
+}
+
 /* El botón de WhatsApp sube cuando hay una barra de acción fija abajo (solo en móvil). */
 @media (width < 48rem) {
   body:has([data-sticky-bar]) {
