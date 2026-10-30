@@ -214,3 +214,15 @@ html[data-age-ok] .age-gate {
     scroll-behavior: auto !important;
   }
 }
+
+/* Impresión (hoja de QR de mesas): papel blanco, sin ambiente ni sombras. */
+@media print {
+  body {
+    background: #fff;
+    color: #000a14;
+  }
+  .ambient::before,
+  .ambient::after {
+    display: none;
+  }
+}
