@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { ToppingPiece } from "@/three/cup";
 import { useSceneGate } from "@/three/use-scene-gate";
-import { CupGlyph } from "@/ui/cup-glyph";
+import { CupImage } from "@/ui/cup-image";
 
 const ConfiguratorScene = dynamic(() => import("@/three/configurator-scene"), { ssr: false });
 
@@ -32,14 +32,15 @@ export function ConfiguratorVisual({ color, scale, toppings, syringes }: Configu
         background: `radial-gradient(70% 60% at 50% 70%, color-mix(in srgb, ${color} 30%, transparent), transparent 70%), var(--color-surface)`,
       }}
     >
-      <CupGlyph
-        color={color}
+      <div
         className={cn(
-          "mb-[8%] w-[42%] transition-[transform,opacity] duration-500",
+          "mb-[6%] w-[46%] origin-bottom transition-[transform,opacity] duration-500",
           ready && "opacity-0",
         )}
-        style={{ transform: `scale(${scale})`, transformOrigin: "bottom" }}
-      />
+        style={{ transform: `scale(${scale})` }}
+      >
+        <CupImage color={color} width={260} priority className="h-auto w-full" />
+      </div>
       {load && tier !== null && tier > 0 && (
         <div
           className={cn(

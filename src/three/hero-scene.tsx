@@ -4,7 +4,7 @@ import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import { MathUtils, type Group } from "three";
-import { Cup, type ToppingPiece } from "./cup";
+import { Cup, LOGO_FRONT, type ToppingPiece } from "./cup";
 import type { QualityTier } from "./quality";
 import { Starfield } from "./starfield";
 import { Beam, Ufo } from "./ufo";
@@ -21,12 +21,12 @@ export interface HeroSceneProps {
 
 // Perlas rojas y verdes con gomitas, como en la foto del producto.
 const HERO_TOPPINGS: ToppingPiece[] = [
-  ...Array.from({ length: 9 }, (_, i) => ({
+  ...Array.from({ length: 5 }, (_, i) => ({
     key: `r${i}`,
     color: "#d0142c",
     shape: "pearl" as const,
   })),
-  ...Array.from({ length: 9 }, (_, i) => ({
+  ...Array.from({ length: 5 }, (_, i) => ({
     key: `g${i}`,
     color: "#6fe03a",
     shape: "pearl" as const,
@@ -67,7 +67,7 @@ function Rig({ color, motion }: { color: string; motion: boolean }) {
     const c = cup.current;
     if (c && motion) {
       const t = clock.elapsedTime;
-      c.rotation.y = 0.5 + t * 0.4;
+      c.rotation.y = t * 0.4;
       c.position.y = Math.sin(t * 1.1) * 0.08;
       c.rotation.z = Math.sin(t * 0.7) * 0.04;
     }
@@ -83,7 +83,7 @@ function Rig({ color, motion }: { color: string; motion: boolean }) {
     <group ref={rig}>
       <Ufo position={[0, 3.05, 0]} motion={motion} />
       <Beam top={2.95} bottom={-0.25} motion={motion} />
-      <group rotation={[0, 0.5, 0]}>
+      <group rotation={[0, LOGO_FRONT, 0]}>
         <Cup color={color} groupRef={cup} toppings={HERO_TOPPINGS} syringes={1} motion={motion} />
       </group>
     </group>
@@ -95,6 +95,7 @@ export default function HeroScene({ color, tier, active, motion, onReady }: Hero
   const [dpr, setDpr] = useState(tier === 2 ? 1.75 : 1);
   return (
     <Canvas
+      flat
       dpr={dpr}
       frameloop={active ? "always" : "never"}
       camera={{ position: [0, 2.7, 6.2], fov: 38 }}
@@ -110,7 +111,7 @@ export default function HeroScene({ color, tier, active, motion, onReady }: Hero
         onIncline={() => setDpr((d) => Math.min(tier === 2 ? 1.75 : 1.25, d + 0.25))}
       />
       <hemisphereLight args={["#e9fff0", "#0a2a14", 0.9]} />
-      <directionalLight position={[2.5, 5, 3.5]} intensity={2.4} />
+      <directionalLight position={[2.5, 5, 3.5]} intensity={1.6} />
       <pointLight position={[0, 2.6, 0.4]} color="#32dc6e" intensity={7} distance={5} />
       <pointLight position={[-2.2, 0.8, 2]} color="#39ff6a" intensity={5} distance={6} />
       <pointLight position={[2, 1.6, 1.5]} color={color} intensity={3} distance={5} />

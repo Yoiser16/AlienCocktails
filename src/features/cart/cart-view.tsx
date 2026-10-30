@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useHydrated } from "@/lib/use-hydrated";
 import { formatCOP } from "@/lib/money";
 import { Button } from "@/ui/button";
-import { CupGlyph } from "@/ui/cup-glyph";
+import { CupImage } from "@/ui/cup-image";
 import { UfoIcon } from "@/ui/icons";
 import { MAX_QUANTITY, useCart } from "./cart.store";
 
@@ -45,7 +45,11 @@ export function CartView() {
         {lines.map((l) => (
           <li key={l.key} className="flex gap-4 py-4">
             <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-surface">
-              <CupGlyph color={l.display.accentHex ?? "#32dc6e"} straw={false} className="h-11" />
+              <CupImage
+                color={l.display.accentHex ?? "#32dc6e"}
+                width={48}
+                className="h-14 w-auto"
+              />
             </span>
             <div className="min-w-0 flex-1">
               <Link href={`/menu/${l.display.slug}`} className="font-extrabold hover:text-neon">

@@ -2,14 +2,17 @@ import Link from "next/link";
 import { findProduct, flavorGroup } from "@/domains/catalog/catalog.logic";
 import { getMenu } from "@/domains/catalog/catalog.repo";
 import { getStoreConfig } from "@/domains/store/store.repo";
+import { Community } from "@/features/home/community";
 import { FlavorSpectrum } from "@/features/home/flavor-spectrum";
 import { Hero } from "@/features/home/hero";
 import { OrderModes } from "@/features/home/order-modes";
+import { PromoSign } from "@/features/home/promo-sign";
 import { VisitUs } from "@/features/home/visit-us";
 import { ProductRow } from "@/features/menu/product-row";
 import { BusinessJsonLd } from "@/features/site/business-json-ld";
 import { formatCOP } from "@/lib/money";
 import { Button } from "@/ui/button";
+import { SectionTitle } from "@/ui/section-title";
 
 const STAR_PRODUCT = "granizado-galactico";
 
@@ -30,14 +33,7 @@ export default async function HomePage() {
       <BusinessJsonLd store={store} menu={menu} />
       <Hero flavorColor={heroColor} />
 
-      {promo && (
-        <section aria-label="Promoción" className="bg-lilac text-void">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-            <p className="font-display text-lg font-black uppercase sm:text-xl">{promo.name}</p>
-            {promo.description && <p className="font-semibold">{promo.description}</p>}
-          </div>
-        </section>
-      )}
+      {promo && <PromoSign name={promo.name} description={promo.description} />}
 
       {star && (
         <>
@@ -50,10 +46,10 @@ export default async function HomePage() {
               {star.variants.map((v) => (
                 <li
                   key={v.id}
-                  className="flex items-baseline gap-3 rounded-full border border-ink/15 px-5 py-2.5"
+                  className="flex items-baseline gap-3 rounded-full bg-void/50 px-5 py-2.5 neon-tube"
                 >
                   <span className="font-extrabold">{v.name}</span>
-                  <span className="text-neon tabular-nums">{formatCOP(v.price)}</span>
+                  <span className="text-lime tabular-nums">{formatCOP(v.price)}</span>
                 </li>
               ))}
             </ul>
@@ -76,12 +72,7 @@ export default async function HomePage() {
       {featured.length > 0 && (
         <section aria-labelledby="destacados-title" className="mx-auto max-w-6xl px-4 py-16">
           <div className="flex items-end justify-between gap-4">
-            <h2
-              id="destacados-title"
-              className="font-display text-3xl leading-none font-black tracking-tight uppercase sm:text-5xl"
-            >
-              Para compartir
-            </h2>
+            <SectionTitle id="destacados-title">Para compartir</SectionTitle>
             <Button asChild variant="ghost" size="sm">
               <Link href="/menu">Toda la carta</Link>
             </Button>
@@ -93,6 +84,8 @@ export default async function HomePage() {
           </ul>
         </section>
       )}
+
+      <Community instagram={store.instagram} />
 
       <VisitUs store={store} />
     </>

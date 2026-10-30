@@ -15,6 +15,9 @@
   --color-alien: #32dc6e;
   --color-jungle: #00c850;
   --color-lilac: #e8a6e6;
+  --color-lime: #b9ec5c;
+  /* Segundo neón: el alien rosado/morado del letrero del local. */
+  --color-pink: #ff4fd8;
   --color-ink: #fafafa;
   /* Texto secundario: ≥ 7:1 sobre void. */
   --color-ink-muted: #b8c7bf;
@@ -41,6 +44,94 @@ body {
   background-color: var(--color-void);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/*
+ * Ambiente del local: neblina verde difusa arriba y abajo (como la luz de las mesas) y grano fino.
+ * Fijo detrás de todo para que el scroll se sienta dentro del mismo cuarto.
+ */
+.ambient::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 85% -5%, rgb(0 230 0 / 0.16), transparent 70%),
+    radial-gradient(60% 40% at 0% 30%, rgb(255 79 216 / 0.06), transparent 70%),
+    radial-gradient(90% 50% at 50% 110%, rgb(0 200 80 / 0.2), transparent 70%), var(--color-void);
+}
+
+.ambient::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
+}
+
+/* ── Neón ── */
+/* Letrero encendido: el carácter queda casi blanco (contraste) y el tubo brilla alrededor. */
+.neon-sign {
+  color: #f2fff2;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px var(--color-neon),
+    0 0 18px var(--color-neon),
+    0 0 42px rgb(0 230 0 / 0.65),
+    0 0 80px rgb(0 230 0 / 0.35);
+  animation: neon-on 1.6s steps(1, end) both;
+}
+
+.neon-sign-pink {
+  color: #ffe9fb;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 8px var(--color-pink),
+    0 0 20px var(--color-pink),
+    0 0 46px rgb(255 79 216 / 0.6);
+  animation: neon-on 1.9s 0.25s steps(1, end) both;
+}
+
+/* Tubo de neón como borde (tarjetas activas, divisores). */
+@utility neon-tube {
+  box-shadow:
+    0 0 0 1.5px var(--tube, var(--color-neon)),
+    0 0 12px color-mix(in srgb, var(--tube, var(--color-neon)) 70%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--tube, var(--color-neon)) 35%, transparent);
+}
+
+/* Luz de mesa bajo un vaso: halo del color del sabor (--glow). */
+.table-glow {
+  background: radial-gradient(
+    50% 30% at 50% 88%,
+    color-mix(in srgb, var(--glow, var(--color-neon)) 65%, transparent),
+    transparent 70%
+  );
+}
+
+@keyframes neon-on {
+  0% {
+    opacity: 0.15;
+  }
+  12% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.3;
+  }
+  26% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 0.55;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
 }
 
 /* Foco visible y consistente en toda la app. */

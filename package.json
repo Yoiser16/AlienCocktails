@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run typecheck && npm test && npm run format:check",
     "db:push": "node --env-file=.env.local -e \"require('child_process').execSync('npx supabase db push --yes --db-url '+JSON.stringify(process.env.SUPABASE_DB_URL),{stdio:'inherit'})\"",
-    "db:seed": "node --env-file=.env.local scripts/run-sql.mjs supabase/seed.sql"
+    "db:seed": "node --env-file=.env.local scripts/run-sql.mjs supabase/seed.sql",
+    "render:cups": "node --env-file=.env.local scripts/render-cups.mjs"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",
@@ -54,6 +55,7 @@
     "pg": "^8.23.1",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.5",
     "supabase": "^2.122.0",
     "tailwindcss": "^4",
     "typescript": "^5",

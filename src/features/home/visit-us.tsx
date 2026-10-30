@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import type { StoreConfig } from "@/domains/store/store.logic";
 import { StoreStatusBadge } from "@/features/site/store-status";
 import { formatMinutes, parseHHMM } from "@/lib/time";
+import { SectionTitle } from "@/ui/section-title";
 
 const DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 // La semana arranca el lunes, como la lee la gente.
@@ -15,12 +16,7 @@ export function VisitUs({ store }: { store: StoreConfig }) {
     <section aria-labelledby="visita-title" className="mx-auto max-w-6xl px-4 py-16">
       <div className="grid gap-10 md:grid-cols-2">
         <div>
-          <h2
-            id="visita-title"
-            className="font-display text-3xl leading-none font-black tracking-tight uppercase sm:text-5xl"
-          >
-            Aterriza en el local
-          </h2>
+          <SectionTitle id="visita-title">Aterriza en el local</SectionTitle>
           <StoreStatusBadge hours={store.hours} closures={store.closures} className="mt-5" />
           <p className="mt-4 flex items-start gap-2 text-ink-muted">
             <MapPin className="mt-0.5 size-5 shrink-0 text-alien" aria-hidden="true" />

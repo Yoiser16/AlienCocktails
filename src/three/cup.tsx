@@ -60,6 +60,9 @@ function cupGeometries() {
   return { outer, inner, label };
 }
 
+/** Giro del vaso que deja el logo de la etiqueta de frente a la cámara (+z). */
+export const LOGO_FRONT = 1.63;
+
 export type ToppingShape = "pearl" | "gummy";
 
 export interface ToppingPiece {
@@ -175,6 +178,26 @@ function Toppings({
       )}
       <meshStandardMaterial roughness={shape === "pearl" ? 0.08 : 0.4} metalness={0} />
     </instancedMesh>
+  );
+}
+
+/**
+ * Los accesorios se ubican por ángulo "visto de frente" (con el logo hacia la cámara):
+ * π = izquierda, 0 = derecha. Se convierte a ángulo local sumando el giro del logo.
+ */
+const local = (frontAngle: number) => frontAngle + LOGO_FRONT;
+
+/** Pitillo rojo inclinado hacia afuera. */
+function Straw({ angle }: { angle: number }) {
+  return (
+    <group position={[Math.cos(angle) * 0.24, LIQUID_Y - 0.4, Math.sin(angle) * 0.24]}>
+      <group rotation={[Math.sin(angle) * 0.32, 0, -Math.cos(angle) * 0.32]}>
+        <mesh position={[0, 0.75, 0]}>
+          <cylinderGeometry args={[0.04, 0.04, 1.5, 14, 1, true]} />
+          <meshStandardMaterial color="#ff3b3f" roughness={0.3} side={DoubleSide} />
+        </mesh>
+      </group>
+    </group>
   );
 }
 
@@ -326,15 +349,9 @@ export function Cup({
           roughness={0.32}
         />
       </mesh>
-      {/* Pitillo rojo */}
-      <group position={[-0.24, LIQUID_Y - 0.4, 0.08]} rotation={[0.12, 0, 0.32]}>
-        <mesh position={[0, 0.75, 0]}>
-          <cylinderGeometry args={[0.04, 0.04, 1.5, 14, 1, true]} />
-          <meshStandardMaterial color="#ff3b3f" roughness={0.3} side={DoubleSide} />
-        </mesh>
-      </group>
+      <Straw angle={local(2.75)} />
       {Array.from({ length: Math.min(3, syringes) }, (_, i) => (
-        <Syringe key={i} angle={0.6 + i * 1.7} tint="#d7263d" />
+        <Syringe key={i} angle={local(0.35 - i * 0.9)} tint="#d7263d" />
       ))}
       <Toppings pieces={pearls} shape="pearl" motion={motion} />
       <Toppings pieces={gummies} shape="gummy" motion={motion} />

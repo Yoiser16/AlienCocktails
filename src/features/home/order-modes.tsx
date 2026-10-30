@@ -1,4 +1,5 @@
 import { Bike, QrCode, Store } from "lucide-react";
+import { SectionTitle } from "@/ui/section-title";
 
 const MODES = [
   {
@@ -21,16 +22,18 @@ const MODES = [
 export function OrderModes() {
   return (
     <section aria-labelledby="modos-title" className="mx-auto max-w-6xl px-4 py-16">
-      <h2
-        id="modos-title"
-        className="font-display text-3xl leading-none font-black tracking-tight uppercase sm:text-5xl"
-      >
-        ¿Cómo lo quieres?
-      </h2>
-      <ul className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink/10 bg-ink/10 sm:grid-cols-3">
+      <SectionTitle id="modos-title">¿Cómo lo quieres?</SectionTitle>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-3">
         {MODES.map(({ icon: Icon, title, body }) => (
-          <li key={title} className="bg-void p-6">
-            <Icon className="size-7 text-alien" aria-hidden="true" />
+          <li
+            key={title}
+            className="rounded-[var(--radius-card)] bg-surface/60 p-6 ring-1 ring-ink/10"
+          >
+            <Icon
+              className="size-9 text-neon drop-shadow-[0_0_10px_rgb(0_230_0/0.8)]"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
             <h3 className="mt-4 text-xl font-extrabold">{title}</h3>
             <p className="mt-2 text-ink-muted">{body}</p>
           </li>

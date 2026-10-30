@@ -12,7 +12,7 @@ export default async function MenuPage() {
   const menu = await getMenu();
   return (
     <div className="mx-auto max-w-3xl px-4 pt-10">
-      <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-6xl">
+      <h1 className="neon-sign font-display text-5xl leading-none font-black tracking-tight uppercase sm:text-7xl">
         La carta
       </h1>
 
@@ -25,7 +25,7 @@ export default async function MenuPage() {
             <li key={c.id} className="shrink-0">
               <a
                 href={`#${c.slug}`}
-                className="block rounded-full border border-ink/15 px-4 py-2 text-sm font-bold whitespace-nowrap hover:border-neon hover:text-neon"
+                className="block rounded-full bg-surface/70 px-4 py-2 text-sm font-bold whitespace-nowrap ring-1 ring-ink/15 hover:text-neon hover:neon-tube"
               >
                 {c.name}
               </a>
@@ -41,7 +41,11 @@ export default async function MenuPage() {
           aria-labelledby={`${c.slug}-title`}
           className="scroll-mt-36 pt-10"
         >
-          <h2 id={`${c.slug}-title`} className="text-2xl font-extrabold">
+          <h2
+            id={`${c.slug}-title`}
+            className="flex items-center gap-3 font-display text-xl font-black tracking-tight uppercase sm:text-2xl"
+          >
+            <span aria-hidden="true" className="h-1 w-6 rounded-full bg-neon neon-tube" />
             {c.name}
           </h2>
           {c.description && <p className="mt-1 text-ink-muted">{c.description}</p>}

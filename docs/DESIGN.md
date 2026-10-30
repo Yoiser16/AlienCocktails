@@ -1,79 +1,46 @@
-# Dirección de diseño — Alien Ice Cocktails
+# Dirección de diseño: Alien Ice Cocktails
 
-## Idea central: "el rayo de abducción"
+## v2: "Discoteca neón inmersiva" (aprobada por el cliente el 30-oct-2026)
+La v1 (negro plano y minimal) se descartó: "se ve vacío / plano" y "no se parece a la marca".
+La v2 recrea **el local**: oscuridad con neón verde, letreros de neón encendidos, la mesa
+iluminada desde abajo y el vaso real con su etiqueta lima.
 
-El mundo de la marca es un local oscuro iluminado con neón verde, un ovni y un vaso de icopor con granizado de color. El elemento memorable es **el rayo del ovni**, un cono de luz que "abduce" el vaso. Aparece en tres momentos y en ningún otro lugar:
+### Elementos de marca (de la foto del local y del producto)
+- **Letrero de neón**: tubo verde y un acento rosado/morado (el alien de neón de la pared).
+  Los titulares principales son letreros encendidos: texto con brillo de tubo y un encendido
+  con parpadeo **una sola vez** al cargar.
+- **Vaso real**: el vaso 3D (y sus renders por sabor en `public/cups`) es el protagonista de la
+  carta. Nada de íconos tipo emoticón para productos con vaso.
+- **Luz de mesa**: cada vaso descansa sobre un halo de luz del color de su sabor, como sobre la
+  mesa iluminada.
+- **Neblina**: fondo con brillos verdes difusos y grano fino, nunca negro plano.
 
-1. el hero (el vaso flota dentro del rayo),
-2. al agregar al carrito (el producto sube por el rayo hacia el ícono del carrito),
-3. la confirmación del pedido (el ovni se lleva el pedido).
+### Color
+| Token | Hex | Uso |
+|---|---|---|
+| `void` | `#000A14` | Fondo base |
+| `neon` | `#00E600` | Tubo de neón, acción principal (texto encima `void`) |
+| `alien` | `#32DC6E` | Brillos, estados activos |
+| `lime` | `#B9EC5C` | Etiqueta del vaso, detalles de marca |
+| `pink` | `#FF4FD8` | Segundo neón (letrero del alien), promos |
+| `ink` | `#FAFAFA` | Texto |
+| Sabores | ver seed | Halos y acentos por producto |
 
-Todo lo demás es callado y disciplinado: negro azulado, tipografía fuerte y el **color de cada sabor** como único acento variable.
+Contraste: el texto de lectura siempre es `ink`/`ink-muted` sobre fondo oscuro. El brillo de
+neón es decoración: el carácter debajo mantiene el contraste AA.
 
-## Revisión contra el brief (qué cambié y por qué)
+### Tipografía
+- **Unbounded 900** en letreros (como "ALIEN" del logo) · **Kaushan Script** en el acento de
+  neón rosado (como "Cocktails") · **Manrope** para leer.
 
-- _Riesgo:_ negro + un solo verde ácido es una plantilla muy vista. El brief lo exige, así que se mantiene, pero **el verde neón queda para acciones y marca**. La variedad cromática la ponen los sabores (fresa, uva, mora azul, maracuyá…): la carta se ve como un espectro de líquidos sobre la noche, no como una web monocromática.
-- _Riesgo:_ las tarjetas idénticas tipo SaaS. Cambio: la carta en móvil es una **lista de filas**, con el vaso teñido del color del sabor, nombre y precio. La tarjeta grande se reserva para el Granizado Galáctico.
-- _Riesgo:_ etiquetas en mayúsculas sobre cada título, separadores "·", flechas "→" en botones. **Prohibidos.** Las mayúsculas solo viven en el titular display (como "ALIEN" en el logo).
-- _Riesgo:_ el script como acento de una palabra en el titular. Kaushan Script **solo en el lockup de marca** ("Cocktails") y en una frase firma por pantalla, nunca dentro de un titular.
+### Movimiento
+- Un momento orquestado: el letrero se enciende al cargar y el rayo abduce el vaso.
+- El resto responde a acciones (elegir sabor, agregar). Con movimiento reducido: sin parpadeo
+  ni giros automáticos; el 3D se ve quieto.
 
-## Color
+### Voz
+Cercana, paisa suave, humor espacial con medida. Botones que dicen qué pasa.
 
-| Token    | Hex       | Rol                                                                           |
-| -------- | --------- | ----------------------------------------------------------------------------- |
-| `void`   | `#000A14` | Fondo. Negro azulado del logo (no `#111`)                                     |
-| `carbon` | `#2A2A2A` | Superficies secundarias (carta impresa)                                       |
-| `neon`   | `#00E600` | Acción principal y marca. Texto encima siempre `void`                         |
-| `alien`  | `#32DC6E` | Hover/estado activo, rayo                                                     |
-| `lilac`  | `#E8A6E6` | Promos (2x1 miércoles) y "sabor del mes". Viene del vaso del alien en el logo |
-| `ink`    | `#FAFAFA` | Texto                                                                         |
-| Sabores  | ver seed  | Acento por producto (vaso, borde activo, brillo)                              |
-
-Contraste: `neon` sobre `void` ≈ 11:1 (ok cualquier tamaño). `ink-muted #B8C7BF` sobre `void` ≥ 7:1. Nunca texto blanco sobre `neon`.
-
-## Tipografía
-
-- **Unbounded 900**: titulares, en mayúsculas, interletrado −2 %, interlineado 0,9. El tipo es la imagen: titulares grandes y apilados.
-- **Kaushan Script**: lockup de marca y una frase firma.
-- **Manrope 400/600/800**: texto, precios (cifras tabulares), UI.
-- Escala (móvil → escritorio): 14 · 16 · 20 · 28 · 40 · 64/96. Líneas de texto de 60–70 caracteres como máximo.
-
-## Layout
-
-Móvil primero, columna única, alineado a la izquierda. El centro se reserva para el vaso del hero.
-
-```
-┌──────────────────────────┐
-│ logo        Mesa 12  🛒 2 │  header fijo, translúcido
-├──────────────────────────┤
-│ ABDUCE                   │
-│ TU GRA-                  │  titular apilado gigante
-│ NIZADO     ╱▔▔╲  (ovni)  │
-│           ╱ ▓▓ ╲  rayo   │
-│          ╱  🥤  ╲ + vaso │
-│ [ Pedir ahora ] Ver carta │
-├──────────────────────────┤
-│ 2x1 todos los miércoles  │  franja lilac
-├──────────────────────────┤
-│ Elige tu sabor           │
-│ ● ● ● ● ● ● ● ● ●  ⟶     │  espectro deslizable de 9 sabores
-├──────────────────────────┤
-│ ¿Cómo lo quieres?        │
-│ Domicilio | Recoger | Mesa│  segmentado, no pasos numerados
-├──────────────────────────┤
-│ Visítanos · horario hoy  │
-└──────────────────────────┘
-          [🛒 Ver pedido $27.000]  barra inferior fija cuando hay carrito
-                         (WhatsApp)  burbuja flotante, encima de la barra
-```
-
-## Movimiento
-
-- Un único momento orquestado: la entrada del hero (el rayo se enciende y el vaso sube).
-- El resto del movimiento responde a acciones: agregar, abrir la hoja de opciones, cambiar de sabor.
-- Sin fade-up por sección ni hover animado en cada tarjeta.
-- `prefers-reduced-motion`: todo pasa a cambios instantáneos y el rayo queda estático.
-
-## Voz
-
-Cercana, paisa suave, humor espacial con medida. Los botones dicen qué pasa: "Agregar al pedido", "Confirmar pedido". Los errores explican qué pasó y cómo arreglarlo, sin disculparse.
+---
+## v1 (archivada)
+Negro plano, tipografía gigante y el verde solo para acciones. Descartada por el cliente.

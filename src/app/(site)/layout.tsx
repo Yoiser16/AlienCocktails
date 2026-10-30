@@ -17,7 +17,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         Saltar al contenido
       </a>
       <SiteHeader />
-      <main id="contenido" className="flex-1">
+      <main id="contenido" className="ambient flex-1">
         {children}
       </main>
       <SiteFooter store={store} />

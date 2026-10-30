@@ -3,6 +3,8 @@ import type { CategoryRow, ProductRow } from "./catalog.schema";
 import type { CatalogProduct } from "./catalog.types";
 
 export interface MenuProduct extends CatalogProduct {
+  /** Slug de la categoría (decide la ilustración en la carta). */
+  categorySlug: string;
   description: string | null;
   imagePath: string | null;
   liquorNote: string | null;
@@ -25,7 +27,7 @@ export interface MenuCategory {
 
 const bySort = <T extends { sort: number }>(a: T, b: T) => a.sort - b.sort;
 
-export function toMenuProduct(row: ProductRow): MenuProduct {
+export function toMenuProduct(row: ProductRow, categorySlug: string): MenuProduct {
   const variants = [...row.product_variants].sort(bySort).map((v) => ({
     id: v.id,
     name: v.name,
@@ -40,6 +42,7 @@ export function toMenuProduct(row: ProductRow): MenuProduct {
     id: row.id,
     slug: row.slug,
     categoryId: row.category_id,
+    categorySlug,
     name: row.name,
     description: row.description,
     imagePath: row.image_path,
@@ -83,7 +86,7 @@ export function toMenu(rows: readonly CategoryRow[]): MenuCategory[] {
       slug: c.slug,
       name: c.name,
       description: c.description,
-      products: [...c.products].sort(bySort).map(toMenuProduct),
+      products: [...c.products].sort(bySort).map((p) => toMenuProduct(p, c.slug)),
     }))
     .filter((c) => c.products.length > 0);
 }
