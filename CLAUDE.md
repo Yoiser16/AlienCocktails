@@ -77,3 +77,12 @@ Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentaci�
 - La verificación de edad va en el HTML inicial (`<dialog open>` + script de arranque en `<head>`); no reabrirla con `showModal()` porque se repinta y se vuelve el LCP.
 - Listas largas de enlaces (`ProductRow`, espectro de sabores) usan `prefetch={false}`.
 - El vaso SVG es un sprite (`CupSprite` en el layout del sitio + `<use>`); no duplicar el dibujo por instancia.
+
+## 3D (src/three)
+- Niveles de calidad en `quality.ts` (0 = solo SVG, 1 = celular, 2 = escritorio) por señales del equipo; sin `detect-gpu` (descarga datos de un CDN). `PerformanceMonitor` baja el dpr en vivo.
+- `useSceneGate` carga el 3D solo con equipo apto + navegador ocioso + contenedor visible; pausa (`frameloop="never"`) fuera de pantalla. El SVG (`CupGlyph`) siempre pinta primero.
+- Escenas (`hero-scene.tsx`, `configurator-scene.tsx`) se importan con `next/dynamic` + `ssr:false`: three no entra en el bundle inicial.
+- Sin postprocesado (bloom): el neón sale de materiales emisivos y blending aditivo.
+- Etiqueta del vaso: textura generada en canvas con `/brand/logo.png`. Al cambiar `map` después de montar, cambiar la `key` del material (three no recompila el shader).
+- Next guarda páginas ocultas con React Activity: el canvas oculto no renderiza y el heap se mantiene estable (probado con 20 montajes). No forzar `forceContextLoss` a mano.
+- Toppings: física simple propia (gravedad + rebote sobre el domo), un `InstancedMesh` por forma. Sin motor de física.
