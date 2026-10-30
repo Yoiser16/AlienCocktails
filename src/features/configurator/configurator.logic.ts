@@ -1,5 +1,6 @@
 import type { CatalogOptionGroup, CatalogProduct } from "@/domains/catalog/catalog.types";
 import type { CartSelection } from "@/domains/pricing/pricing.logic";
+import type { ToppingPiece } from "@/three/cup";
 
 /** Cantidades elegidas por opción. */
 export type Picks = Readonly<Record<string, number>>;
@@ -54,4 +55,26 @@ export function toSelections(picks: Picks): CartSelection[] {
   return Object.entries(picks)
     .filter(([, quantity]) => quantity > 0)
     .map(([optionId, quantity]) => ({ optionId, quantity }));
+}
+
+const PIECES_PER_TOPPING = 3;
+
+/** Piezas que caen en el vaso 3D: tres por cada topping elegido (perlas redondas, el resto gomitas). */
+export function toppingVisuals(product: CatalogProduct, picks: Picks): ToppingPiece[] {
+  return product.optionGroups
+    .filter((g) => groupKind(g) === "multi")
+    .flatMap((g) => g.options)
+    .filter((o) => (picks[o.id] ?? 0) > 0)
+    .flatMap((o) =>
+      Array.from({ length: PIECES_PER_TOPPING }, (_, i) => ({
+        key: `${o.id}-${i}`,
+        color: o.colorHex ?? "#ffffff",
+        shape: /perla/i.test(o.name) ? ("pearl" as const) : ("gummy" as const),
+      })),
+    );
+}
+
+/** Escala del vaso según las onzas (8 oz más pequeño, 16 oz más grande). */
+export function cupScale(sizeOz: number | null): number {
+  return sizeOz ? 0.86 + (sizeOz - 8) * 0.0325 : 1;
 }

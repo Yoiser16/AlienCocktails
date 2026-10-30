@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { Button } from "@/ui/button";
-import { CupGlyph } from "@/ui/cup-glyph";
-import { UfoIcon } from "@/ui/icons";
+import { HeroVisual } from "./hero-visual";
 
 /**
- * Hero: el ovni abduce un granizado con su rayo. Esta versión (SVG + CSS) es la que pinta
- * primero y la que ven los equipos de gama baja; el 3D la reemplaza cuando está listo.
+ * Hero: el ovni abduce un granizado con su rayo (ver HeroVisual para la carga del 3D).
  *
  * En móvil el rayo va entre el titular y los botones para que se vea sin hacer scroll;
  * en escritorio ocupa la columna derecha.
@@ -38,17 +36,7 @@ export function Hero({ flavorColor }: { flavorColor: string }) {
           </Button>
         </div>
 
-        <div
-          className="relative aspect-[3/4] w-[38vw] max-w-[15rem] [grid-area:visual] md:mx-auto md:w-full md:max-w-sm"
-          aria-hidden="true"
-        >
-          <UfoIcon className="absolute top-0 left-1/2 w-[62%] -translate-x-1/2 text-alien drop-shadow-[0_0_24px_rgb(50_220_110/0.6)]" />
-          <div className="hero-beam absolute top-[11%] left-1/2 h-[86%] w-[86%] -translate-x-1/2" />
-          <CupGlyph
-            color={flavorColor}
-            className="hero-cup absolute bottom-[4%] left-1/2 w-[52%] -translate-x-1/2"
-          />
-        </div>
+        <HeroVisual flavorColor={flavorColor} />
       </div>
     </section>
   );

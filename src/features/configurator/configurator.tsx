@@ -11,11 +11,13 @@ import { useCart } from "@/features/cart/cart.store";
 import { cn } from "@/lib/cn";
 import { formatCOP } from "@/lib/money";
 import { Button } from "@/ui/button";
-import { CupGlyph } from "@/ui/cup-glyph";
+import { ConfiguratorVisual } from "./configurator-visual";
 import {
+  cupScale,
   groupKind,
   groupUnits,
   initialPicks,
+  toppingVisuals,
   toSelections,
   updatePicks,
   type Picks,
@@ -69,7 +71,9 @@ export function Configurator({ product }: { product: MenuProduct }) {
   const chosenFlavor = flavor?.options.find((o) => picks[o.id]);
   const cupColor = chosenFlavor?.colorHex ?? product.accentHex ?? "#32dc6e";
   const variant = product.variants.find((v) => v.id === variantId);
-  const cupScale = variant?.sizeOz ? 0.78 + (variant.sizeOz - 8) * 0.03 : 1;
+  const toppings = toppingVisuals(product, picks);
+  // Cada cambio de sabor o de toppings dispara el escaneo del vaso 3D.
+  const scanKey = [chosenFlavor?.id, ...toppings.map((t) => t.key)].join("|");
 
   const onAdd = () => {
     if (!priced) return;
@@ -96,19 +100,12 @@ export function Configurator({ product }: { product: MenuProduct }) {
 
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-start">
-      <div
-        className="relative flex aspect-square items-end justify-center overflow-hidden rounded-[var(--radius-card)] bg-surface md:sticky md:top-24"
-        style={{
-          background: `radial-gradient(70% 60% at 50% 70%, color-mix(in srgb, ${cupColor} 30%, transparent), transparent 70%), var(--color-surface)`,
-        }}
-      >
-        <CupGlyph
-          color={cupColor}
-          className="mb-[8%] w-[42%] transition-transform duration-500"
-          // El tamaño del vaso sigue a la variante elegida.
-          style={{ transform: `scale(${cupScale})`, transformOrigin: "bottom" }}
-        />
-      </div>
+      <ConfiguratorVisual
+        color={cupColor}
+        scale={cupScale(variant?.sizeOz ?? null)}
+        toppings={toppings}
+        scanKey={scanKey}
+      />
 
       <div className="min-w-0">
         <h1 className="font-display text-3xl leading-none font-black tracking-tight uppercase sm:text-5xl">

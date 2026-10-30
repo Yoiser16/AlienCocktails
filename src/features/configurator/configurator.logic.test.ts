@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { granizado } from "@/domains/pricing/pricing.fixtures";
-import { initialPicks, toSelections, updatePicks } from "./configurator.logic";
+import {
+  cupScale,
+  initialPicks,
+  toppingVisuals,
+  toSelections,
+  updatePicks,
+} from "./configurator.logic";
 
 const [sabor, toppings, jeringas] = granizado.optionGroups as [
   (typeof granizado.optionGroups)[number],
@@ -39,5 +45,19 @@ describe("configurador", () => {
       { optionId: "uva", quantity: 1 },
       { optionId: "jeringa", quantity: 2 },
     ]);
+  });
+});
+
+describe("visual del configurador", () => {
+  it("tres piezas por topping, perlas redondas", () => {
+    const pieces = toppingVisuals(granizado, { uva: 1, "perlas-rojas": 1, gomitas: 1, jeringa: 2 });
+    expect(pieces).toHaveLength(6);
+    expect(pieces.filter((p) => p.shape === "pearl")).toHaveLength(3);
+  });
+
+  it("escala por tamaño", () => {
+    expect(cupScale(8)).toBeCloseTo(0.86);
+    expect(cupScale(16)).toBeCloseTo(1.12);
+    expect(cupScale(null)).toBe(1);
   });
 });
