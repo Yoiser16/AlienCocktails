@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Kaushan_Script, Manrope, Unbounded } from "next/font/google";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -23,9 +24,11 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  openGraph: { type: "website", locale: "es_CO", siteName: "Alien Ice Cocktails" },
   title: {
-    default: "Alien Ice Cocktails · Granizados de otro planeta en Niquía",
-    template: "%s · Alien Ice Cocktails",
+    default: "Alien Ice Cocktails | Granizados de otro planeta en Niquía",
+    template: "%s | Alien Ice Cocktails",
   },
   description:
     "Abduce tu granizado: pide a domicilio, para recoger o desde tu mesa en Alien Ice Cocktails, Niquía (Bello).",
