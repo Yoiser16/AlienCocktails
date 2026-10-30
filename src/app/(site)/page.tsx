@@ -11,6 +11,7 @@ import { VisitUs } from "@/features/home/visit-us";
 import { ProductRow } from "@/features/menu/product-row";
 import { BusinessJsonLd } from "@/features/site/business-json-ld";
 import { formatCOP } from "@/lib/money";
+import { StageProvider } from "@/three/stage-provider";
 import { Button } from "@/ui/button";
 import { SectionTitle } from "@/ui/section-title";
 
@@ -29,7 +30,7 @@ export default async function HomePage() {
   const promo = store.promotions[0];
 
   return (
-    <>
+    <StageProvider>
       <BusinessJsonLd store={store} menu={menu} />
       <Hero flavorColor={heroColor} />
 
@@ -88,6 +89,6 @@ export default async function HomePage() {
       <Community instagram={store.instagram} />
 
       <VisitUs store={store} />
-    </>
+    </StageProvider>
   );
 }

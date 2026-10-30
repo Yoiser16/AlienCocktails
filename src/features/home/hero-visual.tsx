@@ -3,14 +3,16 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { SceneBoundary } from "@/three/scene-boundary";
-import { useSceneGate } from "@/three/use-scene-gate";
+import { useStage } from "@/three/stage-provider";
 import { CupImage } from "@/ui/cup-image";
 import { UfoIcon } from "@/ui/icons";
 
+// Arrastra three + drei: se descarga solo cuando el escenario 3D está activo.
+const HeroView = dynamic(() => import("@/three/hero-view"), { ssr: false });
+
 type OrientationPermission = { requestPermission?: () => Promise<"granted" | "denied"> };
 
-/** Safari en iOS (y algunos Chromium) piden permiso para el giroscopio tras un toque; solo aplica en pantallas táctiles. */
+/** Safari en iOS (y algunos Chromium) piden permiso para el giroscopio tras un toque; solo en táctiles. */
 function needsGyroPermission(): boolean {
   return (
     matchMedia("(pointer: coarse)").matches &&
@@ -20,13 +22,14 @@ function needsGyroPermission(): boolean {
   );
 }
 
-// three + R3F (~150 KB gzip) solo se descargan si el equipo puede con el 3D.
-const HeroScene = dynamic(() => import("@/three/hero-scene"), { ssr: false });
-
-/** Visual del hero: foto del vaso real + rayo en CSS al instante, y el 3D encima cuando está listo. */
+/**
+ * Visual del hero: foto del vaso + rayo en CSS al instante; el alien en su nave (3D) encima en
+ * cuanto el escenario compartido está listo.
+ */
 export function HeroVisual({ flavorColor }: { flavorColor: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { tier, load, visible, motion } = useSceneGate(ref);
+  const stage = useStage();
+  // Su avance de scroll mueve la abducción del vaso.
+  const container = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [gyroAsked, setGyroAsked] = useState(false);
 
@@ -37,7 +40,7 @@ export function HeroVisual({ flavorColor }: { flavorColor: string }) {
 
   return (
     <div
-      ref={ref}
+      ref={container}
       className="relative mx-auto aspect-[4/5] w-full max-w-[22rem] md:max-w-md"
       style={{ ["--flavor" as string]: flavorColor, ["--glow" as string]: flavorColor }}
     >
@@ -55,30 +58,22 @@ export function HeroVisual({ flavorColor }: { flavorColor: string }) {
           className="hero-cup absolute bottom-[4%] left-1/2 w-[56%] -translate-x-1/2"
         />
       </div>
-      {load && tier !== null && tier > 0 && (
-        <div
-          aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute -inset-x-[20%] -top-[14%] -bottom-[4%] opacity-0 transition-opacity duration-700",
-            ready && "opacity-100",
-          )}
-        >
-          <SceneBoundary>
-            <HeroScene
-              color={flavorColor}
-              tier={tier === 2 ? 2 : 1}
-              active={visible}
-              motion={motion}
-              onReady={() => setReady(true)}
-            />
-          </SceneBoundary>
-        </div>
+      {stage?.enabled && (
+        <HeroView
+          className="pointer-events-none absolute -inset-x-[25%] -top-[4%] -bottom-[6%]"
+          color={flavorColor}
+          motion={stage.motion}
+          pointer={stage.pointer}
+          section={container}
+          tier={stage.tier === 2 ? 2 : 1}
+          onReady={() => setReady(true)}
+        />
       )}
       {ready && !gyroAsked && needsGyroPermission() && (
         <button
           type="button"
           onClick={askGyro}
-          className="absolute -bottom-2 left-1/2 z-10 -translate-x-1/2 rounded-full bg-void/80 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink ring-1 ring-ink/20"
+          className="absolute -bottom-2 left-1/2 z-40 -translate-x-1/2 rounded-full bg-void/80 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-ink ring-1 ring-ink/20"
         >
           Mover con el celular
         </button>

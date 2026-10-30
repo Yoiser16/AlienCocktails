@@ -81,8 +81,12 @@ Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentaci�
 ## 3D (src/three)
 - Niveles de calidad en `quality.ts` (0 = solo SVG, 1 = celular, 2 = escritorio) por señales del equipo; sin `detect-gpu` (descarga datos de un CDN). `PerformanceMonitor` baja el dpr en vivo.
 - `useSceneGate` carga el 3D solo con equipo apto + navegador ocioso + contenedor visible; pausa (`frameloop="never"`) fuera de pantalla. El SVG (`CupGlyph`) siempre pinta primero.
-- Escenas (`hero-scene.tsx`, `configurator-scene.tsx`) se importan con `next/dynamic` + `ssr:false`: three no entra en el bundle inicial.
+- Home: **un solo canvas** (`stage.tsx`, fijo y sin clics) montado por `StageProvider`; el hero (`hero-view`) y el vaso activo de las tarjetas (`cup-view`) dibujan con drei `<View>`. Solo una tarjeta 3D activa a la vez (hover/foco en escritorio, la del centro del carrusel en táctiles).
+- Todo lo que importa three (`stage`, `hero-view`, `cup-view`, `configurator-scene`) entra con `next/dynamic` + `ssr:false`: three no va en el bundle inicial. `SceneBoundary` evita que un fallo de WebGL tumbe la página.
+- Concepto: el alien del logo (`alien.tsx`, por código) pilota la nave (`ufo.tsx`) y abduce el vaso; con scroll el vaso sube por el rayo.
+- `prefers-reduced-motion` no apaga el 3D: lo deja quieto (Windows lo activa al apagar "efectos de animación").
 - Sin postprocesado (bloom): el neón sale de materiales emisivos y blending aditivo.
 - Etiqueta del vaso: textura generada en canvas con `/brand/logo.png`. Al cambiar `map` después de montar, cambiar la `key` del material (three no recompila el shader).
 - Next guarda páginas ocultas con React Activity: el canvas oculto no renderiza y el heap se mantiene estable (probado con 20 montajes). No forzar `forceContextLoss` a mano.
+- Renders por sabor: `npm run render:cups` (con `npm run dev` en otro puerto, `RENDER_BASE_URL`) fotografía el vaso 3D por cada color de la BD → `public/cups/<hex>.webp` + `src/three/cup-renders.json`. Volver a correrlo al agregar sabores.
 - Toppings: física simple propia (gravedad + rebote sobre el domo), un `InstancedMesh` por forma. Sin motor de física.
