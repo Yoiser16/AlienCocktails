@@ -1,5 +1,6 @@
 import { getStoreConfig } from "@/domains/store/store.repo";
 import { AgeGate } from "@/features/site/age-gate";
+import { QrNotice } from "@/features/site/qr-notice";
 import { SiteFooter } from "@/features/site/site-footer";
 import { SiteHeader } from "@/features/site/site-header";
 import { WhatsAppFab } from "@/features/site/whatsapp-fab";
@@ -17,6 +18,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         Saltar al contenido
       </a>
       <SiteHeader />
+      <QrNotice />
       <main id="contenido" className="ambient flex-1">
         {children}
       </main>

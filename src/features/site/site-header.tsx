@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CartButton } from "@/features/cart/cart-button";
+import { TableBadge } from "@/features/checkout/table-badge";
 
 export function SiteHeader() {
   return (
@@ -16,6 +17,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Principal" className="flex items-center gap-1">
+          <TableBadge />
           <Link
             href="/menu"
             className="rounded-full px-4 py-2 text-sm font-bold text-ink-muted hover:text-ink"
