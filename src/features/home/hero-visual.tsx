@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { SceneBoundary } from "@/three/scene-boundary";
 import { useSceneGate } from "@/three/use-scene-gate";
 import { CupImage } from "@/ui/cup-image";
 import { UfoIcon } from "@/ui/icons";
@@ -62,13 +63,15 @@ export function HeroVisual({ flavorColor }: { flavorColor: string }) {
             ready && "opacity-100",
           )}
         >
-          <HeroScene
-            color={flavorColor}
-            tier={tier === 2 ? 2 : 1}
-            active={visible}
-            motion={motion}
-            onReady={() => setReady(true)}
-          />
+          <SceneBoundary>
+            <HeroScene
+              color={flavorColor}
+              tier={tier === 2 ? 2 : 1}
+              active={visible}
+              motion={motion}
+              onReady={() => setReady(true)}
+            />
+          </SceneBoundary>
         </div>
       )}
       {ready && !gyroAsked && needsGyroPermission() && (

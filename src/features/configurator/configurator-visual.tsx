@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { ToppingPiece } from "@/three/cup";
+import { SceneBoundary } from "@/three/scene-boundary";
 import { useSceneGate } from "@/three/use-scene-gate";
 import { CupImage } from "@/ui/cup-image";
 
@@ -48,16 +49,18 @@ export function ConfiguratorVisual({ color, scale, toppings, syringes }: Configu
             ready && "opacity-100",
           )}
         >
-          <ConfiguratorScene
-            color={color}
-            scale={scale}
-            toppings={toppings}
-            syringes={syringes}
-            tier={tier === 2 ? 2 : 1}
-            active={visible}
-            motion={motion}
-            onReady={() => setReady(true)}
-          />
+          <SceneBoundary>
+            <ConfiguratorScene
+              color={color}
+              scale={scale}
+              toppings={toppings}
+              syringes={syringes}
+              tier={tier === 2 ? 2 : 1}
+              active={visible}
+              motion={motion}
+              onReady={() => setReady(true)}
+            />
+          </SceneBoundary>
         </div>
       )}
       {ready && (
