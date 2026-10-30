@@ -4,6 +4,8 @@ export interface CatalogOption {
   id: string;
   groupId: string;
   name: string;
+  /** Nota visible, p. ej. el licor del sabor. */
+  description: string | null;
   priceDelta: COP;
   available: boolean;
   colorHex: string | null;
