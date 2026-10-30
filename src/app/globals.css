@@ -50,6 +50,13 @@ body {
   border-radius: 6px;
 }
 
+/* El botón de WhatsApp sube cuando hay una barra de acción fija abajo (solo en móvil). */
+@media (width < 48rem) {
+  body:has([data-sticky-bar]) {
+    --cart-bar-height: 5.5rem;
+  }
+}
+
 /* ── Hero: rayo de abducción (versión ligera, sin WebGL) ── */
 .hero-stars {
   background:

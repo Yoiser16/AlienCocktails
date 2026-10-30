@@ -110,7 +110,7 @@ export function Configurator({ product }: { product: MenuProduct }) {
         />
       </div>
 
-      <div>
+      <div className="min-w-0">
         <h1 className="font-display text-3xl leading-none font-black tracking-tight uppercase sm:text-5xl">
           {product.name}
         </h1>
@@ -163,7 +163,8 @@ export function Configurator({ product }: { product: MenuProduct }) {
               <ul className={cn("mt-3 grid gap-2", kind !== "counter" && "sm:grid-cols-2")}>
                 {group.options.map((o) => {
                   const count = picks[o.id] ?? 0;
-                  const full = units >= group.maxSelect && count === 0;
+                  // En un grupo de elección única elegir otra opción reemplaza la actual; nunca está lleno.
+                  const full = kind === "multi" && units >= group.maxSelect && count === 0;
                   if (kind === "counter") {
                     return (
                       <li
@@ -230,7 +231,10 @@ export function Configurator({ product }: { product: MenuProduct }) {
           );
         })}
 
-        <div className="sticky bottom-0 -mx-4 mt-10 border-t border-ink/10 bg-void/90 px-4 py-4 backdrop-blur-md md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+        <div
+          data-sticky-bar
+          className="sticky bottom-0 -mx-4 mt-10 border-t border-ink/10 bg-void/90 px-4 py-4 backdrop-blur-md md:static md:mx-0 md:border-0 md:bg-transparent md:p-0"
+        >
           {problem && (
             <p className="mb-3 text-sm font-bold text-warn" role="status">
               {problem}
@@ -263,7 +267,8 @@ export function Configurator({ product }: { product: MenuProduct }) {
                 disabled={!priced || !product.available}
                 onClick={onAdd}
               >
-                Agregar al pedido
+                Agregar
+                <span className="hidden sm:inline">al pedido</span>
                 <span className="tabular-nums" aria-live="polite">
                   {priced ? formatCOP(priced.lineTotal) : ""}
                 </span>

@@ -30,6 +30,8 @@ interface CartState {
 /** localStorage puede no existir o lanzar (modo privado, sitio bloqueado): el carrito sigue en memoria. */
 const safeStorage: StateStorage = {
   getItem: (name) => {
+    // En el servidor no hay carrito (Node 26 expone un localStorage experimental que avisa al tocarlo).
+    if (typeof window === "undefined") return null;
     try {
       return localStorage.getItem(name);
     } catch {
