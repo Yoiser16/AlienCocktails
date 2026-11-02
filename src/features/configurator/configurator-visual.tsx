@@ -28,11 +28,25 @@ export function ConfiguratorVisual({ color, scale, toppings, syringes }: Configu
   return (
     <div
       ref={ref}
-      className="relative flex aspect-square items-end justify-center overflow-hidden rounded-[var(--radius-card)] bg-surface md:sticky md:top-24"
+      className="relative flex aspect-square items-end justify-center overflow-hidden rounded-[1.75rem] border border-ink/[0.06] md:sticky md:top-24"
       style={{
-        background: `radial-gradient(70% 60% at 50% 70%, color-mix(in srgb, ${color} 30%, transparent), transparent 70%), var(--color-surface)`,
+        background: [
+          // Rayo que baja sobre el vaso y piso iluminado del color del sabor.
+          `radial-gradient(22% 75% at 50% 0%, color-mix(in srgb, ${color} 20%, transparent), transparent 100%)`,
+          `radial-gradient(40% 9% at 50% 86%, color-mix(in srgb, ${color} 55%, transparent), transparent 100%)`,
+          `radial-gradient(75% 55% at 50% 78%, color-mix(in srgb, ${color} 16%, transparent), transparent 75%)`,
+          "linear-gradient(to bottom, var(--color-void), var(--color-surface))",
+        ].join(", "),
       }}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-[30%] bottom-[12.5%] h-px opacity-70"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
+          boxShadow: `0 0 14px ${color}`,
+        }}
+      />
       <div
         className={cn(
           "mb-[6%] w-[46%] origin-bottom transition-[transform,opacity] duration-500",
