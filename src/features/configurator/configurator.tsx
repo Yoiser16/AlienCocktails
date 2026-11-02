@@ -89,6 +89,7 @@ export function Configurator({ product }: { product: MenuProduct }) {
         ),
         accentHex: cupColor,
         slug: product.slug,
+        categorySlug: product.categorySlug,
       },
     });
     setAdded(true);

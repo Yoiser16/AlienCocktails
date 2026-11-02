@@ -5,6 +5,11 @@ import { CupGlyph } from "./cup-glyph";
 
 const available = new Set<string>(renders);
 
+/** Categorías que se sirven en el vaso de icopor de la marca (llevan foto del vaso). */
+const CUP_CATEGORIES = new Set(["granizados"]);
+
+export const servedInCup = (categorySlug: string) => CUP_CATEGORIES.has(categorySlug);
+
 /** Proporción aproximada de los renders (alto / ancho); object-contain absorbe la diferencia. */
 const RATIO = 1.5;
 

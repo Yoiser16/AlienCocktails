@@ -4,10 +4,7 @@ import { flavorGroup } from "@/domains/catalog/catalog.logic";
 import { cn } from "@/lib/cn";
 import { formatCOP } from "@/lib/money";
 import { CategoryIcon } from "@/ui/category-icon";
-import { CupImage } from "@/ui/cup-image";
-
-/** Categorías que se sirven en el vaso de icopor de la marca (llevan foto del vaso). */
-const CUP_CATEGORIES = new Set(["granizados"]);
+import { CupImage, servedInCup } from "@/ui/cup-image";
 
 function accentFor(product: MenuProduct): string {
   const firstFlavor = flavorGroup(product)?.options.find((o) => o.colorHex)?.colorHex;
@@ -19,7 +16,7 @@ export function ProductRow({ product }: { product: MenuProduct }) {
   const accent = accentFor(product);
   const sizes = product.variants.length > 1 ? product.variants.map((v) => v.name).join(", ") : null;
   const subtitle = product.description ?? sizes;
-  const withCup = CUP_CATEGORIES.has(product.categorySlug);
+  const withCup = servedInCup(product.categorySlug);
   return (
     <li>
       <Link

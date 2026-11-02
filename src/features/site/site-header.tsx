@@ -22,7 +22,7 @@ export function SiteHeader() {
             className="h-14 w-auto drop-shadow-[0_0_14px_rgb(0_230_0/0.35)] transition-transform duration-300 group-hover:scale-105 md:h-16"
           />
           <span className="hidden border-l border-ink/15 pl-4 text-[0.65rem] leading-relaxed font-semibold tracking-[0.2em] text-ink-muted uppercase sm:block">
-            Granizados con licor
+            Cócteles y granizados
             <span className="block text-ink">Niquía · Bello</span>
           </span>
         </Link>

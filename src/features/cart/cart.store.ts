@@ -16,6 +16,8 @@ export interface CartLine extends CartLineInput {
     optionNames: string[];
     accentHex: string | null;
     slug: string;
+    /** Categoría del producto (decide si se muestra el vaso o el ícono). Falta en carritos viejos. */
+    categorySlug?: string;
   };
 }
 

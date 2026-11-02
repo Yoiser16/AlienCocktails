@@ -198,6 +198,18 @@ html[data-age-ok] .age-gate {
   }
 }
 
+/* Entrada con masa: sube y aparece; el retraso escalonado llega por --delay. */
+.rise-in {
+  animation: rise-in 0.9s cubic-bezier(0.32, 0.72, 0, 1) var(--delay, 0ms) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
 @keyframes cup-float {
   50% {
     transform: translateY(-6%) rotate(-3deg);
