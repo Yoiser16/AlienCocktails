@@ -12,7 +12,7 @@ export function CartButton() {
   return (
     <Link
       href="/carrito"
-      className="relative flex size-11 items-center justify-center rounded-full text-ink hover:bg-ink/8"
+      className="relative flex size-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-neon/60 hover:bg-neon/5"
       aria-label={visible > 0 ? `Tu pedido, ${visible} productos` : "Tu pedido, vacío"}
     >
       <ShoppingBag className="size-5" aria-hidden="true" />

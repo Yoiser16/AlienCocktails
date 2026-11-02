@@ -18,7 +18,7 @@ export default async function MenuPage() {
 
       <nav
         aria-label="Categorías"
-        className="sticky top-16 z-30 -mx-4 mt-6 border-b border-ink/8 bg-void/95"
+        className="sticky top-[4.5rem] z-30 -mx-4 mt-6 border-b border-ink/8 bg-void md:top-20"
       >
         <ul className="flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-3">
           {menu.map((c) => (
@@ -39,7 +39,7 @@ export default async function MenuPage() {
           key={c.id}
           id={c.slug}
           aria-labelledby={`${c.slug}-title`}
-          className="scroll-mt-36 pt-10"
+          className="scroll-mt-40 pt-10"
         >
           <h2
             id={`${c.slug}-title`}
