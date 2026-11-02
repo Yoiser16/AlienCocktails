@@ -29,10 +29,10 @@ export default function TermsPage() {
         El costo del envío depende de tu barrio y se muestra antes de confirmar. Los tiempos de
         entrega son estimados y pueden variar en horas de alta demanda.
       </p>
-      <h2>Nargila</h2>
+      <h2>Narguile</h2>
       <p>
-        El servicio de nargila es solo en el local. Se deja la cédula o un depósito de $100.000, que
-        se devuelve al terminar el servicio una vez se verifica el estado de la nargila.
+        El servicio de narguile es solo en el local. Se deja la cédula o un depósito de $100.000, que
+        se devuelve al terminar el servicio una vez se verifica el estado de la narguile.
       </p>
     </LegalPage>
   );

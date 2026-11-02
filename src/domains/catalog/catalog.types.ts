@@ -43,7 +43,7 @@ export interface CatalogProduct {
   name: string;
   available: boolean;
   containsAlcohol: boolean;
-  /** Solo se puede pedir en estas modalidades (p. ej. nargila solo en mesa). */
+  /** Solo se puede pedir en estas modalidades (p. ej. narguile solo en mesa). */
   modes: readonly OrderMode[];
   variants: CatalogVariant[];
   optionGroups: CatalogOptionGroup[];

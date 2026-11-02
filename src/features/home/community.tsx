@@ -31,7 +31,7 @@ export function Community({ instagram }: { instagram: string }) {
           </p>
           <div className="mt-6">
             <Button asChild variant="secondary">
-              <a href={`https://instagram.com/${instagram}`} rel="noopener" target="_blank">
+              <a href={`https://www.instagram.com/${instagram}/`} rel="noopener" target="_blank">
                 Síguenos en Instagram
               </a>
             </Button>

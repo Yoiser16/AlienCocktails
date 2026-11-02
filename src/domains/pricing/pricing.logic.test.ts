@@ -160,10 +160,10 @@ describe("priceLine", () => {
     );
   });
 
-  it("solo vende nargila en la mesa", () => {
-    const nargila = { productId: "nargila", variantId: "n1", quantity: 1, selections: [] };
-    expectCode(() => priceLine(nargila, catalog, "delivery"), "MODE_NOT_ALLOWED");
-    expect(priceLine(nargila, catalog, "table").lineTotal).toBe(35000);
+  it("solo vende narguile en la mesa", () => {
+    const narguile = { productId: "narguile", variantId: "n1", quantity: 1, selections: [] };
+    expectCode(() => priceLine(narguile, catalog, "delivery"), "MODE_NOT_ALLOWED");
+    expect(priceLine(narguile, catalog, "table").lineTotal).toBe(35000);
   });
 
   it("rechaza productos y variantes que no existen", () => {

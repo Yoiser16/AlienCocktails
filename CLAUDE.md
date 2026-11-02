@@ -63,7 +63,7 @@ supabase/migrations/  SQL versionado · supabase/seed.sql  carta real
 - Granizado: 3 toppings gratis, extra $1.000 c/u (configurable); jeringa de shot $2.000.
 - 2x1 miércoles: por cada 2 granizados, el de menor precio base sale gratis; extras se cobran.
 - Barra: tablet vinculada (usuario Supabase tipo device) + PIN de 4 dígitos por empleado. Admin con correo.
-- Vapers fuera de la web; nargila solo en mesa.
+- Vapers fuera de la web; narguile solo en mesa.
 - QR de mesa: token HMAC con versión (rotar versión invalida QR impresos).
 - Rate limiting en Postgres (`hit_rate_limit`), no en memoria.
 - Datos marcados `EJEMPLO` en `supabase/seed.sql` (horarios, zonas, toppings, cuentas) están pendientes de confirmar con el negocio.

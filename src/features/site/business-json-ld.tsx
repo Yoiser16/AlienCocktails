@@ -25,7 +25,7 @@ export function BusinessJsonLd({ store, menu }: { store: StoreConfig; menu: Menu
       addressRegion: "Antioquia",
       addressCountry: "CO",
     },
-    sameAs: [`https://instagram.com/${store.instagram}`],
+    sameAs: [`https://www.instagram.com/${store.instagram}/`],
     openingHoursSpecification: store.hours.map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: `https://schema.org/${SCHEMA_DAYS[h.weekday]}`,

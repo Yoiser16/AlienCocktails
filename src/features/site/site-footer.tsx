@@ -27,7 +27,7 @@ export function SiteFooter({ store }: { store: StoreConfig }) {
             <li>
               <a
                 className="hover:text-ink"
-                href={`https://instagram.com/${store.instagram}`}
+                href={`https://www.instagram.com/${store.instagram}/`}
                 rel="noopener"
               >
                 Instagram @{store.instagram}

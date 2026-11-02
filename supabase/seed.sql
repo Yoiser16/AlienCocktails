@@ -14,10 +14,11 @@ insert into public.dining_tables (number, label)
 select n, 'Mesa ' || n from generate_series(1, 15) as n          -- EJEMPLO: 15 mesas
 on conflict (number) do nothing;
 
-insert into public.settings (whatsapp, address, transfer_accounts, prep_minutes)
+insert into public.settings (whatsapp, instagram, address, transfer_accounts, prep_minutes)
 values (
   '573005728022',
-  'Bomba Texaco, Barrio Obrero · Niquía, Bello, Antioquia',
+  'alien.cocktails',
+  'Dg. 56 #42-188, Ciudad Niquía, Bello, Antioquia',
   '[{"provider":"Nequi","number":"3005728022","holder":"Alien Ice Cocktails"},
     {"provider":"Daviplata","number":"3005728022","holder":"Alien Ice Cocktails"}]', -- EJEMPLO
   15
@@ -40,7 +41,7 @@ insert into public.delivery_zones (name, neighborhoods, fee, min_order, eta_minu
 do $$
 declare
   c_granizados uuid; c_peceras uuid; c_cremosos uuid; c_shots uuid; c_chelas uuid;
-  c_cocteles uuid; c_bebidas uuid; c_mekato uuid; c_botellas uuid; c_nargila uuid;
+  c_cocteles uuid; c_bebidas uuid; c_mekato uuid; c_botellas uuid; c_narguile uuid;
   p uuid; g uuid; v8 uuid; v12 uuid; v16 uuid;
   flavor record; topping record;
 begin
@@ -65,7 +66,7 @@ begin
   insert into public.categories (slug, name, sort) values
     ('botellas', 'Botellas', 9) returning id into c_botellas;
   insert into public.categories (slug, name, description, sort) values
-    ('nargila', 'Nargila', 'Servicio solo en el local.', 10) returning id into c_nargila;
+    ('narguile', 'Narguile', 'Servicio solo en el local.', 10) returning id into c_narguile;
 
   -- ── Granizado Galáctico (pieza estrella del configurador) ──
   insert into public.products (category_id, slug, name, description, accent_hex, configurable, featured, sort)
@@ -286,13 +287,13 @@ begin
     ('jose-cuervo', 140000), ('johnnie-walker', 125000), ('jimador', 135000), ('buchanans-master', 240000)
   ) as v(slug, price) on v.slug = pr.slug;
 
-  -- ── Nargila (solo en mesa) ──
+  -- ── Narguile (solo en mesa) ──
   insert into public.products (category_id, slug, name, description, contains_alcohol, modes, sort)
-  values (c_nargila, 'nargila', 'Servicio de nargila',
+  values (c_narguile, 'narguile', 'Servicio de narguile',
           'Por hora, con 2 carbones y el líquido de tu elección. Se deja la cédula o $100.000 de depósito.',
           false, '{table}', 1) returning id into p;
   insert into public.product_variants (product_id, name, price, sort) values
-    (p, 'Nargila sencilla · 1 hora', 35000, 1), (p, 'Nargila grande · 1 hora', 45000, 2);
+    (p, 'Narguile sencilla · 1 hora', 35000, 1), (p, 'Narguile grande · 1 hora', 45000, 2);
   insert into public.option_groups (product_id, name, min_select, max_select, allow_repeat, sort)
   values (p, 'Carbón adicional', 0, 4, true, 1) returning id into g;
   insert into public.options (group_id, name, price_delta, sort) values (g, 'Carbón adicional', 10000, 1);

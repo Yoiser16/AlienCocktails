@@ -22,7 +22,7 @@ const ICONS: Record<string, LucideIcon> = {
   bebidas: CupSoda,
   mekato: Popcorn,
   botellas: Wine,
-  nargila: Flame,
+  narguile: Flame,
 };
 
 /** Ícono de línea con brillo de neón para productos sin foto. */

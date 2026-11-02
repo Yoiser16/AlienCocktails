@@ -90,11 +90,11 @@ export const granizado: CatalogProduct = {
   ],
 };
 
-export const nargila: CatalogProduct = {
-  id: "nargila",
-  slug: "nargila",
-  categoryId: "nargila",
-  name: "Nargila",
+export const narguile: CatalogProduct = {
+  id: "narguile",
+  slug: "narguile",
+  categoryId: "narguile",
+  name: "Narguile",
   available: true,
   containsAlcohol: false,
   modes: ["table"],
@@ -103,5 +103,5 @@ export const nargila: CatalogProduct = {
 };
 
 export const catalog: ReadonlyMap<string, CatalogProduct> = new Map(
-  [granizado, nargila].map((p) => [p.id, p]),
+  [granizado, narguile].map((p) => [p.id, p]),
 );
