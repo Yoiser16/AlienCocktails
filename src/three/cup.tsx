@@ -32,6 +32,15 @@ const LIQUID_Y = HEIGHT - 0.09;
 const radiusAt = (y: number) => BOTTOM_R + ((TOP_R - BOTTOM_R) * y) / HEIGHT;
 const LIQUID_R = radiusAt(LIQUID_Y) - WALL;
 
+// El granizado sobresale en domo (casquete esférico de altura DOME_H sobre LIQUID_Y).
+const DOME_H = 0.14;
+const DOME_RS = (LIQUID_R ** 2 + DOME_H ** 2) / (2 * DOME_H);
+const DOME_THETA = Math.asin(LIQUID_R / DOME_RS);
+const DOME_CENTER_Y = LIQUID_Y + DOME_H - DOME_RS;
+/** Altura de la superficie del domo a una distancia d del eje. */
+const domeY = (x: number, z: number) =>
+  DOME_CENTER_Y + Math.sqrt(Math.max(0, DOME_RS ** 2 - x * x - z * z));
+
 function lathe(points: [number, number][], segments = 64) {
   return new LatheGeometry(
     points.map(([r, y]) => new Vector2(r, y)),
@@ -73,6 +82,8 @@ export interface ToppingPiece {
 
 interface Particle {
   pos: Vector3;
+  /** Altura de reposo sobre el domo. */
+  rest: number;
   vel: number;
   rot: Vector3;
   spin: Vector3;
@@ -100,8 +111,10 @@ function restSpot(index: number): [number, number] {
 
 function spawn(index: number, falling: boolean): Particle {
   const [x, z] = restSpot(index);
+  const rest = domeY(x, z);
   return {
-    pos: new Vector3(x, falling ? LIQUID_Y + 1.6 + (index % 5) * 0.18 : LIQUID_Y, z),
+    pos: new Vector3(x, falling ? rest + 1.6 + (index % 5) * 0.18 : rest, z),
+    rest,
     vel: 0,
     rot: new Vector3(index, index * 0.7, 0),
     spin: new Vector3(3 + (index % 3), 2 + (index % 4), 0),
@@ -153,8 +166,8 @@ function Toppings({
         p.vel += GRAVITY * delta;
         p.pos.y += p.vel * delta;
         p.rot.addScaledVector(p.spin, delta);
-        if (p.pos.y <= LIQUID_Y) {
-          p.pos.y = LIQUID_Y;
+        if (p.pos.y <= p.rest) {
+          p.pos.y = p.rest;
           p.floating = true;
         }
       }
@@ -192,9 +205,14 @@ function Straw({ angle }: { angle: number }) {
   return (
     <group position={[Math.cos(angle) * 0.24, LIQUID_Y - 0.4, Math.sin(angle) * 0.24]}>
       <group rotation={[Math.sin(angle) * 0.32, 0, -Math.cos(angle) * 0.32]}>
-        <mesh position={[0, 0.75, 0]}>
-          <cylinderGeometry args={[0.04, 0.04, 1.5, 14, 1, true]} />
-          <meshStandardMaterial color="#ff3b3f" roughness={0.3} side={DoubleSide} />
+        <mesh position={[0, 0.7, 0]}>
+          <cylinderGeometry args={[0.034, 0.034, 1.4, 16, 1, true]} />
+          <meshStandardMaterial
+            color="#e8202a"
+            roughness={0.18}
+            metalness={0.05}
+            side={DoubleSide}
+          />
         </mesh>
       </group>
     </group>
@@ -339,14 +357,18 @@ export function Cup({
         />
       </mesh>
       {/* Granizado */}
-      <mesh position={[0, LIQUID_Y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[LIQUID_R + 0.004, 48]} />
-        <meshStandardMaterial
+      <mesh position={[0, DOME_CENTER_Y, 0]}>
+        <sphereGeometry args={[DOME_RS, 48, 10, 0, Math.PI * 2, 0, DOME_THETA]} />
+        <meshPhysicalMaterial
           key={texKey}
           ref={slush}
           color={color}
           map={textures?.slush ?? null}
-          roughness={0.32}
+          bumpMap={textures?.slush ?? null}
+          bumpScale={0.8}
+          roughness={0.42}
+          clearcoat={0.7}
+          clearcoatRoughness={0.3}
         />
       </mesh>
       <Straw angle={local(2.75)} />

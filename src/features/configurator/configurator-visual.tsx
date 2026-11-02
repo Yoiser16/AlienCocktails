@@ -31,22 +31,14 @@ export function ConfiguratorVisual({ color, scale, toppings, syringes }: Configu
       className="relative flex aspect-square items-end justify-center overflow-hidden rounded-[1.75rem] border border-ink/[0.06] md:sticky md:top-24"
       style={{
         background: [
-          // Rayo que baja sobre el vaso y piso iluminado del color del sabor.
-          `radial-gradient(22% 75% at 50% 0%, color-mix(in srgb, ${color} 20%, transparent), transparent 100%)`,
-          `radial-gradient(40% 9% at 50% 86%, color-mix(in srgb, ${color} 55%, transparent), transparent 100%)`,
-          `radial-gradient(75% 55% at 50% 78%, color-mix(in srgb, ${color} 16%, transparent), transparent 75%)`,
-          "linear-gradient(to bottom, var(--color-void), var(--color-surface))",
+          // Estudio: luz suave arriba, halo del sabor detrás del vaso y viñeta oscura.
+          "radial-gradient(55% 35% at 50% 0%, rgb(255 255 255 / 0.07), transparent 100%)",
+          `radial-gradient(42% 38% at 50% 52%, color-mix(in srgb, ${color} 18%, transparent), transparent 100%)`,
+          "radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55) 100%)",
+          "linear-gradient(to bottom, #050b0a, #0a1411)",
         ].join(", "),
       }}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[30%] bottom-[12.5%] h-px opacity-70"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
-          boxShadow: `0 0 14px ${color}`,
-        }}
-      />
       <div
         className={cn(
           "mb-[6%] w-[46%] origin-bottom transition-[transform,opacity] duration-500",
@@ -78,7 +70,7 @@ export function ConfiguratorVisual({ color, scale, toppings, syringes }: Configu
         </div>
       )}
       {ready && (
-        <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-void/70 px-3 py-1 text-xs text-ink-muted">
+        <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[0.65rem] font-semibold tracking-[0.2em] text-ink-muted/80 uppercase">
           Arrastra para girarlo
         </p>
       )}
