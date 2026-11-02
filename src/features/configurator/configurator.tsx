@@ -149,8 +149,8 @@ export function Configurator({ product }: { product: MenuProduct }) {
                   />
                   {v.sizeOz ? (
                     <span className="font-display text-2xl leading-none font-black tabular-nums sm:text-3xl">
-                      {v.sizeOz}
-                      <span className="ml-1 font-sans text-xs font-bold tracking-widest text-ink-muted uppercase">
+                      {v.sizeOz}{" "}
+                      <span className="font-sans text-xs font-bold tracking-widest text-ink-muted uppercase">
                         oz
                       </span>
                     </span>

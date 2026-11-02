@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getStoreConfig } from "@/domains/store/store.repo";
 import { CheckoutForm } from "@/features/checkout/checkout-form";
+import { OrderSteps } from "@/ui/order-steps";
 import { placeOrderAction, quoteAction } from "./actions";
 
 export const metadata: Metadata = {
@@ -12,7 +13,8 @@ export default async function CheckoutPage() {
   const store = await getStoreConfig();
   return (
     <div className="mx-auto max-w-5xl px-4 pt-10">
-      <h1 className="neon-sign font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-6xl">
+      <OrderSteps current={2} />
+      <h1 className="neon-sign mt-6 font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-6xl">
         Aterriza tu pedido
       </h1>
       <div className="mt-8">
