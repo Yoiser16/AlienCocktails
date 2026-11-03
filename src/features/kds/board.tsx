@@ -1,6 +1,18 @@
 "use client";
 
-import { Bell, BellOff, Bike, LogOut, PackageX, QrCode, Store, Wifi, WifiOff } from "lucide-react";
+import {
+  ArrowLeft,
+  Bell,
+  BellOff,
+  Bike,
+  LogOut,
+  PackageX,
+  QrCode,
+  Store,
+  Wifi,
+  WifiOff,
+} from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import type {
   ActionResult,
@@ -62,10 +74,13 @@ const POLL_MS = 30_000;
 export function KitchenBoard({
   initial,
   operatorName,
+  canOpenPanel,
   actions,
 }: {
   initial: Board;
   operatorName: string;
+  /** El administrador ve un atajo para volver al panel. */
+  canOpenPanel: boolean;
   actions: BoardActions;
 }) {
   const [board, setBoard] = useState(initial);
@@ -142,6 +157,15 @@ export function KitchenBoard({
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 flex flex-wrap items-center gap-3 bg-void/95 px-4 py-3 shadow-[0_1px_0_rgb(0_230_0/0.35)]">
+        {canOpenPanel && (
+          <Link
+            href="/panel"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-ink-muted ring-1 ring-ink/15 transition-colors hover:text-ink hover:ring-ink/35"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Panel
+          </Link>
+        )}
         <h1 className="font-display text-xl font-black uppercase">Barra</h1>
         <span className="text-sm text-ink-muted">{operatorName}</span>
         <span

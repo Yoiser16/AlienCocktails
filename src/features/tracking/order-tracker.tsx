@@ -13,6 +13,7 @@ import { supabaseBrowser } from "@/lib/supabase/browser";
 import { Button } from "@/ui/button";
 import { UfoIcon, WhatsAppIcon } from "@/ui/icons";
 import { compressImage } from "./compress-image";
+import { SaveLinkButton } from "./save-link-button";
 
 const STEP_LABEL: Record<OrderStatus, string> = {
   received: "Recibido",
@@ -156,7 +157,9 @@ export function OrderTracker({
         {!failed && (
           <ol className="mt-8 grid gap-3" aria-label="Avance del pedido">
             {steps.map((s, i) => {
-              const state = i < current ? "done" : i === current ? "now" : "next";
+              // El último paso alcanzado (entregado) ya no está en curso: se marca como hecho.
+              const state =
+                i < current || (i === current && done) ? "done" : i === current ? "now" : "next";
               return (
                 <li
                   key={s}
@@ -188,18 +191,21 @@ export function OrderTracker({
           </ol>
         )}
 
-        <Button asChild variant="secondary" className="mt-8">
-          <a
-            href={whatsappLink(
-              whatsapp,
-              `Hola Alien, tengo una pregunta sobre mi pedido #${view.number}`,
-            )}
-            target="_blank"
-            rel="noopener"
-          >
-            <WhatsAppIcon /> Escribir por WhatsApp
-          </a>
-        </Button>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild variant="secondary">
+            <a
+              href={whatsappLink(
+                whatsapp,
+                `Hola Alien, tengo una pregunta sobre mi pedido #${view.number}`,
+              )}
+              target="_blank"
+              rel="noopener"
+            >
+              <WhatsAppIcon /> Escribir por WhatsApp
+            </a>
+          </Button>
+          <SaveLinkButton number={view.number} />
+        </div>
       </section>
 
       <aside className="space-y-6">

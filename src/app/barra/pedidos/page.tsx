@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { loadBoard } from "@/domains/ordering/kitchen.service";
-import { requireOperator } from "@/domains/staff/staff.service";
+import { getAdmin, requireOperator } from "@/domains/staff/staff.service";
 import { KitchenBoard } from "@/features/kds/board";
 import { UfoIcon } from "@/ui/icons";
 import {
@@ -29,11 +29,12 @@ export default function KitchenPage() {
 
 async function Kitchen() {
   const operator = await requireOperator();
-  const board = await loadBoard();
+  const [board, admin] = await Promise.all([loadBoard(), getAdmin()]);
   return (
     <KitchenBoard
       initial={board}
       operatorName={operator.name}
+      canOpenPanel={admin !== null}
       actions={{
         load: loadBoardAction,
         change: changeStatusAction,
