@@ -37,6 +37,9 @@
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
   .shot { border-radius: 4mm; border: 0.3mm solid rgba(0,230,0,.25); display: block; width: 100%; object-fit: cover; object-position: top; }
+  .shot.full { height: auto; object-fit: contain; margin-top: 7mm; }
+  a { color: inherit; text-decoration: none; }
+  a.site { color: var(--neon); }
   .cap { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
   .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 7.5pt; color: rgba(169,186,176,.7); letter-spacing: 1.2pt; text-transform: uppercase; padding-top: 6mm; }
   table { width: 100%; border-collapse: collapse; font-size: 10.4pt; }
@@ -75,7 +78,7 @@
   <div class="content">
     <div class="brand">
       <img src="../fuente/logo.png" alt="Alien Ice Cocktails" />
-      <div class="by">Propuesta preparada por<b>Vórtice Digital</b>vorticedigital.site</div>
+      <a class="by" href="https://vorticedigital.site">Propuesta preparada por<b>Vórtice Digital</b>vorticedigital.site</a>
     </div>
     <h1>Tu propia app<br />de pedidos<span class="script">abducida por Alien</span></h1>
     <p class="lead" style="margin-top:7mm">Una plataforma con la marca Alien para recibir pedidos a domicilio, para recoger y desde la mesa por QR, sin pagar comisión por cada pedido.</p>
@@ -92,18 +95,18 @@
 <div class="page">
   <span class="eyebrow">La oportunidad</span>
   <h2>Hoy cada pedido<br />depende de un <span class="neon">chat</span></h2>
-  <p class="lead" style="margin-top:6mm">Los pedidos llegan por WhatsApp o con el mesero. Funciona, pero en las noches de más movimiento eso se convierte en mensajes sin responder, pedidos mal anotados y clientes esperando.</p>
+  <p class="lead" style="margin-top:6mm">Los pedidos llegan por WhatsApp o en la barra. Funciona, pero en las noches de más movimiento eso se convierte en mensajes sin responder, pedidos mal anotados y filas para pedir.</p>
   <div class="grid2" style="margin-top:8mm">
     <div class="card"><div class="in"><span class="num">01</span><h4 style="margin-top:2mm">Tiempo de la barra</h4><p>Alguien tiene que leer, preguntar sabor, tamaño, toppings y dirección, calcular el total y pasarlo a la barra. Uno por uno.</p></div></div>
     <div class="card"><div class="in"><span class="num">02</span><h4 style="margin-top:2mm">Errores y reclamos</h4><p>Un topping que no se anotó, un precio mal sumado o un domicilio a una zona que no cubren. Cada error cuesta plata y paciencia.</p></div></div>
-    <div class="card"><div class="in"><span class="num">03</span><h4 style="margin-top:2mm">Mesas esperando</h4><p>En el local, el cliente espera a que el mesero pase para pedir otra ronda. Pedidos que se pierden porque nadie los tomó a tiempo.</p></div></div>
+    <div class="card"><div class="in"><span class="num">03</span><h4 style="margin-top:2mm">Pedir en el local</h4><p>Para pedir otra ronda el cliente tiene que pararse de la mesa e ir a la barra. Si hay fila o la mesa está animada, esa ronda muchas veces no se pide.</p></div></div>
     <div class="card"><div class="in"><span class="num">04</span><h4 style="margin-top:2mm">Comisiones de las apps</h4><p>Las apps de domicilios suelen cobrar entre el 15% y el 30% de cada pedido, ponen su marca por encima de la tuya y se quedan con los datos de tus clientes.</p></div></div>
   </div>
   <div class="card" style="margin-top:8mm"><div class="in" style="display:flex;gap:6mm;align-items:center">
     <span style="font-family:Unbounded;font-weight:900;font-size:26pt" class="neon">0%</span>
     <p style="font-size:10.5pt;color:var(--ink)">Con una plataforma propia, <b>cada peso del pedido se queda en el negocio</b>, el cliente pide en segundos desde su celular y la barra recibe todo ordenado, con los precios calculados y sin errores de digitación.</p>
   </div></div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
 <!-- 3 · LA SOLUCIÓN -->
@@ -114,7 +117,7 @@
   <div class="grid3" style="margin-top:7mm">
     <div class="card"><div class="in"><span class="num">A DOMICILIO</span><h4 style="margin-top:3mm">Llega a tu casa</h4><p>El cliente elige su barrio y la página calcula sola el envío y el pedido mínimo de esa zona.</p></div></div>
     <div class="card"><div class="in"><span class="num">PARA RECOGER</span><h4 style="margin-top:3mm">Listo al llegar</h4><p>Pide antes de salir y lo recoge en la barra sin hacer fila, con el tiempo estimado a la vista.</p></div></div>
-    <div class="card"><div class="in"><span class="num">MESA CON QR</span><h4 style="margin-top:3mm">Sin esperar al mesero</h4><p>Cada mesa tiene su QR. El cliente lo escanea, pide la siguiente ronda y la barra sabe a qué mesa va.</p></div></div>
+    <div class="card"><div class="in"><span class="num">MESA CON QR</span><h4 style="margin-top:3mm">Sin pararse de la mesa</h4><p>Cada mesa tiene su QR. El cliente lo escanea, pide la siguiente ronda desde la comodidad de su mesa y la barra sabe a dónde va.</p></div></div>
   </div>
   <h3 style="margin-top:8mm">Cómo viaja un pedido</h3>
   <table class="tight" style="margin-top:2mm">
@@ -125,52 +128,91 @@
     <tr><td class="neon"><b>4</b></td><td><b>El cliente ve el estado en vivo</b>: Recibido, Preparando, Listo, En camino y Entregado, sin llamar a preguntar.</td></tr>
   </table>
   <div class="card" style="margin-top:6mm"><div class="in" style="padding:5mm 6mm"><p style="color:var(--ink)"><b>Incluye además:</b> verificación de edad (+18), avisos legales de alcohol y tratamiento de datos, botón de WhatsApp siempre visible, promoción 2x1 de los miércoles automática y protección contra pedidos falsos.</p></div></div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
-<!-- 4 · PARA TUS CLIENTES -->
+<!-- 4 · CLIENTES: CONFIGURADOR -->
 <div class="page">
-  <span class="eyebrow">Para tus clientes</span>
-  <h2>Pedir se vuelve<br />parte de la <span class="script" style="font-size:28pt">experiencia</span></h2>
-  <p class="lead" style="margin-top:5mm">Diseño de discoteca neón con el alien del logo en 3D, el vaso real de Alien que el cliente arma a su gusto y un pago claro, sin pasos de más.</p>
-  <div class="grid2" style="margin-top:6mm">
-    <div><img class="shot" src="../fuente/studio.jpg" style="height:72mm;object-fit:contain;background:#050b0a" alt="Configurador 3D" /><p class="cap">Configurador: el vaso 3D cambia de color, tamaño y recibe los toppings.</p></div>
-    <div><img class="shot" src="../fuente/checkout.jpg" style="height:72mm" alt="Checkout" /><p class="cap">Pago por pasos: domicilio o recoger, datos y forma de pago.</p></div>
-    <div><img class="shot" src="../fuente/drawer.jpg" style="height:72mm" alt="Panel del carrito" /><p class="cap">Carrito a un toque, desde cualquier página.</p></div>
-    <div><img class="shot" src="../fuente/tracking.jpg" style="height:72mm" alt="Seguimiento" /><p class="cap">Seguimiento en vivo del pedido.</p></div>
+  <span class="eyebrow">Para tus clientes · 1</span>
+  <h2>Arma tu granizado<br />en <span class="script" style="font-size:30pt">3D</span></h2>
+  <p class="lead" style="margin-top:5mm">El cliente elige tamaño, sabor, toppings y jeringas, y ve el vaso real de Alien cambiar de color y recibir cada topping mientras el precio se actualiza.</p>
+  <img class="shot full" src="configurador.jpg" alt="Configurador del granizado con el vaso 3D" />
+  <div class="grid3" style="margin-top:7mm">
+    <div class="card"><div class="in"><h4>Precio en vivo</h4><p>Sin sorpresas al pagar: cada opción suma al instante.</p></div></div>
+    <div class="card"><div class="in"><h4>3 toppings gratis</h4><p>Un medidor le muestra cuántos le quedan gratis.</p></div></div>
+    <div class="card"><div class="in"><h4>Toda la carta</h4><p>Peceras, cócteles, shots, chelas, botellas y mekato.</p></div></div>
   </div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
-<!-- 5 · PARA EL NEGOCIO -->
+<!-- 5 · CLIENTES: PAGO -->
 <div class="page">
-  <span class="eyebrow">Para el negocio</span>
-  <h2>La barra y el panel,<br />en tus manos</h2>
-  <div class="grid2" style="margin-top:7mm;align-items:start">
-    <div>
-      <img class="shot" src="../fuente/board.jpg" style="height:62mm" alt="Tablero de la barra" />
-      <p class="cap">Barra en tablet: pedidos por columnas, tiempo de espera, mesa y acciones de un toque.</p>
-    </div>
-    <div>
-      <img class="shot" src="../fuente/panel.jpg" style="height:62mm" alt="Panel de administración" />
-      <p class="cap">Panel: ventas del día, pedidos en curso y accesos rápidos.</p>
-    </div>
+  <span class="eyebrow">Para tus clientes · 2</span>
+  <h2>Pagar en<br />una sola pantalla</h2>
+  <p class="lead" style="margin-top:5mm">Domicilio o recoger, sus datos y la forma de pago, en pasos claros. El envío y el total se calculan solos según el barrio.</p>
+  <img class="shot full" src="checkout.jpg" alt="Pantalla de pago por pasos" />
+  <div class="grid3" style="margin-top:7mm">
+    <div class="card"><div class="in"><h4>Efectivo</h4><p>Con "¿con cuánto pagas?" para llevar el cambio justo.</p></div></div>
+    <div class="card"><div class="in"><h4>Nequi y Daviplata</h4><p>Las cuentas a la vista y el comprobante se sube después.</p></div></div>
+    <div class="card"><div class="in"><h4>Desde la mesa</h4><p>Con el QR solo pide el nombre y se paga en la barra.</p></div></div>
   </div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 6 · CLIENTES: CARRITO Y SEGUIMIENTO -->
+<div class="page">
+  <span class="eyebrow">Para tus clientes · 3</span>
+  <h2>Sabe en todo momento<br />dónde va su pedido</h2>
+  <p class="lead" style="margin-top:5mm">El carrito se abre a un lado sin salir de la página y, al confirmar, el cliente ve el estado de su pedido cambiar en vivo, sin llamar a preguntar.</p>
+  <img class="shot full" src="seguimiento.jpg" alt="Seguimiento del pedido en vivo" />
+  <p class="cap">Seguimiento de un pedido entregado: cada paso con su chulo, WhatsApp del negocio y "Guardar mi enlace" para volver al pedido.</p>
   <div class="grid2" style="margin-top:6mm">
+    <div class="card"><div class="in"><h4>Recibido → Entregado</h4><p>El cambio que hace la barra en la tablet aparece en el celular del cliente en menos de un segundo.</p></div></div>
+    <div class="card"><div class="in"><h4>Carrito a un toque</h4><p>Cambia cantidades, quita productos o vacía el pedido desde cualquier página.</p></div></div>
+  </div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 7 · NEGOCIO: BARRA -->
+<div class="page">
+  <span class="eyebrow">Para el negocio · 1</span>
+  <h2>La barra recibe<br />todo ordenado</h2>
+  <p class="lead" style="margin-top:5mm">Una tablet en la barra muestra los pedidos por columnas: nuevos, preparando, listos y en camino, con el tiempo de espera de cada uno.</p>
+  <img class="shot full" src="../fuente/board.jpg" alt="Tablero de la barra en la tablet" />
+  <div class="grid2" style="margin-top:7mm">
     <ul class="check">
-      <li><b>Sonido</b> cuando entra un pedido y pantalla siempre encendida.</li>
-      <li><b>Agotados</b> con un toque: desaparecen de la carta al instante.</li>
-      <li><b>Cada empleado entra con su PIN</b> y queda registrado quién movió cada pedido.</li>
-      <li><b>Comprobantes</b> de Nequi y Daviplata a la vista para verificarlos.</li>
+      <li><b>Suena</b> cuando entra un pedido y la pantalla no se apaga.</li>
+      <li><b>Un toque</b> pasa el pedido al siguiente estado.</li>
+      <li><b>Mesa, domicilio o recoger</b> a simple vista, con filtros.</li>
     </ul>
     <ul class="check">
-      <li><b>Carta editable</b>: precios, tamaños, sabores y toppings sin llamar a nadie.</li>
-      <li><b>Horario, cierres</b> y zonas de domicilio con su costo.</li>
+      <li><b>PIN por empleado</b>: queda registrado quién movió cada pedido.</li>
+      <li><b>Agotados</b> con un toque: salen de la carta al instante.</li>
+      <li><b>Comprobantes</b> de Nequi y Daviplata para verificar.</li>
+    </ul>
+  </div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 8 · NEGOCIO: PANEL -->
+<div class="page">
+  <span class="eyebrow">Para el negocio · 2</span>
+  <h2>El negocio,<br />desde un panel</h2>
+  <p class="lead" style="margin-top:5mm">El administrador ve las ventas del día y lo que está en curso, y cambia la carta, los horarios o los domicilios sin depender de nadie.</p>
+  <img class="shot full" src="panel.jpg" alt="Panel de administración" />
+  <div class="grid2" style="margin-top:7mm">
+    <ul class="check">
+      <li><b>Ventas, pedidos y ticket promedio</b> del día.</li>
+      <li><b>Carta editable</b>: precios, tamaños, sabores y toppings.</li>
+      <li><b>Horario y cierres</b> especiales.</li>
+    </ul>
+    <ul class="check">
+      <li><b>Zonas de domicilio</b> con su costo y pedido mínimo.</li>
       <li><b>QR de las mesas</b> listos para imprimir; si uno se pierde, se anula.</li>
       <li><b>Pausar pedidos</b> de la web cuando la barra esté a reventar.</li>
     </ul>
   </div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
 <!-- 6 · PROPIA VS APPS -->
@@ -191,7 +233,7 @@
     <p style="margin-top:3mm">Si la web vende <b>$8.000.000 al mes</b> (unos 320 pedidos de $25.000), una comisión del 20% serían <b>$1.600.000 cada mes</b> que se irían en comisiones. Con la plataforma propia ese dinero se queda en el negocio: en pocos meses la inversión se paga sola.</p>
     <p class="muted" style="font-size:8pt;margin:0">Ejemplo ilustrativo; las comisiones reales dependen de cada app y su plan. La plataforma propia puede convivir con las apps mientras los clientes se pasan a pedir directo.</p>
   </div></div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
 <!-- 7 · QUÉ INCLUYE -->
@@ -230,7 +272,7 @@
       </div></div>
     </div>
   </div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
 <!-- 8 · INVERSIÓN -->
@@ -270,7 +312,7 @@
     <tr><td><b>Total para arrancar</b></td><td><b>~$730.000</b></td><td>Cubre los primeros 2 años de servidor</td></tr>
   </table>
   <p class="muted" style="font-size:8pt;margin-top:3mm">Cuando el volumen de pedidos crezca se recomienda la base de datos en plan Pro (~US$25 al mes) por sus copias de seguridad propias. Precios de terceros a noviembre de 2026; pueden cambiar.</p>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
 <!-- 9 · ARRANQUE -->
@@ -299,7 +341,7 @@
   <div class="card" style="margin-top:9mm"><div class="in">
     <p style="color:var(--ink);margin:0"><b>Sin sorpresas:</b> el código queda a nombre del negocio, el servidor y el dominio se compran a su nombre y la carta se puede actualizar desde el panel sin depender de nosotros.</p>
   </div></div>
-  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+  <div class="foot"><a href="https://vorticedigital.site">Vórtice Digital</a><span>Propuesta · Alien Ice Cocktails</span></div>
 </div>
 
 <!-- 10 · SIGUIENTE PASO -->
@@ -309,8 +351,8 @@
   <p class="lead" style="margin-top:7mm">Les mostramos la plataforma funcionando con su carta, en el celular, en la reunión. Si les gusta, con la aprobación arrancamos la semana siguiente y en unas tres semanas los clientes de Alien ya estarán pidiendo directo.</p>
   <div class="card" style="margin-top:12mm;max-width:130mm"><div class="in">
     <span class="num">PROPUESTA DE</span>
-    <p style="font-family:Unbounded;font-size:16pt;font-weight:900;margin:2mm 0 1mm">Vórtice Digital</p>
-    <p class="neon" style="font-size:11pt;font-weight:700;margin:0">vorticedigital.site</p>
+    <p style="font-family:Unbounded;font-size:16pt;font-weight:900;margin:2mm 0 1mm"><a href="https://vorticedigital.site">Vórtice Digital</a></p>
+    <p style="font-size:11pt;font-weight:700;margin:0"><a class="site" href="https://vorticedigital.site">vorticedigital.site →</a></p>
   </div></div>
   <p class="muted" style="font-size:8pt;margin-top:auto">Propuesta válida por 30 días a partir de noviembre de 2026. Valores en pesos colombianos.</p>
 </div>

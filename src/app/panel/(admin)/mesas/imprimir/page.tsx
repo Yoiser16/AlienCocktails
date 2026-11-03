@@ -46,7 +46,7 @@ export default async function PrintTablesPage() {
               dangerouslySetInnerHTML={{ __html: t.svg }}
             />
             <p className="mt-2 font-display text-2xl font-black">{t.label}</p>
-            <p className="text-sm">Escanea y pide sin esperar al mesero</p>
+            <p className="text-sm">Escanea y pide desde tu mesa</p>
           </li>
         ))}
       </ul>

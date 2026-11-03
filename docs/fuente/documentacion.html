@@ -122,13 +122,13 @@
 <!-- ═══════════ 1 ═══════════ -->
 <section>
   <h2><span class="n">01</span>Resumen del proyecto</h2>
-  <p class="lead">Alien Ice Cocktails vende granizados con licor (servidos en el vaso de icopor de la marca, con perlas explosivas, gomitas y jeringas de shot), además de peceras, cócteles, shots, cervezas saborizadas, botellas y mekato. Hasta ahora los pedidos llegaban por WhatsApp o por mesero.</p>
+  <p class="lead">Alien Ice Cocktails vende granizados con licor (servidos en el vaso de icopor de la marca, con perlas explosivas, gomitas y jeringas de shot), además de peceras, cócteles, shots, cervezas saborizadas, botellas y mekato. Hasta ahora los pedidos llegaban por WhatsApp o se hacían en la barra (el local no tiene meseros).</p>
   <p>Este proyecto construye una plataforma propia para que el cliente pida desde su celular de la forma más rápida y antojadora posible, y para que el negocio reciba, prepare y despache los pedidos desde una tablet en la barra.</p>
 
   <h3>Objetivos</h3>
   <div class="grid3">
     <div class="card"><h4>Vender más y más rápido</h4><p>Pedido en pocos pasos, carta siempre actualizada, configurador visual del granizado y promociones automáticas.</p></div>
-    <div class="card"><h4>Operar sin fricción</h4><p>Tablero de barra en tiempo real, sonido al llegar pedidos, agotados con un toque y pedidos por QR desde la mesa sin esperar al mesero.</p></div>
+    <div class="card"><h4>Operar sin fricción</h4><p>Tablero de barra en tiempo real, sonido al llegar pedidos, agotados con un toque y pedidos por QR para pedir desde la mesa sin pararse a la barra.</p></div>
     <div class="card"><h4>Marca memorable</h4><p>Estética de discoteca neón con un alien en 3D que pilota una nave y "abduce" tu granizado.</p></div>
   </div>
 
@@ -784,7 +784,7 @@ $env:ADMIN_PASSWORD="clave"; npm run admin:create -- correo@ejemplo.com "Nombre"
     <tr><td>Checkout</td><td>Pasos en tarjetas de doble bisel, entrega y pago en tarjetas de elección con datos útiles, cuentas de transferencia destacadas, resumen con productos y total grande.</td></tr>
     <tr><td>Seguimiento</td><td>"Guardar mi enlace" y chulo en el paso "Entregado".</td></tr>
     <tr><td>Panel y barra</td><td>Ingreso en pantalla dividida con opción de ver la contraseña; panel con barra lateral, tablero del día y tarjetas de doble bisel en todas las secciones; atajo "← Panel" desde la barra para el administrador.</td></tr>
-    <tr><td>Datos</td><td>Dirección de la sede Niquía, Instagram @alien.cocktails y "narguile" (antes "nargila") en la carta, los términos y la dirección del producto.</td></tr>
+    <tr><td>Datos</td><td>Dirección de la sede Niquía, Instagram @alien.cocktails y "narguile" (antes "nargila") en la carta, los términos y la dirección del producto. Textos de la mesa ajustados: el local no tiene meseros, el QR sirve para pedir sin pararse a la barra.</td></tr>
     <tr><td>Calidad</td><td>En verde las 78 pruebas unitarias (3 nuevas) y las 6 E2E; la prueba de la barra ahora espera a que cargue la elección de personal antes de digitar el PIN.</td></tr>
     <tr><td>Hospedaje</td><td>VPS + Supabase con copias diarias propias y su presupuesto (sección 17). El código quedó sin supuestos de Vercel: <code>APP_ENV</code> para producción (3 pruebas nuevas) e IP real desde <code>cf-connecting-ip</code>.</td></tr>
     <tr><td>Documentación</td><td>La fuente del PDF vive en el repositorio (<code>docs/fuente</code>), se regenera con <code>npm run docs:pdf</code> y se actualiza con cada cambio importante. Propuesta comercial de Vórtice Digital para el negocio en <code>docs/propuesta</code> (<code>npm run propuesta:pdf</code>).</td></tr>
