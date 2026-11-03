@@ -220,6 +220,16 @@ html[data-age-ok] .age-gate {
   background: rgb(255 255 255 / 0.045);
 }
 
+/*
+ * La lista desplegable de un <select> la pinta el sistema: sin esto, Windows la muestra con fondo
+ * blanco y el texto claro del sitio queda invisible.
+ */
+select option,
+select optgroup {
+  background-color: #06110d;
+  color: var(--color-ink);
+}
+
 /* Entrada con masa: sube y aparece; el retraso escalonado llega por --delay. */
 .rise-in {
   animation: rise-in 0.9s cubic-bezier(0.32, 0.72, 0, 1) var(--delay, 0ms) both;

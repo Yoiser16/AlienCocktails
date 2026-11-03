@@ -90,6 +90,7 @@ Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentaci�
 - Sin postprocesado (bloom): el neón sale de materiales emisivos y blending aditivo.
 - Etiqueta del vaso: textura generada en canvas con `/brand/logo.png`. Al cambiar `map` después de montar, cambiar la `key` del material (three no recompila el shader).
 - Next guarda páginas ocultas con React Activity: el canvas oculto no renderiza y el heap se mantiene estable (probado con 20 montajes). No forzar `forceContextLoss` a mano.
+- Imagen de espera del inicio: `npm run render:hero` (con el sitio corriendo) fotografía la escena 3D del hero con fondo transparente → `public/hero/<hex>.webp` + `src/three/hero-posters.json`; `HeroVisual` la muestra en el mismo marco del 3D. Volver a correrlo si cambia el sabor del vaso del inicio.
 - Renders por sabor: `npm run render:cups` (con `npm run dev` en otro puerto, `RENDER_BASE_URL`) fotografía el vaso 3D por cada color de la BD → `public/cups/<hex>.webp` + `src/three/cup-renders.json`. Volver a correrlo al agregar sabores.
 - Toppings: física simple propia (gravedad + rebote sobre el domo), un `InstancedMesh` por forma. Sin motor de física.
 

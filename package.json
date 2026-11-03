@@ -17,6 +17,7 @@
     "db:push": "node --env-file=.env.local -e \"require('child_process').execSync('npx supabase db push --yes --db-url '+JSON.stringify(process.env.SUPABASE_DB_URL),{stdio:'inherit'})\"",
     "db:seed": "node --env-file=.env.local scripts/run-sql.mjs supabase/seed.sql",
     "render:cups": "node --env-file=.env.local scripts/render-cups.mjs",
+    "render:hero": "node scripts/render-hero.mjs",
     "admin:create": "node --env-file=.env.local scripts/create-admin.mjs",
     "docs:pdf": "node scripts/render-docs.mjs documentacion",
     "propuesta:pdf": "node scripts/render-docs.mjs propuesta"

@@ -541,7 +541,7 @@ total de línea  = precio unitario × cantidad</pre>
   <h3>Estrategia de rendimiento</h3>
   <ul>
     <li><b>Un solo contexto WebGL</b> para toda la página de inicio: el hero y la tarjeta activa se dibujan con <code>View</code> de drei sobre un canvas compartido.</li>
-    <li><b>three.js no entra en la carga inicial:</b> se descarga con importación dinámica solo cuando el navegador está libre, el equipo es apto y el contenedor es visible. Antes se ve una foto renderizada del vaso, así que nunca hay pantalla vacía.</li>
+    <li><b>three.js no entra en la carga inicial:</b> se descarga con importación dinámica solo cuando el navegador está libre, el equipo es apto y el contenedor es visible. Mientras tanto se ve una <b>foto real de la escena 3D</b> (alien, nave y vaso, con fondo transparente, generada con <code>npm run render:hero</code>), así que el paso al 3D no se nota y nunca hay pantalla vacía. Si el sabor del vaso del inicio cambia y no tiene foto, se muestra el dibujo del vaso bajo el rayo.</li>
     <li><b>Niveles de calidad</b> según el equipo (memoria, núcleos, pantalla táctil, ahorro de datos) y un monitor que baja la resolución si caen los fps.</li>
     <li><b>Movimiento reducido:</b> con <code>prefers-reduced-motion</code> la escena se muestra quieta (sin giros automáticos) pero sigue siendo interactiva.</li>
     <li><b>Resiliencia:</b> si WebGL falla, un <i>error boundary</i> deja la foto y la página sigue funcionando.</li>
@@ -666,6 +666,7 @@ npm run test:e2e      # pruebas de punta a punta
 npm run db:push       # aplica migraciones a Supabase
 npm run db:seed       # carga la carta real
 npm run render:cups   # genera las fotos del vaso por sabor
+npm run render:hero   # foto de la escena 3D del inicio (imagen de espera)
 npm run docs:pdf      # regenera este PDF desde docs/fuente
 npm run propuesta:pdf # regenera la propuesta comercial desde docs/propuesta
 $env:ADMIN_PASSWORD="clave"; npm run admin:create -- correo@ejemplo.com "Nombre"</pre>
@@ -781,9 +782,10 @@ $env:ADMIN_PASSWORD="clave"; npm run admin:create -- correo@ejemplo.com "Nombre"
     <tr><td>Vaso 3D</td><td>Escena de estudio: pedestal con aro de luz, luz de producto, domo de granizado con brillo húmedo y toppings sobre el domo; se quitó el cono de luz plano.</td></tr>
     <tr><td>Marca</td><td>Logo protagonista en el header y favicon e ícono de iPhone con el logo; lema "Cócteles y granizados".</td></tr>
     <tr><td>Carrito</td><td>Panel lateral desde el header, "Vaciar pedido" con confirmación, página rediseñada con pasos del pedido, carrito vacío con la carta en mosaico, íconos por categoría para productos sin vaso.</td></tr>
-    <tr><td>Checkout</td><td>Pasos en tarjetas de doble bisel, entrega y pago en tarjetas de elección con datos útiles, cuentas de transferencia destacadas, resumen con productos y total grande.</td></tr>
+    <tr><td>Checkout</td><td>Pasos en tarjetas de doble bisel, entrega y pago en tarjetas de elección con datos útiles, cuentas de transferencia destacadas, resumen con productos y total grande. Corregido: con muchas opciones en un producto el resumen ya no aplasta el formulario, y la lista de barrios se lee en Windows (antes salía blanco sobre blanco).</td></tr>
+    <tr><td>Inicio y carta</td><td>Foto real de la escena 3D como imagen de espera del inicio (antes un dibujo plano de la nave) y fotos de los vasos por sabor regeneradas con el domo del granizado.</td></tr>
     <tr><td>Seguimiento</td><td>"Guardar mi enlace" y chulo en el paso "Entregado".</td></tr>
-    <tr><td>Panel y barra</td><td>Ingreso en pantalla dividida con opción de ver la contraseña; panel con barra lateral, tablero del día y tarjetas de doble bisel en todas las secciones; atajo "← Panel" desde la barra para el administrador.</td></tr>
+    <tr><td>Panel y barra</td><td>Ingreso en pantalla dividida con opción de ver la contraseña; panel con barra lateral, tablero del día y tarjetas de doble bisel en todas las secciones; atajo "← Panel" desde la barra para el administrador. En la barra, la acción principal de cada tarjeta ocupa todo el ancho y "Rechazar"/"Cancelar" va debajo (antes se salía de la tarjeta).</td></tr>
     <tr><td>Datos</td><td>Dirección de la sede Niquía, Instagram @alien.cocktails y "narguile" (antes "nargila") en la carta, los términos y la dirección del producto. Textos de la mesa ajustados: el local no tiene meseros, el QR sirve para pedir sin pararse a la barra.</td></tr>
     <tr><td>Calidad</td><td>En verde las 78 pruebas unitarias (3 nuevas) y las 6 E2E; la prueba de la barra ahora espera a que cargue la elección de personal antes de digitar el PIN.</td></tr>
     <tr><td>Hospedaje</td><td>VPS + Supabase con copias diarias propias y su presupuesto (sección 17). El código quedó sin supuestos de Vercel: <code>APP_ENV</code> para producción (3 pruebas nuevas) e IP real desde <code>cf-connecting-ip</code>.</td></tr>

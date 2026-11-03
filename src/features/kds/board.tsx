@@ -442,11 +442,13 @@ function OrderCard({
           </div>
         </div>
       ) : (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-col items-stretch gap-1">
+          {/* Columnas angostas en tablet: la acción principal ocupa todo el ancho y la secundaria va
+              debajo, más discreta, para no partir los textos ni tocarla por error. */}
           {next && (
             <Button
               size="lg"
-              className="min-w-0 flex-1 whitespace-normal"
+              className="w-full"
               disabled={pending}
               onClick={() => start(() => run(actions.change({ orderId: order.id, to: next })))}
             >
@@ -455,9 +457,9 @@ function OrderCard({
           )}
           {REASON_REQUIRED.has(endTo) && (
             <Button
-              size="md"
+              size="sm"
               variant="ghost"
-              className="h-14 text-ink-muted"
+              className="self-end text-ink-muted"
               disabled={pending}
               onClick={() => setEnding(endTo)}
             >

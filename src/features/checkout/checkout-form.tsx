@@ -227,7 +227,7 @@ export function CheckoutForm({
     <form
       onSubmit={submit}
       noValidate
-      className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-start lg:gap-10"
+      className="grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:items-start lg:gap-10"
     >
       <div className="space-y-6">
         <StepCard step={nextStep()} title="¿Cómo lo quieres?">
