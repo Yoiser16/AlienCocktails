@@ -13,11 +13,16 @@ const serverSchema = z.object({
   IP_HASH_SALT: secret,
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1),
   TURNSTILE_SECRET_KEY: z.string().min(1),
-  /** Solo pruebas E2E: permite pedir aunque el local esté cerrado. Ignorado en producción. */
+  /**
+   * Ambiente donde corre la app. El servidor real lleva `production`; no se puede deducir de
+   * NODE_ENV porque las pruebas E2E también corren el build de producción.
+   */
+  APP_ENV: z.enum(["development", "production"]).default("development"),
+  /** Solo pruebas E2E: permite pedir aunque el local esté cerrado. Ignorado con APP_ENV=production. */
   ORDERING_FORCE_OPEN: z
     .enum(["0", "1"])
     .optional()
-    .transform((v) => v === "1" && process.env.VERCEL_ENV !== "production"),
+    .transform((v) => v === "1" && process.env.APP_ENV !== "production"),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;

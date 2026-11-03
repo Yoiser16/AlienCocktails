@@ -66,7 +66,7 @@ const PROOF_TYPES: Record<string, string> = {
   "image/webp": "webp",
   "image/heic": "heic",
 };
-// El navegador la comprime antes; Vercel no acepta cuerpos de más de 4,5 MB.
+// El navegador la comprime antes; coincide con el límite de las acciones (next.config.ts).
 const MAX_PROOF_BYTES = 4 * 1024 * 1024;
 
 export type ProofResult = { ok: true } | { ok: false; error: string };

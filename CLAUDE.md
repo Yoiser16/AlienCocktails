@@ -9,7 +9,7 @@ Web de pedidos (domicilio, recoger, mesa por QR) + panel de barra (KDS) para Ali
 - 3D: three + @react-three/fiber + drei (carga diferida, tiers de calidad)
 - Supabase: Postgres + Auth + Realtime Broadcast + Storage. **Sin Docker**: no usar `supabase start`; se trabaja contra proyectos cloud `dev` y `prod`.
 - Zod v4 · Zustand (carrito) · Vitest · Playwright
-- Deploy: Vercel. Gestor de paquetes: **npm**.
+- Deploy: VPS (Hostinger KVM 2 + Coolify) detrás de Cloudflare; no Vercel (Hobby prohíbe uso comercial). El servidor real lleva `APP_ENV=production` y su firewall solo acepta IPs de Cloudflare (`clientIp` confía en `cf-connecting-ip`). Gestor de paquetes: **npm**.
 
 ## Comandos (PowerShell)
 
@@ -73,7 +73,7 @@ supabase/migrations/  SQL versionado · supabase/seed.sql  carta real
 Lee `AGENTS.md`: esta versión de Next trae cambios importantes; la documentación de referencia está en `node_modules/next/dist/docs/`. Cache Components y Partial Prefetching están activos (`next.config.ts`).
 
 ## Rendimiento (cómo medir)
-- Este equipo tiene un `benchmarkIndex` de Lighthouse ~140 (un PC normal >1000), ya más lento que un celular de gama media. Medir en local con `--throttling.cpuSlowdownMultiplier=1`; la medición oficial es PageSpeed Insights sobre el deploy de Vercel.
+- Este equipo tiene un `benchmarkIndex` de Lighthouse ~140 (un PC normal >1000), ya más lento que un celular de gama media. Medir en local con `--throttling.cpuSlowdownMultiplier=1`; la medición oficial es PageSpeed Insights sobre el sitio publicado.
 - La verificación de edad va en el HTML inicial (`<dialog open>` + script de arranque en `<head>`); no reabrirla con `showModal()` porque se repinta y se vuelve el LCP.
 - Listas largas de enlaces (`ProductRow`, espectro de sabores) usan `prefetch={false}`.
 - El vaso SVG es un sprite (`CupSprite` en el layout del sitio + `<use>`); no duplicar el dibujo por instancia.

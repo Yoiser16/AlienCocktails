@@ -14,7 +14,7 @@ Se mantiene al día en cada fase. [ ] = pendiente · [x] = resuelto
 [ ] Números y titular de las cuentas Nequi y Daviplata (hoy usan el número del WhatsApp)
 [ ] Número real de mesas (hoy hay 15)
 [ ] Tiempo promedio de preparación (hoy 15 min, se usa para la hora estimada de recogida)
-[ ] Dominio propio (ej. alienicecocktails.com); mientras tanto se usa el de Vercel
+[ ] Dominio propio (ej. alienicecocktails.com); va en Cloudflare (DNS gratis)
 [ ] Confirmar la regla del 2x1 de los miércoles: hoy "por cada 2 granizados, el de menor precio
     base sale gratis; toppings extra y jeringas se cobran; aplica en domicilio, recoger y mesa"
 [ ] Más fotos/videos del producto y del local (mejoran mucho la web)
@@ -25,7 +25,9 @@ Se mantiene al día en cada fase. [ ] = pendiente · [x] = resuelto
 ═══════════════════════════════════════════════════════════════
 [x] Proyecto Supabase de desarrollo (alien-dev)
 [ ] Proyecto Supabase de producción (alien-prod) + aplicar migraciones y seed
-[ ] Cuenta de Vercel y conexión del repositorio (idealmente subirlo a GitHub privado)
+[ ] VPS Hostinger KVM 2 con Coolify + Cloudflare delante (ver sección 17 del PDF).
+    En el servidor: APP_ENV=production y firewall que acepte solo IPs de Cloudflare
+    (los límites antispam usan cf-connecting-ip).
 [ ] Cuenta de Cloudflare Turnstile y claves reales (hoy se usan claves de prueba que siempre aprueban)
 [ ] Secretos de producción nuevos (TABLE_TOKEN_SECRET, STAFF_SESSION_SECRET, IP_HASH_SALT)
     — distintos a los de desarrollo; al cambiar TABLE_TOKEN_SECRET hay que reimprimir los QR
@@ -36,7 +38,7 @@ Se mantiene al día en cada fase. [ ] = pendiente · [x] = resuelto
 3. PENDIENTES TÉCNICOS
 ═══════════════════════════════════════════════════════════════
 Rendimiento / 3D
-[ ] Medir Lighthouse móvil con PageSpeed Insights sobre el deploy de Vercel (meta ≥ 90 en las 4).
+[ ] Medir Lighthouse móvil con PageSpeed Insights sobre el sitio publicado (meta ≥ 90 en las 4).
     En este PC no es confiable (CPU ~7 veces más lenta que un PC normal).
 [ ] Probar el 3D en un celular real de gama media (meta ~60 fps) y en un iPhone (giroscopio)
 [ ] Volver a correr `npm run render:cups` cada vez que se agregue un sabor con color nuevo
@@ -67,7 +69,7 @@ Diseño
 [x] F3 3D (rehecho: vaso real, alien piloto, nave, vasos 3D en tarjetas)
 [x] F4 Pedido completo (checkout, pagos, QR de mesa, seguimiento en vivo, anti-spam)
 [x] F5 Panel (barra en tablet, agotados, menú, horarios, zonas, mesas y QR, personal)
-[ ] F6 Reportes, revisión final, publicación en Vercel, README, manual del personal
+[ ] F6 Reportes, revisión final, publicación en el VPS, README, manual del personal
 
 ═══════════════════════════════════════════════════════════════
 5. MEJORAS FUTURAS (después del lanzamiento)

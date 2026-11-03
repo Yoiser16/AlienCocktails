@@ -1,6 +1,6 @@
 /**
- * Reduce una foto del celular (3–5 MB) a JPEG de máximo 1600 px antes de subirla: Vercel no acepta
- * cuerpos de más de 4,5 MB y con datos móviles sube mucho más rápido. Si el navegador no puede
+ * Reduce una foto del celular (3–5 MB) a JPEG de máximo 1600 px antes de subirla: las acciones del
+ * servidor aceptan hasta 4 MB y con datos móviles sube mucho más rápido. Si el navegador no puede
  * decodificarla (p. ej. HEIC fuera de Safari), devuelve el archivo original.
  */
 export async function compressImage(file: File, maxSide = 1600, quality = 0.8): Promise<File> {
