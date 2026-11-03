@@ -21,6 +21,7 @@ npm run typecheck    # tsc --noEmit
 npm test             # Vitest (dominio)
 npm run test:e2e     # Playwright
 npm run format       # Prettier
+npm run docs:pdf     # regenera docs/Documentacion-Alien-Ice-Cocktails.pdf
 npx supabase db push --db-url $env:SUPABASE_DB_URL   # aplica migraciones
 ```
 
@@ -50,6 +51,7 @@ supabase/migrations/  SQL versionado · supabase/seed.sql  carta real
 - Textos en español de Colombia, tono cercano/paisa con humor espacial, sin exagerar.
 - Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`…), pequeños.
 - Secretos solo en `.env.local`; documentar toda variable nueva en `.env.example` y en `src/lib/env.ts`.
+- Documentación siempre al día: todo cambio importante (diseño, lógica, seguridad, variables, hospedaje, pruebas) se refleja en `docs/fuente/documentacion.html` (incluida la sección de cambios y las cifras) y se regenera el PDF con `npm run docs:pdf` en el mismo commit.
 
 ## Marca
 

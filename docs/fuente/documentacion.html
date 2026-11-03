@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8" />
+<title>Documentación técnica — Alien Ice Cocktails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@400;600;700;800&family=Kaushan+Script&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+  @page :first { margin: 0; }
+  :root {
+    --void: #000a14; --ink: #13201a; --muted: #4d5f55; --line: #d9e3dc;
+    --neon: #00b84a; --neon-bright: #00e600; --lime: #b9ec5c; --pink: #d61fb4; --soft: #f2f8f4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.55; }
+  h1, h2, h3 { font-family: Unbounded, sans-serif; color: var(--void); line-height: 1.15; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+  h2 .n { color: var(--neon); margin-right: 3mm; }
+  h3 { font-size: 11.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  code, .mono { font-family: "JetBrains Mono", monospace; font-size: 8.6pt; }
+  code { background: var(--soft); padding: 0.3mm 1.2mm; border-radius: 1mm; }
+  pre { font-family: "JetBrains Mono", monospace; font-size: 8.2pt; background: #0b1712; color: #d6f5df; padding: 4mm; border-radius: 2.5mm; line-height: 1.5; white-space: pre-wrap; break-inside: avoid; margin: 0 0 4mm; }
+  section { break-before: page; }
+  section.cont { break-before: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 9pt; break-inside: auto; }
+  th { text-align: left; background: var(--void); color: #fff; font-weight: 700; padding: 2mm 2.5mm; }
+  td { padding: 1.8mm 2.5mm; border-bottom: 0.3mm solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  .lead { font-size: 11.5pt; color: var(--muted); }
+  .callout { border-left: 1.2mm solid var(--neon); background: var(--soft); padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; margin: 0 0 4mm; break-inside: avoid; }
+  .callout.pink { border-color: var(--pink); background: #fdf1fb; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .card { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 3.5mm; break-inside: avoid; }
+  .card h4 { margin: 0 0 1.5mm; font-family: Unbounded, sans-serif; font-size: 9.5pt; }
+  .card p { margin: 0; font-size: 9pt; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0; }
+  .kpi { background: var(--void); color: #fff; border-radius: 2.5mm; padding: 3.5mm; }
+  .kpi b { display: block; font-family: Unbounded, sans-serif; font-size: 16pt; color: var(--lime); }
+  .kpi span { font-size: 8pt; color: #b8c7bf; }
+  figure { margin: 0 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; border-radius: 2.5mm; border: 0.3mm solid var(--line); display: block; }
+  figcaption { font-size: 8.3pt; color: var(--muted); margin-top: 1.5mm; }
+  svg text { font-family: Manrope, sans-serif; }
+  .diagram { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 3mm; margin: 0 0 4mm; break-inside: avoid; background: #fff; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 0.4mm 2mm; border-radius: 10mm; background: var(--soft); color: var(--neon); border: 0.3mm solid #bfe6cc; }
+  .ok { color: var(--neon); font-weight: 800; }
+  .warn { color: #b57900; font-weight: 800; }
+
+  /* Portada */
+  .cover { height: 297mm; width: 210mm; padding-bottom: 26mm !important; background: var(--void) url(cover-bg.jpg) center / cover no-repeat; color: #fff; padding: 22mm 20mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .cover img.logo { width: 52mm; }
+  .cover h1 { color: #00e600; font-size: 44pt; margin: 12mm 0 0; letter-spacing: -0.5pt; }
+  .cover .script { font-family: "Kaushan Script", cursive; color: #ff4fd8; font-size: 30pt; margin-top: -2mm; }
+  .cover .subtitle { font-family: Unbounded, sans-serif; font-size: 13pt; margin-top: 12mm; color: #fff; }
+  .cover .desc { color: #b8c7bf; max-width: 140mm; margin-top: 4mm; font-size: 11pt; }
+  .cover .hero { margin-top: auto; width: 100%; max-height: 100mm; object-fit: cover; object-position: top; border-radius: 3mm; border: 0.4mm solid rgba(0,230,0,.4); }
+  .cover .meta { display: flex; gap: 10mm; margin-top: 7mm; margin-bottom: 14mm; font-size: 9pt; color: #b8c7bf; }
+  .cover .meta b { display: block; color: #fff; font-size: 10pt; }
+
+  .toc ol { list-style: none; padding: 0; columns: 2; column-gap: 10mm; }
+  .toc li { display: flex; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.3mm dotted var(--line); break-inside: avoid; }
+  .toc li span:first-child { font-family: Unbounded, sans-serif; color: var(--neon); width: 8mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PORTADA ═══════════ -->
+<div class="cover">
+  <img class="logo" src="logo.png" alt="Logo Alien Ice Cocktails" />
+  <h1>ALIEN</h1>
+  <div class="script">Ice Cocktails</div>
+  <div class="subtitle">Plataforma de pedidos en línea<br />Documentación técnica y de arquitectura</div>
+  <p class="desc">Web de pedidos a domicilio, para recoger y desde la mesa por código QR, con experiencia 3D, seguimiento en tiempo real y panel de barra para el negocio.</p>
+  <img class="hero" src="hero.jpg" alt="Página de inicio con el alien piloteando la nave" />
+  <div class="meta">
+    <div><b>Negocio</b>Alien Ice Cocktails, Niquía (Bello, Antioquia)</div>
+    <div><b>Versión del documento</b>1.1, 2 de noviembre de 2026</div>
+    <div><b>Estado</b>Fases 1 a 5 completas · Fase 6 pendiente</div>
+  </div>
+</div>
+
+<!-- ═══════════ ÍNDICE ═══════════ -->
+<section class="toc">
+  <h2>Contenido</h2>
+  <ol>
+    <li><span>01</span><span>Resumen del proyecto</span></li>
+    <li><span>02</span><span>Alcance funcional</span></li>
+    <li><span>03</span><span>Stack tecnológico</span></li>
+    <li><span>04</span><span>Arquitectura general</span></li>
+    <li><span>05</span><span>Organización del código</span></li>
+    <li><span>06</span><span>Modelo de datos</span></li>
+    <li><span>07</span><span>Flujo de un pedido</span></li>
+    <li><span>08</span><span>Estados del pedido</span></li>
+    <li><span>09</span><span>Motor de precios y promociones</span></li>
+    <li><span>10</span><span>Seguridad</span></li>
+    <li><span>11</span><span>Tiempo real</span></li>
+    <li><span>12</span><span>Experiencia 3D y rendimiento</span></li>
+    <li><span>13</span><span>Diseño y marca</span></li>
+    <li><span>14</span><span>Panel del negocio</span></li>
+    <li><span>15</span><span>Calidad y pruebas</span></li>
+    <li><span>16</span><span>Configuración, despliegue y operación</span></li>
+    <li><span>17</span><span>Hospedaje, costos y copias de seguridad</span></li>
+    <li><span>18</span><span>Estado actual, pendientes y hoja de ruta</span></li>
+    <li><span>19</span><span>Cambios de la versión 1.1</span></li>
+  </ol>
+
+  <h3>Cifras del proyecto</h3>
+  <div class="kpis">
+    <div class="kpi"><b>156</b><span>archivos TypeScript</span></div>
+    <div class="kpi"><b>~13.400</b><span>líneas de código</span></div>
+    <div class="kpi"><b>84</b><span>pruebas automáticas (78 unitarias + 6 E2E)</span></div>
+    <div class="kpi"><b>42</b><span>productos de la carta real cargados</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ 1 ═══════════ -->
+<section>
+  <h2><span class="n">01</span>Resumen del proyecto</h2>
+  <p class="lead">Alien Ice Cocktails vende granizados con licor (servidos en el vaso de icopor de la marca, con perlas explosivas, gomitas y jeringas de shot), además de peceras, cócteles, shots, cervezas saborizadas, botellas y mekato. Hasta ahora los pedidos llegaban por WhatsApp o por mesero.</p>
+  <p>Este proyecto construye una plataforma propia para que el cliente pida desde su celular de la forma más rápida y antojadora posible, y para que el negocio reciba, prepare y despache los pedidos desde una tablet en la barra.</p>
+
+  <h3>Objetivos</h3>
+  <div class="grid3">
+    <div class="card"><h4>Vender más y más rápido</h4><p>Pedido en pocos pasos, carta siempre actualizada, configurador visual del granizado y promociones automáticas.</p></div>
+    <div class="card"><h4>Operar sin fricción</h4><p>Tablero de barra en tiempo real, sonido al llegar pedidos, agotados con un toque y pedidos por QR desde la mesa sin esperar al mesero.</p></div>
+    <div class="card"><h4>Marca memorable</h4><p>Estética de discoteca neón con un alien en 3D que pilota una nave y "abduce" tu granizado.</p></div>
+  </div>
+
+  <h3>Tres formas de pedir</h3>
+  <table>
+    <tr><th>Modalidad</th><th>Cómo funciona</th><th>Datos que pide</th></tr>
+    <tr><td><b>A domicilio</b></td><td>El cliente elige su barrio; el costo del envío y el pedido mínimo dependen de la zona.</td><td>Nombre, celular, barrio, dirección y referencia</td></tr>
+    <tr><td><b>Para recoger</b></td><td>Pide antes de llegar y recoge en la barra a la hora estimada.</td><td>Nombre y celular</td></tr>
+    <tr><td><b>Desde la mesa (QR)</b></td><td>Cada mesa tiene un QR firmado que asigna la mesa automáticamente; se paga en la barra.</td><td>Nombre opcional</td></tr>
+  </table>
+
+  <div class="callout">
+    <b>Principio rector del diseño técnico:</b> el navegador del cliente nunca decide precios, disponibilidad ni horarios. Todo eso se recalcula en el servidor con la carta vigente en el momento de confirmar. El cliente solo envía <i>qué</i> quiere.
+  </div>
+</section>
+
+<!-- ═══════════ 2 ═══════════ -->
+<section>
+  <h2><span class="n">02</span>Alcance funcional</h2>
+  <h3>Para el cliente</h3>
+  <ul>
+    <li><b>Inicio inmersivo:</b> letrero de neón, el alien del logo en 3D piloteando una nave que abduce un granizado (con el scroll el vaso sube por el rayo), espectro de sabores, promo 2x1 de los miércoles, modalidades, "Somos Comunidad Alien" con la foto real y horario en vivo.</li>
+    <li><b>Carta completa</b> por categorías, con fotos del vaso real renderizado en el color de cada sabor e íconos de neón para el resto.</li>
+    <li><b>Configurador del granizado:</b> pasos numerados (tamaño en 8, 12 y 16 oz, sabor, toppings con 3 gratis y extra con precio, jeringas de shot), precio en vivo y resumen de lo elegido. El vaso 3D se muestra como una toma de estudio sobre un pedestal con aro de luz del color del sabor y recibe los toppings que caen sobre el domo del granizado.</li>
+    <li><b>Carrito</b> persistente en el navegador, con <b>panel lateral</b> que se abre desde el ícono del header sin salir de la página, botón <b>"Vaciar pedido"</b> con confirmación y una página completa con resumen. Vacío, muestra la carta entera en mosaico por categorías.</li>
+    <li><b>Checkout en una sola pantalla, organizado por pasos</b> (entrega, datos, dirección, pago y notas) con tarjetas de elección, cotización del servidor, validación clara campo por campo y animación del ovni llevándose el pedido.</li>
+    <li><b>Seguimiento en tiempo real</b> (Recibido → Preparando → Listo → En camino → Entregado), subida del comprobante de transferencia y botón <b>"Guardar mi enlace"</b> (compartir en el celular o copiar), porque sin cuenta ese enlace es la forma de volver al pedido.</li>
+    <li><b>Verificación de edad</b> (+18), páginas legales (términos, tratamiento de datos según la Ley 1581 de 2012, consumo responsable) y botón de WhatsApp siempre visible.</li>
+  </ul>
+  <h3>Para el negocio</h3>
+  <ul>
+    <li><b>Barra (tablet):</b> tablero en vivo por columnas, sonido repetido para pedidos nuevos, pantalla siempre encendida, cambio de estado con un toque, rechazos con motivo, verificación de pagos y agotados a un toque.</li>
+    <li><b>Administración:</b> "centro de mando" con barra lateral y tablero del día; menú (precios, tamaños, sabores, toppings), horarios y cierres, zonas de domicilio, mesas e impresión de QR, personal y PIN, tablets vinculadas, ajustes y promociones. El administrador tiene un atajo para volver de la barra al panel.</li>
+  </ul>
+  <div class="grid2">
+    <figure><img src="card.jpg" alt="Tarjeta de sabor activa con el vaso 3D girando" /><figcaption>Al pasar el cursor (o en el centro del carrusel en celular) el vaso se activa en 3D.</figcaption></figure>
+    <figure><img src="mobile.jpg" alt="Inicio en celular" style="max-height:95mm;width:auto;margin:0 auto" /><figcaption>Versión móvil: la mayoría de pedidos llegan desde el celular.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══════════ 3 ═══════════ -->
+<section>
+  <h2><span class="n">03</span>Stack tecnológico</h2>
+  <table>
+    <tr><th style="width:24%">Capa</th><th style="width:30%">Tecnología</th><th>Por qué se eligió</th></tr>
+    <tr><td>Framework web</td><td>Next.js 16.4 (App Router, Turbopack) + React 19.3</td><td>Renderizado en servidor para SEO y primera carga rápida; acciones de servidor para la lógica sensible; Cache Components para servir la carta desde caché e invalidarla al editar.</td></tr>
+    <tr><td>Lenguaje</td><td>TypeScript en modo <code>strict</code></td><td>Tipos en todo el código, sin <code>any</code>; detecta errores antes de ejecutar.</td></tr>
+    <tr><td>Estilos</td><td>Tailwind CSS 4.3 + Radix UI</td><td>Tokens de marca centralizados; componentes accesibles por defecto.</td></tr>
+    <tr><td>3D</td><td>three.js 0.186 + React Three Fiber 9 + drei 10</td><td>Vaso, alien y nave construidos por código; un solo canvas WebGL compartido en la página.</td></tr>
+    <tr><td>Animación de interfaz</td><td>Motion</td><td>Animación de confirmación (abducción) con soporte de movimiento reducido.</td></tr>
+    <tr><td>Base de datos</td><td>Supabase: PostgreSQL + Auth + Realtime + Storage</td><td>Base relacional con seguridad por filas (RLS), autenticación, canales en tiempo real y almacenamiento de comprobantes en un solo servicio.</td></tr>
+    <tr><td>Validación</td><td>Zod 4</td><td>Los mismos esquemas validan en el navegador y en el servidor.</td></tr>
+    <tr><td>Estado del carrito</td><td>Zustand</td><td>Ligero, persistente en el navegador con manejo seguro de errores.</td></tr>
+    <tr><td>Anti-bots</td><td>Cloudflare Turnstile</td><td>Verificación invisible para la mayoría de personas.</td></tr>
+    <tr><td>Contraseñas y PIN</td><td>Argon2id (@node-rs/argon2)</td><td>Algoritmo recomendado para guardar secretos de forma irreversible.</td></tr>
+    <tr><td>Pruebas</td><td>Vitest + Playwright + Lighthouse</td><td>Pruebas unitarias del negocio, pruebas de punta a punta en navegador real y medición de rendimiento.</td></tr>
+    <tr><td>Hospedaje</td><td>VPS Hostinger KVM 2 + Cloudflare (previsto en Fase 6)</td><td>Next.js corre con <code>next start</code> en un servidor propio, sin restricción de uso comercial; Caddy da HTTPS automático y Cloudflare (gratis) protege y cachea. Ver sección 17.</td></tr>
+  </table>
+  <div class="callout pink"><b>Restricciones del proyecto:</b> desarrollo en Windows con VS Code, comandos de PowerShell, gestor de paquetes npm y <b>sin Docker</b>. Por eso la base de datos de desarrollo es un proyecto en la nube de Supabase y no una instancia local.</div>
+</section>
+
+<!-- ═══════════ 4 ═══════════ -->
+<section>
+  <h2><span class="n">04</span>Arquitectura general</h2>
+  <p>Es una aplicación web monolítica moderna: un solo proyecto Next.js sirve el sitio público, el panel y la barra, y expone la lógica de negocio mediante acciones de servidor. Supabase concentra los datos, la autenticación, el tiempo real y los archivos.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 700 380" width="100%">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4d5f55"/></marker></defs>
+      <!-- clientes -->
+      <rect x="10" y="20" width="150" height="60" rx="10" fill="#f2f8f4" stroke="#00b84a"/>
+      <text x="85" y="45" text-anchor="middle" font-weight="800" font-size="13">Cliente</text>
+      <text x="85" y="63" text-anchor="middle" font-size="10" fill="#4d5f55">celular / computador</text>
+      <rect x="10" y="160" width="150" height="60" rx="10" fill="#f2f8f4" stroke="#00b84a"/>
+      <text x="85" y="185" text-anchor="middle" font-weight="800" font-size="13">Tablet de barra</text>
+      <text x="85" y="203" text-anchor="middle" font-size="10" fill="#4d5f55">personal con PIN</text>
+      <rect x="10" y="300" width="150" height="60" rx="10" fill="#f2f8f4" stroke="#00b84a"/>
+      <text x="85" y="325" text-anchor="middle" font-weight="800" font-size="13">Administrador</text>
+      <text x="85" y="343" text-anchor="middle" font-size="10" fill="#4d5f55">correo + contraseña</text>
+      <!-- vercel -->
+      <rect x="230" y="10" width="230" height="360" rx="14" fill="#000a14"/>
+      <text x="345" y="38" text-anchor="middle" font-weight="800" font-size="13" fill="#b9ec5c">VPS · Next.js 16 (Node)</text>
+      <rect x="250" y="55" width="190" height="56" rx="8" fill="#12221a" stroke="#00e600"/>
+      <text x="345" y="78" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Páginas (React Server Components)</text>
+      <text x="345" y="96" text-anchor="middle" fill="#b8c7bf" font-size="9.5">sitio · panel · barra · caché de la carta</text>
+      <rect x="250" y="125" width="190" height="56" rx="8" fill="#12221a" stroke="#00e600"/>
+      <text x="345" y="148" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Acciones de servidor</text>
+      <text x="345" y="166" text-anchor="middle" fill="#b8c7bf" font-size="9.5">cotizar · pedir · cambiar estado · editar</text>
+      <rect x="250" y="195" width="190" height="56" rx="8" fill="#12221a" stroke="#00e600"/>
+      <text x="345" y="218" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Dominios de negocio</text>
+      <text x="345" y="236" text-anchor="middle" fill="#b8c7bf" font-size="9.5">precios · promos · horario · estados</text>
+      <rect x="250" y="265" width="190" height="40" rx="8" fill="#12221a" stroke="#ff4fd8"/>
+      <text x="345" y="290" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">proxy.ts (refresca sesión)</text>
+      <rect x="250" y="315" width="190" height="40" rx="8" fill="#12221a" stroke="#4d5f55"/>
+      <text x="345" y="340" text-anchor="middle" fill="#b8c7bf" font-size="10">Caddy (HTTPS) · Cloudflare (CDN)</text>
+      <!-- supabase -->
+      <rect x="530" y="10" width="160" height="290" rx="14" fill="#f2f8f4" stroke="#00b84a"/>
+      <text x="610" y="38" text-anchor="middle" font-weight="800" font-size="13">Supabase</text>
+      <rect x="545" y="52" width="130" height="44" rx="8" fill="#fff" stroke="#bfe6cc"/><text x="610" y="79" text-anchor="middle" font-size="11" font-weight="700">PostgreSQL + RLS</text>
+      <rect x="545" y="106" width="130" height="44" rx="8" fill="#fff" stroke="#bfe6cc"/><text x="610" y="133" text-anchor="middle" font-size="11" font-weight="700">Auth</text>
+      <rect x="545" y="160" width="130" height="44" rx="8" fill="#fff" stroke="#bfe6cc"/><text x="610" y="187" text-anchor="middle" font-size="11" font-weight="700">Realtime</text>
+      <rect x="545" y="214" width="130" height="44" rx="8" fill="#fff" stroke="#bfe6cc"/><text x="610" y="241" text-anchor="middle" font-size="11" font-weight="700">Storage</text>
+      <rect x="530" y="315" width="160" height="50" rx="10" fill="#fdf1fb" stroke="#d61fb4"/>
+      <text x="610" y="337" text-anchor="middle" font-size="11" font-weight="800">Cloudflare</text>
+      <text x="610" y="353" text-anchor="middle" font-size="9.5" fill="#4d5f55">Turnstile (anti-bots)</text>
+      <!-- flechas -->
+      <line x1="160" y1="50" x2="248" y2="80" stroke="#4d5f55" marker-end="url(#a)"/>
+      <line x1="160" y1="190" x2="248" y2="150" stroke="#4d5f55" marker-end="url(#a)"/>
+      <line x1="160" y1="330" x2="248" y2="290" stroke="#4d5f55" marker-end="url(#a)"/>
+      <line x1="440" y1="220" x2="543" y2="74" stroke="#4d5f55" marker-end="url(#a)"/>
+      <line x1="440" y1="150" x2="543" y2="236" stroke="#4d5f55" marker-end="url(#a)"/>
+      <line x1="440" y1="160" x2="528" y2="335" stroke="#d61fb4" stroke-dasharray="4 3" marker-end="url(#a)"/>
+      <path d="M545,182 C450,120 200,120 160,62" fill="none" stroke="#00b84a" stroke-dasharray="5 4" marker-end="url(#a)"/>
+      <path d="M545,190 C420,200 220,200 162,192" fill="none" stroke="#00b84a" stroke-dasharray="5 4" marker-end="url(#a)"/>
+      <text x="300" y="120" font-size="9" fill="#00b84a" font-weight="700">tiempo real (WebSocket)</text>
+    </svg>
+  </div>
+  <h3>Decisiones de arquitectura clave</h3>
+  <table>
+    <tr><th style="width:32%">Decisión</th><th>Razón</th></tr>
+    <tr><td>Monolito Next.js en lugar de API separada</td><td>Un negocio pequeño necesita simplicidad operativa: un solo despliegue, un solo repositorio, tipos compartidos de punta a punta.</td></tr>
+    <tr><td>Lógica de negocio en funciones puras</td><td>Precios, promociones, horario y estados viven en archivos <code>*.logic.ts</code> sin acceso a red ni base de datos: se prueban en milisegundos y el mismo código corre en servidor y navegador.</td></tr>
+    <tr><td>Escrituras solo desde el servidor</td><td>El público solo puede <i>leer</i> la carta activa (RLS). Todo lo demás pasa por acciones de servidor que validan, autorizan y luego escriben con la llave de servicio.</td></tr>
+    <tr><td>Creación del pedido en una función SQL</td><td><code>create_order(jsonb)</code> inserta pedido, productos, opciones, promociones, pago y evento en una sola transacción: nunca queda un pedido a medias.</td></tr>
+    <tr><td>Rate limiting en PostgreSQL</td><td>Una función atómica en la base funciona igual con uno o varios procesos, sobrevive a reinicios del servidor y evita añadir Redis.</td></tr>
+    <tr><td>Datos fuera del servidor web</td><td>La página corre en el VPS y los datos viven en Supabase. Si el VPS falla, los pedidos y la carta siguen a salvo; además hay copias diarias en un tercer lugar (sección 17).</td></tr>
+    <tr><td>Carta en caché con invalidación por etiqueta</td><td>La carta se sirve rápido desde caché y se invalida al instante cuando el panel cambia un precio o marca algo agotado.</td></tr>
+  </table>
+</section>
+
+<!-- ═══════════ 5 ═══════════ -->
+<section>
+  <h2><span class="n">05</span>Organización del código</h2>
+  <p>El código se organiza <b>por dominios de negocio</b>, no por tipo de archivo. Cada dominio separa la lógica pura, la validación, el acceso a datos y los servicios del servidor.</p>
+<pre>src/
+├── app/            Rutas (delgadas): validan con Zod y llaman servicios
+│   ├── (site)/     Sitio público: inicio, carta, producto, carrito, checkout, pedido, legales
+│   ├── mesa/       Entrada por QR de mesa
+│   ├── barra/      Entrada por PIN, vinculación de tablet, tablero de pedidos
+│   ├── panel/      Ingreso de admin y panel de administración
+│   └── proxy.ts    Refresca la sesión de Supabase en /panel y /barra
+├── domains/        Lógica de negocio
+│   ├── catalog/    Carta: lectura, mapeo y caché
+│   ├── pricing/    Motor de precios por línea
+│   ├── promotions/ 2x1 y futuras promociones
+│   ├── delivery/   Zonas, costo de envío y mínimos
+│   ├── schedule/   Horario de atención (incluye turnos que cruzan la medianoche)
+│   ├── ordering/   Checkout, máquina de estados, pedidos, seguimiento, barra
+│   ├── payments/   Proveedores de pago (efectivo, transferencia; Wompi a futuro)
+│   ├── tables/     Mesas y tokens de QR firmados
+│   ├── staff/      Sesiones de admin, tablets y PIN
+│   ├── store/      Configuración pública del negocio
+│   └── admin/      Servicios del panel (menú, operación, personal)
+├── features/       Interfaz compuesta: configurador, carrito, checkout, barra, panel
+├── three/          Escena 3D: vaso, alien, nave, rayo, estrellas, calidad
+├── ui/             Sistema de diseño (botones, vaso, íconos, títulos)
+└── lib/            Utilidades: entorno, dinero, hora, Supabase, rate limit
+supabase/
+├── migrations/     SQL versionado (esquema y create_order)
+└── seed.sql        Carta real del negocio
+e2e/                Pruebas de punta a punta con Playwright
+docs/               Esta documentación: fuente HTML (docs/fuente) y PDF</pre>
+  <h3>Convenciones de cada dominio</h3>
+  <table>
+    <tr><th style="width:26%">Archivo</th><th>Responsabilidad</th></tr>
+    <tr><td><code>*.logic.ts</code></td><td>Funciones puras, sin red ni base de datos. Siempre con pruebas al lado (<code>*.test.ts</code>).</td></tr>
+    <tr><td><code>*.schema.ts</code></td><td>Esquemas Zod compartidos entre navegador y servidor.</td></tr>
+    <tr><td><code>*.repo.ts</code></td><td>Consultas a Supabase; valida con Zod lo que devuelve la base.</td></tr>
+    <tr><td><code>*.service.ts</code></td><td>Orquestación en servidor (<code>import "server-only"</code>): autoriza, valida, llama la lógica y el repositorio.</td></tr>
+  </table>
+  <h3>Reglas que se cumplen en todo el código</h3>
+  <ul>
+    <li>Dinero como enteros en pesos colombianos (sin decimales); se muestra como <code>$12.000</code>.</li>
+    <li>Horas siempre en zona <code>America/Bogota</code>.</li>
+    <li>Sin <code>any</code>, sin código muerto, ESLint sin advertencias, Prettier en todo el repositorio.</li>
+    <li>Commits pequeños con Conventional Commits (27 commits a la fecha).</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 6 ═══════════ -->
+<section>
+  <h2><span class="n">06</span>Modelo de datos</h2>
+  <p>Base PostgreSQL con 20 tablas, todas con seguridad por filas (RLS) activada. El catálogo es genérico: el mismo modelo describe un granizado armable, una pecera con variantes de cerveza o un combo de 3 shots.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 700 330" width="100%">
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4d5f55"/></marker></defs>
+      <g font-size="10.5">
+        <rect x="10" y="10" width="130" height="34" rx="6" fill="#000a14"/><text x="75" y="31" fill="#fff" text-anchor="middle" font-weight="700">categories</text>
+        <rect x="10" y="70" width="130" height="34" rx="6" fill="#000a14"/><text x="75" y="91" fill="#fff" text-anchor="middle" font-weight="700">products</text>
+        <rect x="10" y="130" width="130" height="34" rx="6" fill="#12221a"/><text x="75" y="151" fill="#fff" text-anchor="middle">product_variants</text>
+        <rect x="160" y="130" width="120" height="34" rx="6" fill="#12221a"/><text x="220" y="151" fill="#fff" text-anchor="middle">option_groups</text>
+        <rect x="160" y="190" width="120" height="34" rx="6" fill="#12221a"/><text x="220" y="211" fill="#fff" text-anchor="middle">options</text>
+        <rect x="10" y="190" width="130" height="34" rx="6" fill="#12221a"/><text x="75" y="211" fill="#fff" text-anchor="middle">promotions</text>
+        <line x1="75" y1="44" x2="75" y2="68" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="75" y1="104" x2="75" y2="128" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="120" y1="104" x2="210" y2="128" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="220" y1="164" x2="220" y2="188" stroke="#4d5f55" marker-end="url(#b)"/>
+        <text x="10" y="262" font-weight="800" fill="#00b84a">CATÁLOGO</text>
+
+        <rect x="330" y="70" width="140" height="40" rx="6" fill="#d61fb4"/><text x="400" y="95" fill="#fff" text-anchor="middle" font-weight="800">orders</text>
+        <rect x="330" y="140" width="140" height="34" rx="6" fill="#12221a"/><text x="400" y="161" fill="#fff" text-anchor="middle">order_items</text>
+        <rect x="330" y="200" width="140" height="34" rx="6" fill="#12221a"/><text x="400" y="221" fill="#fff" text-anchor="middle">order_item_options</text>
+        <rect x="490" y="140" width="110" height="34" rx="6" fill="#12221a"/><text x="545" y="161" fill="#fff" text-anchor="middle">order_events</text>
+        <rect x="490" y="200" width="110" height="34" rx="6" fill="#12221a"/><text x="545" y="221" fill="#fff" text-anchor="middle">payments</text>
+        <rect x="490" y="80" width="110" height="34" rx="6" fill="#12221a"/><text x="545" y="101" fill="#fff" text-anchor="middle">order_promotions</text>
+        <line x1="400" y1="110" x2="400" y2="138" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="400" y1="174" x2="400" y2="198" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="470" y1="100" x2="488" y2="150" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="470" y1="105" x2="488" y2="212" stroke="#4d5f55" marker-end="url(#b)"/>
+        <line x1="470" y1="88" x2="488" y2="96" stroke="#4d5f55" marker-end="url(#b)"/>
+        <text x="330" y="262" font-weight="800" fill="#d61fb4">PEDIDOS</text>
+
+        <rect x="330" y="10" width="110" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="385" y="31" text-anchor="middle">dining_tables</text>
+        <rect x="450" y="10" width="110" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="505" y="31" text-anchor="middle">delivery_zones</text>
+        <line x1="385" y1="44" x2="385" y2="68" stroke="#4d5f55" stroke-dasharray="3 3" marker-end="url(#b)"/>
+        <line x1="505" y1="44" x2="440" y2="68" stroke="#4d5f55" stroke-dasharray="3 3" marker-end="url(#b)"/>
+
+        <rect x="10" y="280" width="110" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="65" y="301" text-anchor="middle">settings</text>
+        <rect x="130" y="280" width="120" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="190" y="301" text-anchor="middle">business_hours</text>
+        <rect x="260" y="280" width="90" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="305" y="301" text-anchor="middle">closures</text>
+        <rect x="370" y="280" width="120" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="430" y="301" text-anchor="middle">staff_members</text>
+        <rect x="500" y="280" width="90" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="545" y="301" text-anchor="middle">devices</text>
+        <rect x="600" y="280" width="90" height="34" rx="6" fill="#f2f8f4" stroke="#00b84a"/><text x="645" y="301" text-anchor="middle">rate_limits</text>
+        <line x1="545" y1="234" x2="440" y2="278" stroke="#4d5f55" stroke-dasharray="3 3" marker-end="url(#b)"/>
+        <text x="620" y="262" font-weight="800" fill="#4d5f55" text-anchor="middle">OPERACIÓN</text>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <tr><th style="width:26%">Grupo</th><th>Tablas y propósito</th></tr>
+    <tr><td><b>Catálogo</b></td><td><code>categories</code>, <code>products</code> (licor, modalidades permitidas, color de acento, disponible/activo), <code>product_variants</code> (tamaños o versiones con precio), <code>option_groups</code> (mínimo, máximo, cantidad gratis, precio del extra, si se repite), <code>options</code> (precio extra, color, disponible) y <code>promotions</code>.</td></tr>
+    <tr><td><b>Pedidos</b></td><td><code>orders</code> (modalidad, estado, datos del cliente, totales, pago, token público de 128 bits, número correlativo desde #1001), <code>order_items</code> y <code>order_item_options</code> como <i>fotografía</i> de nombres y precios al momento de pedir, <code>order_promotions</code>, <code>order_events</code> (historial y quién movió cada estado) y <code>payments</code>.</td></tr>
+    <tr><td><b>Operación</b></td><td><code>settings</code> (fila única), <code>business_hours</code>, <code>closures</code>, <code>delivery_zones</code>, <code>dining_tables</code> (con versión del QR).</td></tr>
+    <tr><td><b>Personal y seguridad</b></td><td><code>staff_members</code> (rol admin/barra, PIN con argon2, bloqueo), <code>devices</code> (tablets vinculadas, revocables) y <code>rate_limits</code>.</td></tr>
+  </table>
+  <div class="callout">Los productos del pedido se guardan como copia (nombre y precio del momento). Si mañana cambia el precio en la carta, los pedidos históricos y los reportes no se alteran.</div>
+  <p>Restricciones en la base: montos no negativos, <code>total = subtotal − descuento + envío</code>, un pedido a domicilio exige dirección, zona y celular; uno de mesa exige mesa. Además existen buckets de Storage: <code>payment-proofs</code> (privado, 5 MB, solo imágenes) y <code>menu</code> (público).</p>
+</section>
+
+<!-- ═══════════ 7 ═══════════ -->
+<section>
+  <h2><span class="n">07</span>Flujo de un pedido</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 700 420" width="100%">
+      <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#13201a"/></marker></defs>
+      <g font-size="10.5">
+        <text x="70" y="20" text-anchor="middle" font-weight="800">Cliente</text>
+        <text x="250" y="20" text-anchor="middle" font-weight="800">Servidor (Next.js)</text>
+        <text x="450" y="20" text-anchor="middle" font-weight="800">PostgreSQL</text>
+        <text x="620" y="20" text-anchor="middle" font-weight="800">Barra</text>
+        <line x1="70" y1="30" x2="70" y2="410" stroke="#d9e3dc" stroke-width="2"/>
+        <line x1="250" y1="30" x2="250" y2="410" stroke="#d9e3dc" stroke-width="2"/>
+        <line x1="450" y1="30" x2="450" y2="410" stroke="#d9e3dc" stroke-width="2"/>
+        <line x1="620" y1="30" x2="620" y2="410" stroke="#d9e3dc" stroke-width="2"/>
+
+        <line x1="70" y1="55" x2="248" y2="55" stroke="#13201a" marker-end="url(#c)"/><text x="80" y="50">1. cotizar(carrito, modalidad, zona)</text>
+        <line x1="250" y1="80" x2="72" y2="80" stroke="#00b84a" marker-end="url(#c)"/><text x="80" y="75" fill="#00b84a">totales calculados con la carta vigente</text>
+
+        <line x1="70" y1="115" x2="248" y2="115" stroke="#13201a" marker-end="url(#c)"/><text x="80" y="110">2. confirmar pedido + token Turnstile</text>
+        <rect x="258" y="125" width="170" height="130" rx="6" fill="#f2f8f4" stroke="#00b84a"/>
+        <text x="266" y="142" font-size="9.5">a. Validar datos (Zod)</text>
+        <text x="266" y="158" font-size="9.5">b. QR de mesa firmado o Turnstile</text>
+        <text x="266" y="174" font-size="9.5">c. Rate limit (IP, celular, mesa)</text>
+        <text x="266" y="190" font-size="9.5">d. ¿Abierto? ¿Pedidos activos?</text>
+        <text x="266" y="206" font-size="9.5">e. Recalcular precios y promos</text>
+        <text x="266" y="222" font-size="9.5">f. Validar zona y mínimo</text>
+        <text x="266" y="238" font-size="9.5">g. Armar la fotografía del pedido</text>
+        <line x1="250" y1="270" x2="448" y2="270" stroke="#13201a" marker-end="url(#c)"/><text x="260" y="265">3. create_order(jsonb)</text>
+        <rect x="455" y="278" width="140" height="44" rx="6" fill="#fdf1fb" stroke="#d61fb4"/>
+        <text x="462" y="296" font-size="9.5">1 transacción: pedido,</text>
+        <text x="462" y="311" font-size="9.5">items, pago, evento</text>
+        <line x1="450" y1="340" x2="618" y2="340" stroke="#00b84a" stroke-dasharray="5 4" marker-end="url(#c)"/><text x="460" y="335" fill="#00b84a">4. broadcast "kitchen"</text>
+        <line x1="450" y1="300" x2="252" y2="300" stroke="#13201a" marker-end="url(#c)"/>
+        <line x1="250" y1="320" x2="72" y2="320" stroke="#00b84a" marker-end="url(#c)"/><text x="80" y="315" fill="#00b84a">5. token → animación → seguimiento</text>
+        <line x1="620" y1="370" x2="452" y2="370" stroke="#13201a" marker-end="url(#c)"/><text x="470" y="365">6. un toque: "Preparando"</text>
+        <line x1="450" y1="395" x2="72" y2="395" stroke="#00b84a" stroke-dasharray="5 4" marker-end="url(#c)"/><text x="80" y="390" fill="#00b84a">7. broadcast "order:token" → el cliente ve el cambio (&lt; 1 s)</text>
+      </g>
+    </svg>
+  </div>
+  <h3>Detalles importantes</h3>
+  <ul>
+    <li><b>El cliente envía solo identificadores</b> (producto, variante, opciones y cantidades). Un carrito manipulado con precios o productos inventados es rechazado (hay una prueba automática que lo verifica).</li>
+    <li><b>Mensajes claros:</b> si algo se agotó entre que se armó el carrito y se confirmó, el servidor responde "Se nos agotó: Uva. Quítalo del pedido o cámbialo por otro".</li>
+    <li><b>Pago:</b> efectivo/contraentrega (con "¿con cuánto pagas?" para llevar el cambio) o Nequi/Daviplata con comprobante. El comprobante se comprime en el navegador (máximo 1600 px) antes de subirlo, por el límite de 4 MB de las acciones del servidor y para ahorrar datos móviles.</li>
+    <li><b>Arquitectura de pagos extensible:</b> una interfaz <code>PaymentProvider</code> aísla el método de pago. Agregar Wompi será un proveedor nuevo con su webhook, sin tocar el checkout.</li>
+    <li><b>Volver al pedido:</b> el cliente no tiene cuenta; su acceso es el enlace <code>/pedido/&lt;token&gt;</code>. Por eso el seguimiento ofrece "Guardar mi enlace" (hoja de compartir del celular o copiar al portapapeles). Al llegar a "Entregado", ese último paso se marca con chulo.</li>
+  </ul>
+  <div class="grid2">
+    <figure><img src="tracking.jpg" alt="Página de seguimiento del pedido" style="max-height:62mm;width:auto" /><figcaption>Seguimiento del pedido en tiempo real.</figcaption></figure>
+    <div class="card" style="align-self:start"><h4>Pedido desde la mesa</h4><p>El QR contiene <code>/mesa/&lt;id&gt;.&lt;versión&gt;.&lt;firma HMAC&gt;</code>. El servidor verifica la firma, que la versión coincida con la vigente y que la mesa esté activa; luego deja la mesa asignada en una cookie. Al confirmar, el servidor <b>vuelve a validar</b> el token. Si un QR se pierde, el panel sube la versión y el impreso deja de funcionar.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 8 ═══════════ -->
+<section>
+  <h2><span class="n">08</span>Estados del pedido</h2>
+  <p>Una máquina de estados pura (<code>order-status.logic.ts</code>) es la única fuente de verdad de las transiciones válidas. La barra no puede saltarse pasos ni retroceder, y las reglas cambian según la modalidad.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 700 220" width="100%">
+      <defs><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#13201a"/></marker></defs>
+      <g font-size="11" font-weight="700">
+        <rect x="10" y="40" width="100" height="40" rx="20" fill="#000a14"/><text x="60" y="65" fill="#fff" text-anchor="middle">Recibido</text>
+        <rect x="150" y="40" width="110" height="40" rx="20" fill="#000a14"/><text x="205" y="65" fill="#fff" text-anchor="middle">Preparando</text>
+        <rect x="300" y="40" width="90" height="40" rx="20" fill="#000a14"/><text x="345" y="65" fill="#fff" text-anchor="middle">Listo</text>
+        <rect x="430" y="40" width="110" height="40" rx="20" fill="#000a14"/><text x="485" y="65" fill="#fff" text-anchor="middle">En camino</text>
+        <rect x="580" y="40" width="110" height="40" rx="20" fill="#00b84a"/><text x="635" y="65" fill="#fff" text-anchor="middle">Entregado</text>
+        <rect x="10" y="150" width="100" height="40" rx="20" fill="#d61fb4"/><text x="60" y="175" fill="#fff" text-anchor="middle">Rechazado</text>
+        <rect x="280" y="150" width="130" height="40" rx="20" fill="#b57900"/><text x="345" y="175" fill="#fff" text-anchor="middle">Cancelado</text>
+      </g>
+      <g font-size="9.5" fill="#4d5f55">
+        <line x1="110" y1="60" x2="148" y2="60" stroke="#13201a" marker-end="url(#d)"/>
+        <line x1="260" y1="60" x2="298" y2="60" stroke="#13201a" marker-end="url(#d)"/>
+        <line x1="390" y1="60" x2="428" y2="60" stroke="#13201a" marker-end="url(#d)"/><text x="392" y="35">solo domicilio</text>
+        <line x1="540" y1="60" x2="578" y2="60" stroke="#13201a" marker-end="url(#d)"/>
+        <path d="M345,40 C345,0 635,0 635,38" fill="none" stroke="#13201a" marker-end="url(#d)"/><text x="440" y="12">recoger y mesa</text>
+        <line x1="60" y1="80" x2="60" y2="148" stroke="#d61fb4" marker-end="url(#d)"/><text x="66" y="118">con motivo</text>
+        <line x1="205" y1="80" x2="320" y2="148" stroke="#b57900" marker-end="url(#d)"/>
+        <line x1="345" y1="80" x2="345" y2="148" stroke="#b57900" marker-end="url(#d)"/>
+        <line x1="485" y1="80" x2="370" y2="148" stroke="#b57900" marker-end="url(#d)"/><text x="420" y="125">con motivo</text>
+      </g>
+    </svg>
+  </div>
+  <ul>
+    <li>"En camino" existe solo para domicilio, y un domicilio listo no puede marcarse entregado sin haber salido.</li>
+    <li>Rechazar (solo un pedido recién recibido) y cancelar exigen un motivo, que el cliente ve en su seguimiento.</li>
+    <li>El cambio de estado es <b>optimista y seguro ante concurrencia</b>: la actualización exige que el estado actual siga siendo el esperado. Si dos personas tocan el mismo pedido, el segundo toque recibe "Alguien más ya movió este pedido".</li>
+    <li>Cada transición queda en <code>order_events</code> con la persona que la hizo.</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 9 ═══════════ -->
+<section>
+  <h2><span class="n">09</span>Motor de precios y promociones</h2>
+  <p>El precio de cada línea se calcula así:</p>
+<pre>precio unitario = precio de la variante (tamaño)
+                + Σ precio extra de cada opción × cantidad
+                + máx(0, unidades del grupo − incluidas gratis) × precio del extra del grupo
+total de línea  = precio unitario × cantidad</pre>
+  <h3>Reglas implementadas con la carta real</h3>
+  <table>
+    <tr><th style="width:30%">Regla</th><th>Ejemplo</th></tr>
+    <tr><td>Tamaños del granizado</td><td>8 oz $8.000 · 12 oz $12.000 · 16 oz $15.000</td></tr>
+    <tr><td>3 toppings gratis, extra con precio</td><td>5 toppings en un granizado de 12 oz = $12.000 + 2 × $1.000</td></tr>
+    <tr><td>Jeringas de shot repetibles</td><td>2 jeringas = +$4.000 por unidad de granizado</td></tr>
+    <tr><td>Modalidades permitidas por producto</td><td>El narguile solo se puede pedir desde la mesa</td></tr>
+    <tr><td>2x1 de los miércoles (hora de Bogotá)</td><td>Por cada 2 granizados, el de menor precio base sale gratis; toppings extra y jeringas se cobran. Se empareja por unidades, no por líneas.</td></tr>
+    <tr><td>Envío y mínimo por zona</td><td>Niquía: envío $4.000, mínimo $15.000 (evaluado después del descuento)</td></tr>
+  </table>
+  <h3>Horario</h3>
+  <p>El horario admite turnos que cruzan la medianoche (por ejemplo, viernes de 4:00 p. m. a 3:00 a. m.: el sábado a las 2:30 a. m. sigue siendo el turno del viernes) y cierres especiales por fecha. El indicador "Abierto ahora / Abrimos hoy a las 4:00 p. m." se calcula en el navegador para que la página siga siendo estática, pero el servidor valida el horario de nuevo al confirmar.</p>
+  <div class="callout">Todas estas reglas están cubiertas por pruebas unitarias: tamaños, toppings gratis y extra, jeringas, opciones agotadas o inventadas, cantidades inválidas, 2x1 por unidades, mínimos por zona, turnos que cruzan la medianoche y zona horaria.</div>
+</section>
+
+<!-- ═══════════ 10 ═══════════ -->
+<section>
+  <h2><span class="n">10</span>Seguridad</h2>
+  <table>
+    <tr><th style="width:28%">Riesgo</th><th>Cómo se mitiga</th></tr>
+    <tr><td>Manipular precios desde el navegador</td><td>El cliente nunca envía precios; el servidor recalcula todo con la carta vigente. Prueba E2E dedicada.</td></tr>
+    <tr><td>Acceso directo a la base de datos</td><td>RLS en las 20 tablas. La llave pública solo puede leer el catálogo activo, horarios y zonas; pedidos, personal y ajustes devuelven 0 filas (verificado). La llave de servicio vive solo en el servidor.</td></tr>
+    <tr><td>Pedidos falsos o spam</td><td>Cloudflare Turnstile fuera de la mesa; rate limiting por IP (6), celular (4) y mesa (8) cada 10 minutos; IP guardada solo como hash con sal.</td></tr>
+    <tr><td>QR de mesa falsificados</td><td>Firma HMAC-SHA256 con versión; comparación en tiempo constante; rotación desde el panel.</td></tr>
+    <tr><td>Acceso indebido al panel</td><td>Las 35 funciones de servidor del panel y la barra verifican <code>requireAdmin()</code> o <code>requireOperator()</code> antes de cualquier acción (auditado). Una tablet con PIN de barra no puede editar el menú ni precios.</td></tr>
+    <tr><td>Adivinar un PIN</td><td>PIN con argon2id; bloqueo de 15 minutos tras 5 intentos fallidos por persona, más límite por IP; sesión firmada con HMAC de 12 horas en cookie <code>httpOnly</code>.</td></tr>
+    <tr><td>Tablet robada o perdida</td><td>Se desvincula desde el panel: pierde acceso inmediato al tablero y al canal en tiempo real.</td></tr>
+    <tr><td>Falsificar la IP para saltarse los límites</td><td>La IP se toma de <code>cf-connecting-ip</code>, que Cloudflare escribe y el visitante no puede cambiar; el firewall del servidor solo acepta conexiones de Cloudflare, así nadie llega directo a falsificarla.</td></tr>
+    <tr><td>Fuerza bruta del login</td><td>Límite de 10 intentos por IP cada 10 minutos; mensajes que no revelan si el correo existe.</td></tr>
+    <tr><td>Redirecciones abiertas</td><td>El parámetro de retorno del login solo acepta rutas internas.</td></tr>
+    <tr><td>Comprobantes de pago</td><td>Bucket privado, validación de tipo y tamaño, enlaces firmados de 5 minutos solo para el personal.</td></tr>
+    <tr><td>Datos personales</td><td>Consentimiento explícito (Ley 1581 de 2012), página de tratamiento de datos, solo los datos necesarios por modalidad.</td></tr>
+    <tr><td>Venta a menores</td><td>Verificación de edad al entrar, aviso legal obligatorio (Ley 30 de 1986 y Ley 124 de 1994) y cédula al recibir domicilios.</td></tr>
+  </table>
+  <h3>Modelo de autenticación</h3>
+  <div class="grid3">
+    <div class="card"><h4>Administrador</h4><p>Supabase Auth con correo y contraseña; sesión en cookies renovada por <code>proxy.ts</code>.</p></div>
+    <div class="card"><h4>Tablet de barra</h4><p>Un admin la vincula una vez: se crea un usuario de tipo dispositivo y esa tablet queda con su propia sesión.</p></div>
+    <div class="card"><h4>Personal</h4><p>Elige su nombre y teclea un PIN de 4 números en la tablet vinculada. Así queda registrado quién movió cada pedido.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 ═══════════ -->
+<section>
+  <h2><span class="n">11</span>Tiempo real</h2>
+  <p>Se usa <b>Supabase Realtime Broadcast</b> disparado por un trigger en PostgreSQL: cada vez que se crea un pedido o cambia su estado o su pago, la base publica dos mensajes.</p>
+  <table>
+    <tr><th style="width:26%">Canal</th><th>Quién escucha</th><th>Contenido</th></tr>
+    <tr><td><code>kitchen</code> (privado)</td><td>Solo tablets vinculadas y administradores (política RLS sobre <code>realtime.messages</code>)</td><td>id, número, estado y modalidad. Sin datos personales: la barra recarga el detalle por una acción autorizada.</td></tr>
+    <tr><td><code>order:&lt;token&gt;</code></td><td>El cliente de ese pedido</td><td>Estado y motivo. El token es de 128 bits: imposible de adivinar.</td></tr>
+  </table>
+  <ul>
+    <li><b>Resiliencia:</b> además del canal, la barra consulta cada 30 segundos y el cliente cada 20; si se cae el internet, la barra muestra "Sin conexión" y se resincroniza al volver.</li>
+    <li><b>Medido:</b> el cliente vio el cambio de estado en menos de 1 segundo, y un pedido nuevo apareció en la barra de inmediato.</li>
+    <li><b>Barra:</b> sonido generado con Web Audio que se repite cada 6 segundos mientras haya pedidos sin aceptar, vibración y <i>Wake Lock</i> para que la pantalla no se apague.</li>
+  </ul>
+  <figure><img src="board.jpg" alt="Tablero de la barra" /><figcaption>Tablero de la barra en una tablet: columnas por estado, tiempo de espera, mesa y acciones de un toque.</figcaption></figure>
+</section>
+
+<!-- ═══════════ 12 ═══════════ -->
+<section>
+  <h2><span class="n">12</span>Experiencia 3D y rendimiento</h2>
+  <p>El concepto es <b>"el alien pilota la nave"</b>: el alien del logo, construido en 3D por código, viaja en la cúpula de cristal de un ovni que abduce un granizado. Todo se genera con primitivas de three.js; no se descargan modelos.</p>
+  <table>
+    <tr><th style="width:24%">Pieza</th><th>Cómo está hecha</th></tr>
+    <tr><td>Vaso de icopor</td><td>Geometría por torno (<code>LatheGeometry</code>) con pared interior, borde enrollado, relieve de perlitas de icopor y etiqueta verde lima recreada de la foto real (planetas, ovnis, aliens, placa "Somos Comunidad Alien", logo y teléfono) dibujada en un canvas.</td></tr>
+    <tr><td>Granizado y toppings</td><td>Domo que sobresale del borde (casquete esférico) con textura granulada teñida por el sabor y brillo de hielo húmedo (material físico con <i>clearcoat</i>); perlas y gomitas con física simple propia que caen y quedan sobre el domo, una malla instanciada por forma; pitillo rojo y jeringas.</td></tr>
+    <tr><td>Configurador (estudio)</td><td>Toma de producto: pedestal metálico oscuro con aro de luz del color del sabor y sombra de contacto, luz principal blanca, contraluces de neón y reflejos de un entorno de luz generado en la escena. El vaso gira despacio solo de lado y se puede arrastrar.</td></tr>
+    <tr><td>Alien</td><td>Cabeza de huevo, ojos negros almendrados que siguen el cursor o el giroscopio, parpadeo y sorbos a su granizado.</td></tr>
+    <tr><td>Nave</td><td>Casco metálico con reflejos de un entorno de luz generado en la escena (sin descargar HDR), anillo de luces verde y rosado, cúpula de cristal con efecto fresnel, rayo con bandas y partículas que suben.</td></tr>
+    <tr><td>Interacción</td><td>Con el scroll el vaso sube por el rayo; en las tarjetas de sabores el vaso se activa en 3D al pasar el cursor (o el del centro en celular).</td></tr>
+  </table>
+  <h3>Estrategia de rendimiento</h3>
+  <ul>
+    <li><b>Un solo contexto WebGL</b> para toda la página de inicio: el hero y la tarjeta activa se dibujan con <code>View</code> de drei sobre un canvas compartido.</li>
+    <li><b>three.js no entra en la carga inicial:</b> se descarga con importación dinámica solo cuando el navegador está libre, el equipo es apto y el contenedor es visible. Antes se ve una foto renderizada del vaso, así que nunca hay pantalla vacía.</li>
+    <li><b>Niveles de calidad</b> según el equipo (memoria, núcleos, pantalla táctil, ahorro de datos) y un monitor que baja la resolución si caen los fps.</li>
+    <li><b>Movimiento reducido:</b> con <code>prefers-reduced-motion</code> la escena se muestra quieta (sin giros automáticos) pero sigue siendo interactiva.</li>
+    <li><b>Resiliencia:</b> si WebGL falla, un <i>error boundary</i> deja la foto y la página sigue funcionando.</li>
+    <li><b>Imágenes por sabor:</b> el script <code>npm run render:cups</code> fotografía el vaso 3D real por cada color de la base de datos y genera WebP optimizados (~22 KB c/u).</li>
+    <li>Pruebas de fugas: 20 montajes y desmontajes con el heap estable y sin avisos de WebGL.</li>
+  </ul>
+  <div class="callout pink"><b>Resultados de Lighthouse (local, calibrado):</b> Accesibilidad 100, Buenas prácticas 100 y SEO 100 en las páginas clave; LCP entre 1,0 y 1,9 s y CLS de 0. El puntaje de rendimiento local no es representativo porque el equipo de desarrollo es unas 7 veces más lento que un PC normal; la medición oficial se hará con PageSpeed Insights sobre el despliegue en producción.</div>
+  <figure><img src="studio.jpg" alt="Vaso 3D del configurador sobre el pedestal" style="max-height:52mm;width:auto;margin:0 auto" /><figcaption>Configurador: vaso de 16 oz sabor Mora Azul con toppings y jeringa, sobre el pedestal de estudio.</figcaption></figure>
+</section>
+
+<!-- ═══════════ 13 ═══════════ -->
+<section class="cont" style="margin-top:8mm">
+  <h2><span class="n">13</span>Diseño y marca</h2>
+  <p>Dirección visual <b>"discoteca neón inmersiva"</b>: recrea el local, oscuro con luz verde, letreros de neón encendidos, la mesa iluminada desde abajo y el vaso real con su etiqueta lima. La paleta se midió píxel a píxel del logo y la foto real.</p>
+  <div class="grid3" style="grid-template-columns:repeat(6,1fr);gap:2.5mm;margin-bottom:4mm">
+    <div class="card" style="background:#000a14;color:#fff"><h4 style="color:#fff">void</h4><p style="color:#b8c7bf">#000A14 fondo</p></div>
+    <div class="card" style="background:#00e600"><h4>neon</h4><p style="color:#000a14">#00E600 acción</p></div>
+    <div class="card" style="background:#32dc6e"><h4>alien</h4><p style="color:#000a14">#32DC6E brillos</p></div>
+    <div class="card" style="background:#b9ec5c"><h4>lime</h4><p style="color:#000a14">#B9EC5C etiqueta</p></div>
+    <div class="card" style="background:#ff4fd8"><h4 style="color:#fff">pink</h4><p style="color:#fff">#FF4FD8 promos</p></div>
+    <div class="card"><h4>ink</h4><p>#FAFAFA texto</p></div>
+  </div>
+  <table>
+    <tr><th style="width:24%">Elemento</th><th>Decisión</th></tr>
+    <tr><td>Tipografía</td><td><b>Unbounded</b> 900 para letreros (como "ALIEN" del logo), <b>Kaushan Script</b> para el acento rosado (como "Cocktails") y <b>Manrope</b> para leer. Servidas desde el propio sitio.</td></tr>
+    <tr><td>Letrero de neón</td><td>Texto casi blanco con brillo de tubo y un parpadeo de encendido una sola vez al cargar.</td></tr>
+    <tr><td>Contraste</td><td>Texto sobre verde neón siempre oscuro (blanco sobre neón no cumple WCAG AA). El texto de lectura mantiene AA sobre fondo oscuro.</td></tr>
+    <tr><td>Voz</td><td>Cercana, paisa suave, humor espacial con medida: "Aterriza tu pedido", "¡Pedido abducido!".</td></tr>
+    <tr><td>Accesibilidad</td><td>Foco visible, navegación por teclado, regiones <code>aria-live</code> para precios y estados, verificación de edad con foco atrapado, páginas usables en celular desde 360 px.</td></tr>
+  </table>
+
+  <h3>Acabado premium (versión 1.1)</h3>
+  <p>Tras la revisión del cliente ("se ve como un simple formulario", "poco luxury") se definió un lenguaje visual común para las vistas de compra y el panel:</p>
+  <table>
+    <tr><th style="width:24%">Elemento</th><th>Decisión</th></tr>
+    <tr><td>Logo protagonista</td><td>El logo va solo y grande en el header (se recortó el margen transparente del PNG), sin repetir el nombre en texto. El favicon y el ícono de iPhone son el logo.</td></tr>
+    <tr><td>Doble bisel</td><td>Tarjetas como vidrio en una bandeja: placa interior con filo de luz y bandeja exterior con anillo tenue. Se usa en el checkout, el carrito, el ingreso y todo el panel.</td></tr>
+    <tr><td>Pasos numerados</td><td>Secciones con número en neón (01, 02…) y título en mayúsculas espaciadas; líneas finas en lugar de cajas. El flujo de compra muestra migas: 01 Tu pedido · 02 Datos y pago · 03 Seguimiento.</td></tr>
+    <tr><td>Selección sin "bolitas"</td><td>Los sabores ya no llevan un círculo de color: al elegirlos se enciende un tubo de neón de su color. Los toppings son cápsulas con un medidor de "3 gratis".</td></tr>
+    <tr><td>Botón con flecha en círculo</td><td>Acciones principales en píldora con la flecha dentro de su propio círculo, que se desplaza al pasar el cursor.</td></tr>
+    <tr><td>Movimiento con masa</td><td>Transiciones con curva <code>cubic-bezier(0.32, 0.72, 0, 1)</code>, entradas escalonadas que suben y aparecen, y panel lateral que entra deslizándose. Solo se animan <code>transform</code> y <code>opacity</code>.</td></tr>
+    <tr><td>Más allá del granizado</td><td>La marca vende cócteles, shots, chelas, botellas y más: el carrito vacío muestra la carta entera en mosaico y los productos sin vaso usan el ícono de su categoría.</td></tr>
+  </table>
+  <div class="grid2">
+    <figure><img src="checkout.jpg" alt="Checkout por pasos" /><figcaption>Checkout por pasos con tarjetas de elección y resumen fijo.</figcaption></figure>
+    <figure><img src="empty-cart.jpg" alt="Carrito vacío con la carta en mosaico" /><figcaption>Carrito vacío: titular editorial y la carta en mosaico por categorías.</figcaption></figure>
+  </div>
+  <figure><img src="drawer.jpg" alt="Panel lateral del carrito" style="max-height:85mm;width:auto;margin:0 auto" /><figcaption>Panel lateral del pedido: cantidades, quitar, total, "Continuar al pago" y "Vaciar pedido" con confirmación.</figcaption></figure>
+</section>
+
+<!-- ═══════════ 14 ═══════════ -->
+<section>
+  <h2><span class="n">14</span>Panel del negocio</h2>
+  <p>El panel es un "centro de mando": barra lateral fija con el logo, íconos y la sección activa marcada con un tubo de neón; abajo el nombre del administrador, "Ver la tienda" y "Salir". En celular las secciones se muestran como cápsulas con desplazamiento. El ingreso es una pantalla dividida con la marca a un lado y el formulario (con botón para ver la contraseña) al otro.</p>
+  <table>
+    <tr><th style="width:24%">Sección</th><th>Qué permite</th></tr>
+    <tr><td>Barra</td><td>Tablero en vivo con filtros por modalidad y mesa, sonido, cambio de estado con un toque, rechazo o cancelación con motivo, cambio a llevar en efectivo, ver comprobante y marcar transferencias pagadas, panel de agotados con buscador. El administrador ve un botón "← Panel" para volver; el personal con PIN no lo ve.</td></tr>
+    <tr><td>Resumen</td><td>Tablero del día: ventas, pedidos, ticket promedio y rechazados; bloque "En curso ahora" dividido en domicilio, recoger y mesa, con acceso directo a la barra; accesos rápidos a menú, QR y domicilios.</td></tr>
+    <tr><td>Menú</td><td>Editar productos (nombre, descripción, color, destacado, licor, visible), tamaños y precios, grupos de opciones (mínimo, máximo, incluidos gratis, precio del extra) y cada opción; crear productos.</td></tr>
+    <tr><td>Horario</td><td>Turno por día y cierres especiales con motivo.</td></tr>
+    <tr><td>Domicilios</td><td>Zonas con barrios, costo, mínimo, tiempo estimado y activación.</td></tr>
+    <tr><td>Mesas y QR</td><td>Agregar mesas, desactivar, cambiar QR e imprimir la hoja de QR en tamaño posavaso.</td></tr>
+    <tr><td>Personal</td><td>Crear personal de barra con PIN, cambiar PIN, desactivar, ver y desvincular tablets.</td></tr>
+    <tr><td>Ajustes</td><td>Pausar pedidos de la web, tiempo de preparación, alertas de demora, WhatsApp, Instagram, dirección, cuentas Nequi/Daviplata y promociones.</td></tr>
+  </table>
+  <p>Toda edición invalida la caché correspondiente (<code>updateTag</code>), así la carta pública refleja el cambio en la siguiente visita.</p>
+  <div class="grid2">
+    <figure><img src="panel.jpg" alt="Resumen del panel" /><figcaption>Resumen del día con la barra lateral del panel.</figcaption></figure>
+    <figure><img src="login.jpg" alt="Ingreso al panel" /><figcaption>Ingreso del administrador.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══════════ 15 ═══════════ -->
+<section>
+  <h2><span class="n">15</span>Calidad y pruebas</h2>
+  <div class="kpis">
+    <div class="kpi"><b>78</b><span>pruebas unitarias (Vitest)</span></div>
+    <div class="kpi"><b>6</b><span>pruebas de punta a punta (Playwright)</span></div>
+    <div class="kpi"><b>0</b><span>errores y advertencias de ESLint y TypeScript</span></div>
+    <div class="kpi"><b>100</b><span>accesibilidad, buenas prácticas y SEO (Lighthouse)</span></div>
+  </div>
+  <h3>Pruebas unitarias (lógica de negocio)</h3>
+  <p>Precios, toppings, jeringas, 2x1, envío y mínimos, máquina de estados, horario con turnos nocturnos y zona horaria, tokens de QR, sesión de PIN, esquema del checkout, mapeo de la carta, configurador, niveles de calidad 3D y ambiente (<code>APP_ENV</code> apaga el modo de pruebas en producción).</p>
+  <h3>Pruebas de punta a punta (navegador real contra el build de producción)</h3>
+  <table>
+    <tr><th>Escenario</th><th>Qué verifica</th></tr>
+    <tr><td>Pedido a domicilio</td><td>Configurar, carrito, checkout, total calculado en servidor, confirmación y seguimiento que se actualiza en vivo al cambiar el estado.</td></tr>
+    <tr><td>Pedido por QR de mesa</td><td>El QR asigna la mesa, el checkout no pide celular ni dirección y el pedido queda asociado a la mesa.</td></tr>
+    <tr><td>QR alterado</td><td>Un QR con firma falsa no asigna mesa y muestra el aviso.</td></tr>
+    <tr><td>Carrito manipulado</td><td>Un producto inventado no se puede confirmar.</td></tr>
+    <tr><td>Flujo de la barra</td><td>El admin crea a una persona de barra, vincula la tablet, el personal entra con PIN, llega un pedido de la mesa, un toque lo pasa a "Preparando", el cliente lo ve en vivo y queda registrado quién lo hizo.</td></tr>
+    <tr><td>Acceso protegido</td><td>Sin sesión, el panel y la barra no se dejan ver.</td></tr>
+  </table>
+  <p>Las pruebas E2E crean datos marcados como de prueba y los borran al terminar.</p>
+</section>
+
+<!-- ═══════════ 16 ═══════════ -->
+<section>
+  <h2><span class="n">16</span>Configuración, despliegue y operación</h2>
+  <h3>Variables de entorno</h3>
+  <table>
+    <tr><th style="width:38%">Variable</th><th>Uso</th></tr>
+    <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td>URL pública (metadatos, sitemap, QR)</td></tr>
+    <tr><td><code>NEXT_PUBLIC_SUPABASE_URL</code> / <code>_ANON_KEY</code></td><td>Conexión pública a Supabase (solo lectura del catálogo)</td></tr>
+    <tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>Llave de servicio, <b>solo servidor</b></td></tr>
+    <tr><td><code>SUPABASE_DB_URL</code></td><td>Conexión directa a PostgreSQL para migraciones y scripts</td></tr>
+    <tr><td><code>TABLE_TOKEN_SECRET</code></td><td>Firma de los QR de mesa (cambiarlo obliga a reimprimir)</td></tr>
+    <tr><td><code>STAFF_SESSION_SECRET</code></td><td>Firma de la sesión de PIN de la barra</td></tr>
+    <tr><td><code>IP_HASH_SALT</code></td><td>Sal para el hash de IPs</td></tr>
+    <tr><td><code>NEXT_PUBLIC_TURNSTILE_SITE_KEY</code> / <code>TURNSTILE_SECRET_KEY</code></td><td>Anti-bots de Cloudflare</td></tr>
+    <tr><td><code>APP_ENV</code></td><td><code>development</code> (por defecto) o <code>production</code>. El servidor real lleva <code>production</code>.</td></tr>
+    <tr><td><code>ORDERING_FORCE_OPEN</code></td><td>Solo pruebas: permite pedir fuera de horario (ignorado con <code>APP_ENV=production</code>)</td></tr>
+  </table>
+  <p>Las variables se validan con Zod al arrancar: si falta una, la aplicación falla con un mensaje claro en lugar de comportarse de forma impredecible.</p>
+  <h3>Comandos principales (PowerShell)</h3>
+<pre>npm run dev           # servidor local en http://localhost:3000
+npm run build         # build de producción
+npm run lint          # ESLint sin advertencias
+npm run typecheck     # TypeScript
+npm test              # pruebas unitarias
+npm run test:e2e      # pruebas de punta a punta
+npm run db:push       # aplica migraciones a Supabase
+npm run db:seed       # carga la carta real
+npm run render:cups   # genera las fotos del vaso por sabor
+npm run docs:pdf      # regenera este PDF desde docs/fuente
+$env:ADMIN_PASSWORD="clave"; npm run admin:create -- correo@ejemplo.com "Nombre"</pre>
+  <h3>Ambientes</h3>
+  <ul>
+    <li><b>Desarrollo:</b> proyecto Supabase <code>alien-dev</code> (São Paulo) y servidor local.</li>
+    <li><b>Producción (Fase 6):</b> proyecto Supabase <code>alien-prod</code> con secretos nuevos, la aplicación en un VPS de Hostinger detrás de Cloudflare, publicación de cambios desde el repositorio de GitHub y claves reales de Turnstile.</li>
+  </ul>
+  <p>El código está en GitHub (<code>Yoiser16/AlienCocktails</code>). Las llaves viven solo en <code>.env.local</code>, que Git ignora; para sumar a alguien del equipo se le comparte ese archivo por un canal privado y, si deja el equipo, se rotan las llaves en Supabase.</p>
+</section>
+
+<!-- ═══════════ 17 ═══════════ -->
+<section class="cont" style="margin-top:8mm">
+  <h2><span class="n">17</span>Hospedaje, costos y copias de seguridad</h2>
+  <h3>Por qué no Vercel gratis</h3>
+  <p>El plan gratuito de Vercel (Hobby) es solo para uso personal y no comercial según sus reglas de uso justo y sus términos de servicio; cobrar a los visitantes o anunciar la venta de productos es uso comercial, y Vercel puede apagar proyectos Hobby sin aviso. Para esta tienda haría falta Vercel Pro, unos <b>US$20 al mes por cada persona que despliega</b> (según fuentes de 2026, a confirmar en vercel.com/pricing).</p>
+
+  <h3>Opciones evaluadas</h3>
+  <table>
+    <tr><th style="width:26%">Opción</th><th style="width:18%">Costo aprox.</th><th>Comentario</th></tr>
+    <tr><td><b>VPS Hostinger KVM 2</b> (elegida)</td><td>$27.900–32.900 COP/mes</td><td>Servidor propio, sin restricción comercial; Next.js 16 funciona completo con <code>next start</code>. Requiere mantenimiento básico, que se deja automatizado y documentado.</td></tr>
+    <tr><td>Vercel Pro</td><td>~US$20/mes por asiento</td><td>Lo más simple de operar, pero varias veces más caro.</td></tr>
+    <tr><td>Cloudflare / Netlify</td><td>gratis o bajo</td><td>Permiten uso comercial, pero algunas funciones de Next.js 16 que usa el proyecto no tienen buen soporte; habría que adaptar.</td></tr>
+  </table>
+
+  <h3>Arquitectura de producción</h3>
+  <ul>
+    <li><b>VPS (KVM 2):</b> la aplicación Next.js corre como servicio que arranca solo si el servidor se reinicia; <b>Caddy</b> da HTTPS automático; publicar cambios es un <code>git push</code> al repositorio.</li>
+    <li><b>Cloudflare (gratis):</b> delante del VPS para protección contra ataques, caché de archivos estáticos y DNS.</li>
+    <li><b>Supabase:</b> base de datos, autenticación, tiempo real y comprobantes. Se mantiene fuera del VPS: moverlos implicaría instalar más de 10 servicios en el servidor o reescribir el ingreso, el tiempo real de la barra y el manejo de archivos, y dejaría la página y los datos en el mismo disco.</li>
+    <li><b>Ajustes del servidor real:</b> variable <code>APP_ENV=production</code> (apaga el modo de pruebas que permite pedir con el local cerrado) y firewall que acepta solo las IPs de Cloudflare, porque los límites antispam confían en la IP que Cloudflare entrega.</li>
+    <li><b>Centro de datos:</b> el más cercano a Colombia que ofrezca Hostinger (Estados Unidos o São Paulo), con el proyecto de Supabase en la misma región.</li>
+  </ul>
+
+  <h3>Precios (noviembre de 2026)</h3>
+  <table>
+    <tr><th>VPS Hostinger KVM 2</th><th>Precio mensual</th><th>Se paga hoy</th><th>Costo por año</th></tr>
+    <tr><td>Mes a mes</td><td>$70.900</td><td>$70.900</td><td>$850.800</td></tr>
+    <tr><td>1 año</td><td>$32.900</td><td>$394.800</td><td>$394.800</td></tr>
+    <tr><td><b>2 años (recomendado)</b></td><td>$27.900</td><td>$669.600</td><td>$334.800</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:26%">Supabase</th><th style="width:22%">Precio</th><th>Incluye</th></tr>
+    <tr><td><b>Gratis (para lanzar)</b></td><td>$0</td><td>500 MB de base de datos, 2 proyectos, uso comercial permitido. Sin copias de seguridad de Supabase; se pausa solo si pasa una semana sin uso.</td></tr>
+    <tr><td>Pro</td><td>US$25/mes (~$100.000 COP)</td><td>8 GB de base de datos, sin pausas, copias diarias de 7 días. Se activa cuando el negocio lo justifique, sin cambiar código.</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:44%">Otros</th><th>Costo</th></tr>
+    <tr><td>Dominio <code>.com</code></td><td>~$50.000–70.000 COP al año (<code>.co</code> es más caro)</td></tr>
+    <tr><td>Cloudflare (DNS, HTTPS, protección, caché), Turnstile y Cloudflare R2 hasta 10 GB</td><td>Gratis</td></tr>
+  </table>
+  <h3>Total estimado</h3>
+  <table>
+    <tr><th>Escenario</th><th>Pago inicial</th><th>Equivalente mensual</th></tr>
+    <tr><td><b>VPS 2 años + Supabase gratis + dominio</b></td><td><b>~$730.000 COP</b></td><td><b>~$30.000 COP</b></td></tr>
+    <tr><td>VPS 1 año + Supabase gratis + dominio</td><td>~$455.000 COP</td><td>~$38.000 COP</td></tr>
+    <tr><td>VPS 2 años + Supabase Pro + dominio</td><td>~$730.000 COP + $100.000 al mes</td><td>~$130.000 COP</td></tr>
+    <tr><td>Referencia: Vercel Pro + Supabase Pro</td><td>—</td><td>~$180.000 COP</td></tr>
+  </table>
+  <div class="callout pink">Precios de Hostinger según la cotización del cliente; hay que confirmar el <b>precio de renovación</b> al terminar el plazo. Los precios de Supabase y Vercel salen de guías de 2026 y la conversión a pesos es aproximada (~4.000 COP por dólar); Supabase cobra en dólares con tarjeta.</div>
+
+  <h3>Copias de seguridad propias</h3>
+  <ul>
+    <li>Cada madrugada el VPS saca una copia completa de la base de datos (<code>pg_dump</code>) y de los comprobantes.</li>
+    <li>La guarda <b>fuera del VPS</b>, en Cloudflare R2 (gratis hasta 10 GB), y conserva los últimos 30 días.</li>
+    <li>Se deja un comando de restauración probado y un aviso si una copia falla.</li>
+  </ul>
+  <h3>Mantenimiento del VPS</h3>
+  <p>Actualizaciones de seguridad automáticas del sistema, firewall con solo los puertos web y SSH, acceso SSH por llave, monitoreo de que la página responda y un manual en español con los comandos habituales (ver estado, reiniciar, publicar, restaurar una copia).</p>
+</section>
+
+<!-- ═══════════ 18 ═══════════ -->
+<section>
+  <h2><span class="n">18</span>Estado actual, pendientes y hoja de ruta</h2>
+  <table>
+    <tr><th style="width:14%">Fase</th><th>Contenido</th><th style="width:14%">Estado</th></tr>
+    <tr><td>F1</td><td>Fundaciones: proyecto, reglas de código, lógica de negocio con pruebas, base de datos y carta real</td><td class="ok">Completa</td></tr>
+    <tr><td>F2</td><td>Sistema de diseño y sitio público, SEO, legales, verificación de edad</td><td class="ok">Completa</td></tr>
+    <tr><td>F3</td><td>Experiencia 3D: vaso real, alien piloto, nave, vasos 3D en tarjetas</td><td class="ok">Completa</td></tr>
+    <tr><td>F4</td><td>Pedido completo: checkout, pagos, QR de mesa, seguimiento en vivo, anti-spam</td><td class="ok">Completa</td></tr>
+    <tr><td>F5</td><td>Panel: barra en tablet, agotados, menú, horario, zonas, mesas y QR, personal</td><td class="ok">Completa</td></tr>
+    <tr><td>—</td><td>Rediseño premium tras revisión del cliente: configurador, carrito y panel lateral, checkout, header y favicon, ingreso y panel (ver sección 19)</td><td class="ok">Completo</td></tr>
+    <tr><td>F6</td><td>Reportes, revisión final de seguridad y accesibilidad, publicación en el VPS con Cloudflare y copias diarias, README y manual del personal</td><td class="warn">Pendiente</td></tr>
+  </table>
+  <h3>Pendientes principales</h3>
+  <ul>
+    <li><b>Datos del negocio por confirmar:</b> horario real, zonas y costos de domicilio, lista y precio de toppings, licor de la jeringa, cuentas Nequi/Daviplata, número de mesas. Ya confirmados: dirección (Dg. 56 #42-188, Ciudad Niquía), Instagram (@alien.cocktails) y WhatsApp.</li>
+    <li><b>Producción:</b> comprar el VPS y el dominio, proyecto Supabase de producción, Cloudflare, claves reales de Turnstile, copias automáticas y primer administrador.</li>
+    <li><b>Imágenes del vaso por sabor:</b> volver a generarlas con el modelo 3D nuevo (domo del granizado).</li>
+    <li><b>Validaciones:</b> PageSpeed Insights en producción, prueba del 3D en celulares reales (gama media e iPhone), cabeceras de seguridad (CSP, HSTS) y política de retención de datos.</li>
+    <li><b>Panel:</b> historial de pedidos con búsqueda, edición de categorías, fotos de productos y recuperación de contraseña por correo.</li>
+  </ul>
+  <h3>Mejoras futuras</h3>
+  <div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:3mm">
+    <div class="card"><h4>Pago en línea</h4><p>Wompi como un nuevo proveedor de pago (la arquitectura ya está lista).</p></div>
+    <div class="card"><h4>Comunidad Alien</h4><p>Programa de puntos y beneficios para clientes frecuentes.</p></div>
+    <div class="card"><h4>Promociones</h4><p>Combos, cupones y happy hour configurables desde el panel.</p></div>
+    <div class="card"><h4>Comandas impresas</h4><p>Impresora térmica en la barra.</p></div>
+    <div class="card"><h4>Mapa de cobertura</h4><p>Zonas de domicilio dibujadas en un mapa.</p></div>
+    <div class="card"><h4>Modelos 3D profesionales</h4><p>Reemplazar el alien y la nave por modelos esculpidos sin cambiar el resto.</p></div>
+    <div class="card"><h4>Pedido recordado</h4><p>Guardar en el celular el pedido en curso y mostrarlo en el header para volver aunque se cierre la página.</p></div>
+    <div class="card"><h4>Avisos por WhatsApp</h4><p>Mensajes automáticos de cambio de estado con la API oficial de WhatsApp Business (requiere aprobación de Meta y tiene costo por mensaje).</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ 19 ═══════════ -->
+<section class="cont" style="margin-top:8mm">
+  <h2><span class="n">19</span>Cambios de la versión 1.1</h2>
+  <p class="lead">Cambios hechos entre el 1 y el 2 de noviembre de 2026 a partir de las pruebas y comentarios del cliente.</p>
+  <table style="font-size:8.4pt">
+    <tr><th style="width:22%">Área</th><th>Cambio</th></tr>
+    <tr><td>Configurador</td><td>Secciones numeradas, sabores sin círculo de color (tubo de neón al elegir), toppings en cápsulas con medidor de gratis, tamaños con número grande y resumen del pedido.</td></tr>
+    <tr><td>Vaso 3D</td><td>Escena de estudio: pedestal con aro de luz, luz de producto, domo de granizado con brillo húmedo y toppings sobre el domo; se quitó el cono de luz plano.</td></tr>
+    <tr><td>Marca</td><td>Logo protagonista en el header y favicon e ícono de iPhone con el logo; lema "Cócteles y granizados".</td></tr>
+    <tr><td>Carrito</td><td>Panel lateral desde el header, "Vaciar pedido" con confirmación, página rediseñada con pasos del pedido, carrito vacío con la carta en mosaico, íconos por categoría para productos sin vaso.</td></tr>
+    <tr><td>Checkout</td><td>Pasos en tarjetas de doble bisel, entrega y pago en tarjetas de elección con datos útiles, cuentas de transferencia destacadas, resumen con productos y total grande.</td></tr>
+    <tr><td>Seguimiento</td><td>"Guardar mi enlace" y chulo en el paso "Entregado".</td></tr>
+    <tr><td>Panel y barra</td><td>Ingreso en pantalla dividida con opción de ver la contraseña; panel con barra lateral, tablero del día y tarjetas de doble bisel en todas las secciones; atajo "← Panel" desde la barra para el administrador.</td></tr>
+    <tr><td>Datos</td><td>Dirección de la sede Niquía, Instagram @alien.cocktails y "narguile" (antes "nargila") en la carta, los términos y la dirección del producto.</td></tr>
+    <tr><td>Calidad</td><td>En verde las 78 pruebas unitarias (3 nuevas) y las 6 E2E; la prueba de la barra ahora espera a que cargue la elección de personal antes de digitar el PIN.</td></tr>
+    <tr><td>Hospedaje</td><td>VPS + Supabase con copias diarias propias y su presupuesto (sección 17). El código quedó sin supuestos de Vercel: <code>APP_ENV</code> para producción (3 pruebas nuevas) e IP real desde <code>cf-connecting-ip</code>.</td></tr>
+    <tr><td>Documentación</td><td>La fuente del PDF vive en el repositorio (<code>docs/fuente</code>), se regenera con <code>npm run docs:pdf</code> y se actualiza con cada cambio importante.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
