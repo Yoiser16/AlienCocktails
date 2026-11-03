@@ -5,6 +5,7 @@ import { useActionState, useEffect, type ReactNode } from "react";
 import type { FormResult } from "@/domains/admin/admin-menu.service";
 import { cn } from "@/lib/cn";
 import { Button } from "@/ui/button";
+import { EASE } from "@/ui/form-styles";
 
 type Action = (prev: FormResult | null, form: FormData) => Promise<FormResult>;
 
@@ -85,8 +86,10 @@ export function ActionButton({
   );
 }
 
-export const inputClass =
-  "mt-1 w-full rounded-xl bg-void px-3 py-2.5 text-ink ring-1 ring-ink/15 focus:ring-2 focus:ring-neon focus:outline-none";
+export const inputClass = cn(
+  "mt-2 w-full rounded-xl bg-ink/[0.03] px-3.5 py-2.5 text-ink ring-1 ring-ink/10 transition-[box-shadow,background-color] duration-300 hover:ring-ink/20 focus:bg-neon/[0.03] focus:ring-2 focus:ring-neon/70 focus:shadow-[0_0_0_5px_rgb(0_230_0/0.08)] focus:outline-none",
+  EASE,
+);
 
 export function Field({
   label,
@@ -99,7 +102,9 @@ export function Field({
 }) {
   return (
     <label className="block text-sm">
-      <span className="font-bold">{label}</span>
+      <span className="text-[0.7rem] font-semibold tracking-[0.18em] text-ink-muted uppercase">
+        {label}
+      </span>
       {children}
       {hint && <span className="mt-1 block text-xs text-ink-muted">{hint}</span>}
     </label>

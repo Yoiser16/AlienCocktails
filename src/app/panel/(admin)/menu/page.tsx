@@ -13,7 +13,9 @@ export default async function MenuAdminPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="font-display text-3xl font-black uppercase">Menú</h1>
+        <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+          Menú
+        </h1>
         <p className="mt-2 max-w-2xl text-ink-muted">
           Toca un producto para cambiar precios, tamaños, sabores y toppings. Para marcar algo
           agotado durante el turno es más rápido el botón Agotados de la barra.
@@ -21,10 +23,13 @@ export default async function MenuAdminPage() {
       </div>
       {categories.map((c) => (
         <section key={c.id} aria-labelledby={`cat-${c.id}`}>
-          <h2 id={`cat-${c.id}`} className="text-xl font-extrabold">
+          <h2
+            id={`cat-${c.id}`}
+            className="font-display text-sm font-bold tracking-[0.18em] uppercase"
+          >
             {c.name}
           </h2>
-          <ul className="mt-3 divide-y divide-ink/10 rounded-2xl bg-surface/70 ring-1 ring-ink/10">
+          <ul className="panel-card mt-3 divide-y divide-ink/[0.07] rounded-[1.75rem]">
             {c.products.map((p) => (
               <li key={p.id}>
                 <Link

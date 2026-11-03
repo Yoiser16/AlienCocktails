@@ -1,6 +1,15 @@
 "use client";
 
-import { Bike, QrCode, Store } from "lucide-react";
+import {
+  ArrowUpRight,
+  Banknote,
+  Bike,
+  QrCode,
+  Radar,
+  ShieldCheck,
+  Smartphone,
+  Store,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore, useTransition } from "react";
@@ -14,6 +23,8 @@ import { formatCOP } from "@/lib/money";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Button } from "@/ui/button";
 import { Abduction } from "./abduction";
+import { arrowBubbleClass, inputClass, labelClass, pillButtonClass } from "@/ui/form-styles";
+import { ChoiceTile, StepCard } from "./checkout-ui";
 import { parseTableCookie, TABLE_COOKIE } from "./table-cookie";
 import { Turnstile } from "./turnstile";
 
@@ -24,6 +35,8 @@ interface CheckoutFormProps {
   zones: StoreZone[];
   transferAccounts: TransferAccount[];
   prepMinutes: number;
+  /** Dirección del local (para quien recoge). */
+  storeAddress: string;
   turnstileSiteKey: string;
   quoteAction: (input: unknown) => Promise<QuoteResult>;
   placeOrderAction: (input: unknown) => Promise<PlaceOrderResult>;
@@ -54,6 +67,7 @@ export function CheckoutForm({
   zones,
   transferAccounts,
   prepMinutes,
+  storeAddress,
   turnstileSiteKey,
   quoteAction,
   placeOrderAction,
@@ -204,226 +218,223 @@ export function CheckoutForm({
       </p>
     ) : null;
 
-  const inputClass =
-    "mt-1.5 w-full rounded-xl bg-surface px-4 py-3 text-ink ring-1 ring-ink/15 placeholder:text-ink-muted/60 focus:ring-2 focus:ring-neon focus:outline-none aria-invalid:ring-danger";
+  const minFee = zones.length > 0 ? Math.min(...zones.map((z) => z.fee)) : null;
+  const minEta = zones.length > 0 ? Math.min(...zones.map((z) => z.etaMinutes)) : null;
+  let step = 0;
+  const nextStep = () => ++step;
 
   return (
     <form
       onSubmit={submit}
       noValidate
-      className="grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-start"
+      className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-start lg:gap-10"
     >
-      <div className="space-y-8">
-        <fieldset>
-          <legend className="text-lg font-extrabold">¿Cómo lo quieres?</legend>
+      <div className="space-y-6">
+        <StepCard step={nextStep()} title="¿Cómo lo quieres?">
           {table && mode === "table" ? (
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-surface/70 p-4 neon-tube">
-              <span className="flex items-center gap-3">
-                <QrCode className="size-6 text-neon" aria-hidden="true" />
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[1.5rem] bg-neon/[0.06] p-5 neon-tube">
+              <span className="flex items-center gap-4">
+                <span className="flex size-11 items-center justify-center rounded-full bg-neon/10 ring-1 ring-neon/40">
+                  <QrCode className="size-5 text-neon" strokeWidth={1.5} aria-hidden="true" />
+                </span>
                 <span>
-                  <span className="block font-extrabold">Mesa {table.number}</span>
+                  <span className="block font-bold">Mesa {table.number}</span>
                   <span className="text-sm text-ink-muted">Te lo llevamos a la mesa</span>
                 </span>
               </span>
               <button
                 type="button"
-                className="text-sm font-bold text-ink-muted underline-offset-4 hover:underline"
+                className="text-xs font-semibold tracking-[0.16em] text-ink-muted uppercase underline-offset-4 hover:text-ink hover:underline"
                 onClick={() => setChosenMode("delivery")}
               >
                 No estoy en la mesa
               </button>
             </div>
           ) : (
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {(
-                [
-                  ["delivery", "A domicilio", Bike],
-                  ["pickup", "Para recoger", Store],
-                ] as const
-              ).map(([value, label, Icon]) => (
-                <label
-                  key={value}
-                  className="flex cursor-pointer items-center gap-3 rounded-2xl bg-surface/70 px-4 py-3 ring-1 ring-ink/15 has-[:checked]:neon-tube has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-neon"
-                >
-                  <input
-                    type="radio"
-                    name="mode"
-                    className="sr-only"
-                    checked={mode === value}
-                    onChange={() => setChosenMode(value)}
-                  />
-                  <Icon className="size-5 text-neon" aria-hidden="true" />
-                  <span className="font-bold">{label}</span>
-                </label>
-              ))}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <ChoiceTile
+                name="mode"
+                checked={mode === "delivery"}
+                onChange={() => setChosenMode("delivery")}
+                icon={Bike}
+                title="A domicilio"
+                detail="Te lo llevamos frío y bien empacado."
+                meta={
+                  minFee !== null
+                    ? `Envío desde ${formatCOP(minFee)}${minEta ? ` · ~${minEta} min` : ""}`
+                    : undefined
+                }
+              />
+              <ChoiceTile
+                name="mode"
+                checked={mode === "pickup"}
+                onChange={() => setChosenMode("pickup")}
+                icon={Store}
+                title="Para recoger"
+                detail={storeAddress}
+                meta={`Listo en ~${prepMinutes} min · Sin envío`}
+              />
             </div>
           )}
-          {mode === "pickup" && (
-            <p className="mt-3 text-sm text-ink-muted">
-              Estará listo en unos {prepMinutes} minutos después de que la barra lo acepte.
-            </p>
-          )}
-        </fieldset>
+        </StepCard>
 
-        <fieldset className="space-y-4">
-          <legend className="text-lg font-extrabold">Tus datos</legend>
-          <div>
-            <label htmlFor={`${ids}-name`} className="text-sm font-bold">
-              Nombre
-              {mode === "table" && <span className="font-normal text-ink-muted"> (opcional)</span>}
-            </label>
-            <input
-              id={`${ids}-name`}
-              className={inputClass}
-              autoComplete="given-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-invalid={!!fieldErrors.name}
-              aria-describedby={fieldErrors.name ? `${ids}-name-err` : undefined}
-              required={mode !== "table"}
-              maxLength={60}
-            />
-            {fieldError("name")}
-          </div>
-          {mode !== "table" && (
-            <div>
-              <label htmlFor={`${ids}-phone`} className="text-sm font-bold">
-                Celular
+        <StepCard step={nextStep()} title="Tus datos">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className={cn(mode === "table" && "sm:col-span-2")}>
+              <label htmlFor={`${ids}-name`} className={labelClass}>
+                Nombre
+                {mode === "table" && (
+                  <span className="tracking-normal normal-case"> (opcional)</span>
+                )}
               </label>
               <input
-                id={`${ids}-phone`}
+                id={`${ids}-name`}
                 className={inputClass}
-                type="tel"
-                inputMode="numeric"
-                autoComplete="tel-national"
-                placeholder="300 123 4567"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                aria-invalid={!!fieldErrors.phone}
-                aria-describedby={fieldErrors.phone ? `${ids}-phone-err` : undefined}
-                required
+                autoComplete="given-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-invalid={!!fieldErrors.name}
+                aria-describedby={fieldErrors.name ? `${ids}-name-err` : undefined}
+                required={mode !== "table"}
+                maxLength={60}
               />
-              {fieldError("phone")}
+              {fieldError("name")}
             </div>
-          )}
-        </fieldset>
+            {mode !== "table" && (
+              <div>
+                <label htmlFor={`${ids}-phone`} className={labelClass}>
+                  Celular
+                </label>
+                <input
+                  id={`${ids}-phone`}
+                  className={inputClass}
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  placeholder="300 123 4567"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  aria-invalid={!!fieldErrors.phone}
+                  aria-describedby={fieldErrors.phone ? `${ids}-phone-err` : undefined}
+                  required
+                />
+                {fieldError("phone")}
+              </div>
+            )}
+          </div>
+        </StepCard>
 
         {mode === "delivery" && (
-          <fieldset className="space-y-4">
-            <legend className="text-lg font-extrabold">¿A dónde lo llevamos?</legend>
-            <div>
-              <label htmlFor={`${ids}-hood`} className="text-sm font-bold">
-                Barrio
-              </label>
-              <select
-                id={`${ids}-hood`}
-                className={inputClass}
-                value={hood}
-                onChange={(e) => setHood(e.target.value)}
-                aria-invalid={!!fieldErrors.zoneId}
-                required
-              >
-                <option value="">Elige tu barrio</option>
-                {zones.map((z) => (
-                  <optgroup key={z.id} label={`${z.name} (envío ${formatCOP(z.fee)})`}>
-                    {hoods
-                      .filter((h) => h.zone.id === z.id)
-                      .map((h) => (
-                        <option key={h.value} value={h.value}>
-                          {h.label}
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
-              </select>
-              {fieldError("zoneId")}
-              <p className="mt-1 text-sm text-ink-muted">
-                ¿No está tu barrio? Escríbenos por WhatsApp y miramos si llegamos.
-              </p>
+          <StepCard step={nextStep()} title="¿A dónde lo llevamos?">
+            <div className="space-y-5">
+              <div>
+                <label htmlFor={`${ids}-hood`} className={labelClass}>
+                  Barrio
+                </label>
+                <select
+                  id={`${ids}-hood`}
+                  className={inputClass}
+                  value={hood}
+                  onChange={(e) => setHood(e.target.value)}
+                  aria-invalid={!!fieldErrors.zoneId}
+                  required
+                >
+                  <option value="">Elige tu barrio</option>
+                  {zones.map((z) => (
+                    <optgroup key={z.id} label={`${z.name} (envío ${formatCOP(z.fee)})`}>
+                      {hoods
+                        .filter((h) => h.zone.id === z.id)
+                        .map((h) => (
+                          <option key={h.value} value={h.value}>
+                            {h.label}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
+                </select>
+                {fieldError("zoneId")}
+                <p className="mt-2 text-xs text-ink-muted">
+                  ¿No está tu barrio? Escríbenos por WhatsApp y miramos si llegamos.
+                </p>
+              </div>
+              <div>
+                <label htmlFor={`${ids}-address`} className={labelClass}>
+                  Dirección
+                </label>
+                <input
+                  id={`${ids}-address`}
+                  className={inputClass}
+                  autoComplete="street-address"
+                  placeholder="Calle 54 # 60-12, apto 301"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  aria-invalid={!!fieldErrors.address}
+                  aria-describedby={fieldErrors.address ? `${ids}-address-err` : undefined}
+                  required
+                  maxLength={120}
+                />
+                {fieldError("address")}
+              </div>
+              <div>
+                <label htmlFor={`${ids}-ref`} className={labelClass}>
+                  Referencia <span className="tracking-normal normal-case">(opcional)</span>
+                </label>
+                <input
+                  id={`${ids}-ref`}
+                  className={inputClass}
+                  placeholder="Portería, casa esquinera, frente al parque…"
+                  value={reference}
+                  onChange={(e) => setReference(e.target.value)}
+                  maxLength={120}
+                />
+              </div>
             </div>
-            <div>
-              <label htmlFor={`${ids}-address`} className="text-sm font-bold">
-                Dirección
-              </label>
-              <input
-                id={`${ids}-address`}
-                className={inputClass}
-                autoComplete="street-address"
-                placeholder="Calle 54 # 60-12, apto 301"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                aria-invalid={!!fieldErrors.address}
-                aria-describedby={fieldErrors.address ? `${ids}-address-err` : undefined}
-                required
-                maxLength={120}
-              />
-              {fieldError("address")}
-            </div>
-            <div>
-              <label htmlFor={`${ids}-ref`} className="text-sm font-bold">
-                Referencia <span className="font-normal text-ink-muted">(opcional)</span>
-              </label>
-              <input
-                id={`${ids}-ref`}
-                className={inputClass}
-                placeholder="Portería, casa esquinera, frente al parque…"
-                value={reference}
-                onChange={(e) => setReference(e.target.value)}
-                maxLength={120}
-              />
-            </div>
-          </fieldset>
+          </StepCard>
         )}
 
-        <fieldset className="space-y-3">
-          <legend className="text-lg font-extrabold">¿Cómo pagas?</legend>
-          {(
-            [
-              [
-                "cash",
-                mode === "delivery" ? "Efectivo al recibir" : "En la barra",
+        <StepCard step={nextStep()} title="¿Cómo pagas?">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <ChoiceTile
+              name="payment"
+              checked={payment === "cash"}
+              onChange={() => setPayment("cash")}
+              icon={Banknote}
+              title={mode === "delivery" ? "Efectivo al recibir" : "En la barra"}
+              detail={
                 mode === "delivery"
                   ? "El domiciliario lleva cambio."
-                  : "Efectivo, tarjeta o como prefieras en el local.",
-              ],
-              [
-                "transfer",
-                "Nequi o Daviplata",
-                "Transfieres y subes el comprobante después de pedir.",
-              ],
-            ] as const
-          ).map(([value, label, hint]) => (
-            <label
-              key={value}
-              className="flex cursor-pointer items-start gap-3 rounded-2xl bg-surface/70 px-4 py-3 ring-1 ring-ink/15 has-[:checked]:neon-tube has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-neon"
-            >
-              <input
-                type="radio"
-                name="payment"
-                className="mt-1 accent-[var(--color-neon)]"
-                checked={payment === value}
-                onChange={() => setPayment(value)}
-              />
-              <span>
-                <span className="block font-bold">{label}</span>
-                <span className="text-sm text-ink-muted">{hint}</span>
-              </span>
-            </label>
-          ))}
+                  : "Efectivo, tarjeta o como prefieras en el local."
+              }
+            />
+            <ChoiceTile
+              name="payment"
+              checked={payment === "transfer"}
+              onChange={() => setPayment("transfer")}
+              icon={Smartphone}
+              title="Nequi o Daviplata"
+              detail="Transfieres y subes el comprobante después de pedir."
+            />
+          </div>
           {payment === "transfer" && transferAccounts.length > 0 && (
-            <ul className="space-y-1 rounded-2xl bg-void/60 p-4 text-sm">
+            <ul className="mt-4 grid gap-2">
               {transferAccounts.map((a) => (
-                <li key={`${a.provider}-${a.number}`}>
-                  <span className="font-bold">{a.provider}:</span> {a.number}, a nombre de{" "}
-                  {a.holder}
+                <li
+                  key={`${a.provider}-${a.number}`}
+                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-2xl bg-ink/[0.03] px-5 py-4 ring-1 ring-ink/[0.07]"
+                >
+                  <span className={labelClass}>{a.provider}</span>
+                  <span className="font-display text-lg font-bold tracking-wide tabular-nums">
+                    {a.number}
+                  </span>
+                  <span className="w-full text-xs text-ink-muted">A nombre de {a.holder}</span>
                 </li>
               ))}
             </ul>
           )}
           {mode === "delivery" && payment === "cash" && (
-            <div>
-              <label htmlFor={`${ids}-cash`} className="text-sm font-bold">
-                ¿Con cuánto pagas? <span className="font-normal text-ink-muted">(opcional)</span>
+            <div className="mt-5">
+              <label htmlFor={`${ids}-cash`} className={labelClass}>
+                ¿Con cuánto pagas? <span className="tracking-normal normal-case">(opcional)</span>
               </label>
               <input
                 id={`${ids}-cash`}
@@ -439,107 +450,150 @@ export function CheckoutForm({
               {fieldError("cashTendered")}
             </div>
           )}
-        </fieldset>
+        </StepCard>
 
-        <div>
-          <label htmlFor={`${ids}-notes`} className="text-lg font-extrabold">
-            Notas para la barra{" "}
-            <span className="text-sm font-normal text-ink-muted">(opcional)</span>
+        <StepCard step={nextStep()} title="Notas para la barra" hint="Opcional">
+          <label htmlFor={`${ids}-notes`} className="sr-only">
+            Notas para la barra
           </label>
           <textarea
             id={`${ids}-notes`}
-            className={cn(inputClass, "min-h-24")}
+            className={cn(inputClass, "mt-0 min-h-28 resize-y")}
             placeholder="Sin pitillo, poquito hielo, es para un cumpleaños…"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             maxLength={280}
           />
-        </div>
+        </StepCard>
       </div>
 
-      <aside className="space-y-4 rounded-[var(--radius-card)] bg-surface/80 p-6 ring-1 ring-ink/10 md:sticky md:top-24">
-        <h2 className="text-lg font-extrabold">Resumen</h2>
-        <ul className="space-y-2 text-sm">
-          {lines.map((l) => (
-            <li key={l.key} className="flex justify-between gap-3">
-              <span>
-                {l.quantity}× {l.display.productName}{" "}
-                <span className="text-ink-muted">({l.display.variantName})</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <dl className="space-y-1.5 border-t border-ink/10 pt-4 text-sm" aria-live="polite">
-          {quote ? (
-            <>
-              <Row label="Productos" value={formatCOP(quote.quote.subtotal)} />
-              {quote.quote.promotions.map((p) => (
-                <Row
-                  key={p.promotionId}
-                  label={p.name}
-                  value={`-${formatCOP(p.discount)}`}
-                  accent
-                />
-              ))}
-              {mode === "delivery" && (
-                <Row
-                  label="Domicilio"
-                  value={delivery?.ok ? formatCOP(delivery.fee) : zoneId ? "—" : "Elige tu barrio"}
-                />
-              )}
-              <div className="flex items-baseline justify-between pt-2 text-lg">
-                <dt className="font-extrabold">Total</dt>
-                <dd className="font-extrabold text-lime tabular-nums">
-                  {formatCOP(quote.quote.total)}
-                </dd>
-              </div>
-            </>
-          ) : (
-            <p className="text-ink-muted">{quoteError ?? "Calculando…"}</p>
-          )}
-        </dl>
-        {delivery && !delivery.ok && delivery.reason === "BELOW_MIN_ORDER" && (
-          <p className="text-sm font-semibold text-warn">
-            Para tu zona te faltan {formatCOP(delivery.missing)} para el pedido mínimo.
-          </p>
-        )}
-        {quote && !quote.open && (
-          <p className="rounded-xl bg-danger/15 p-3 text-sm font-semibold text-danger">
-            Ahora estamos cerrados. Puedes dejar el pedido armado y confirmarlo cuando abramos.
-          </p>
-        )}
-
-        <label className="flex items-start gap-3 text-sm">
-          <input
-            type="checkbox"
-            className="mt-1 accent-[var(--color-neon)]"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-          />
-          <span className="text-ink-muted">
-            Soy mayor de edad y acepto el{" "}
-            <Link href="/legal/privacidad" className="text-ink underline">
-              tratamiento de mis datos
+      {/* Resumen: misma bandeja de doble bisel, fija al hacer scroll en escritorio. */}
+      <aside className="rise-in rounded-[2rem] bg-ink/[0.03] p-1.5 ring-1 ring-ink/[0.07] md:sticky md:top-28">
+        <div className="rounded-[calc(2rem-0.375rem)] bg-[linear-gradient(to_bottom,#071510,#040b09)] p-6 shadow-[inset_0_1px_1px_rgb(255_255_255/0.07)] md:p-8">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="font-display text-sm font-bold tracking-[0.18em] uppercase">
+              Tu pedido
+            </h2>
+            <Link
+              href="/carrito"
+              className="text-xs font-semibold tracking-[0.16em] text-ink-muted uppercase underline-offset-4 hover:text-ink hover:underline"
+            >
+              Editar
             </Link>
-            . {mode === "delivery" && "Quien reciba debe mostrar su cédula."}
-          </span>
-        </label>
+          </div>
+          <ul className="mt-5 space-y-3">
+            {lines.map((l) => (
+              <li key={l.key} className="flex items-start gap-3 text-sm">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink/[0.05] text-xs font-bold tabular-nums ring-1 ring-ink/10">
+                  {l.quantity}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{l.display.productName}</span>
+                  <span className="block truncate text-xs text-ink-muted">
+                    {[l.display.variantName, ...l.display.optionNames].join(" · ")}
+                  </span>
+                </span>
+                <span className="tabular-nums">{formatCOP(l.display.unitPrice * l.quantity)}</span>
+              </li>
+            ))}
+          </ul>
+          <dl className="mt-6 space-y-2.5 border-t border-ink/10 pt-5 text-sm" aria-live="polite">
+            {quote ? (
+              <>
+                <Row label="Productos" value={formatCOP(quote.quote.subtotal)} />
+                {quote.quote.promotions.map((p) => (
+                  <Row
+                    key={p.promotionId}
+                    label={p.name}
+                    value={`-${formatCOP(p.discount)}`}
+                    accent
+                  />
+                ))}
+                {mode === "delivery" && (
+                  <Row
+                    label="Domicilio"
+                    value={
+                      delivery?.ok ? formatCOP(delivery.fee) : zoneId ? "—" : "Elige tu barrio"
+                    }
+                  />
+                )}
+                <div className="flex items-end justify-between gap-4 border-t border-ink/10 pt-5">
+                  <dt className={labelClass}>Total</dt>
+                  <dd className="font-display text-3xl leading-none font-black tabular-nums">
+                    {formatCOP(quote.quote.total)}
+                  </dd>
+                </div>
+              </>
+            ) : (
+              <p className="text-ink-muted">{quoteError ?? "Calculando…"}</p>
+            )}
+          </dl>
+          {delivery && !delivery.ok && delivery.reason === "BELOW_MIN_ORDER" && (
+            <p className="mt-4 text-sm font-semibold text-warn">
+              Para tu zona te faltan {formatCOP(delivery.missing)} para el pedido mínimo.
+            </p>
+          )}
+          {quote && !quote.open && (
+            <p className="mt-4 rounded-2xl bg-danger/10 p-4 text-sm font-semibold text-danger ring-1 ring-danger/30">
+              Ahora estamos cerrados. Puedes dejar el pedido armado y confirmarlo cuando abramos.
+            </p>
+          )}
 
-        {mode !== "table" && (
-          <Turnstile siteKey={turnstileSiteKey} onToken={setCaptcha} resetKey={captchaReset} />
-        )}
+          <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl bg-ink/[0.03] p-4 text-sm ring-1 ring-ink/[0.07] has-[:checked]:ring-neon/40">
+            <input
+              type="checkbox"
+              className="mt-0.5 size-4 shrink-0 accent-[var(--color-neon)]"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />
+            <span className="leading-relaxed text-ink-muted">
+              Soy mayor de edad y acepto el{" "}
+              <Link href="/legal/privacidad" className="text-ink underline underline-offset-2">
+                tratamiento de mis datos
+              </Link>
+              . {mode === "delivery" && "Quien reciba debe mostrar su cédula."}
+            </span>
+          </label>
 
-        {submitError && (
-          <p role="alert" className="rounded-xl bg-danger/15 p-3 text-sm font-semibold text-danger">
-            {submitError}
-          </p>
-        )}
+          {mode !== "table" && (
+            <div className="mt-4">
+              <Turnstile siteKey={turnstileSiteKey} onToken={setCaptcha} resetKey={captchaReset} />
+            </div>
+          )}
 
-        <Button type="submit" size="lg" className="w-full" disabled={!canSubmit}>
-          {pending
-            ? "Enviando a la nave…"
-            : `Confirmar pedido${quote ? ` por ${formatCOP(total)}` : ""}`}
-        </Button>
+          {submitError && (
+            <p
+              role="alert"
+              className="mt-4 rounded-2xl bg-danger/10 p-4 text-sm font-semibold text-danger ring-1 ring-danger/30"
+            >
+              {submitError}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={!canSubmit}
+            className={cn(pillButtonClass, "mt-6 flex w-full")}
+          >
+            {pending
+              ? "Enviando a la nave…"
+              : `Confirmar pedido${quote ? ` por ${formatCOP(total)}` : ""}`}
+            <span aria-hidden="true" className={arrowBubbleClass}>
+              <ArrowUpRight className="size-5" />
+            </span>
+          </button>
+
+          <ul className="mt-6 grid gap-2.5 text-xs text-ink-muted">
+            <li className="flex items-center gap-2.5">
+              <ShieldCheck className="size-4 text-neon" strokeWidth={1.5} aria-hidden="true" />
+              El precio final lo calcula la tienda: lo que ves es lo que pagas.
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Radar className="size-4 text-neon" strokeWidth={1.5} aria-hidden="true" />
+              Sigue tu pedido en vivo apenas lo confirmes.
+            </li>
+          </ul>
+        </div>
       </aside>
     </form>
   );

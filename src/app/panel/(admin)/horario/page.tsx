@@ -21,7 +21,9 @@ export default async function HoursPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="font-display text-3xl font-black uppercase">Horario</h1>
+        <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+          Horario
+        </h1>
         <p className="mt-2 max-w-2xl text-ink-muted">
           Fuera de este horario la web deja ver la carta pero no confirmar pedidos. Si el cierre es
           antes de la apertura (por ejemplo de 4:00 p. m. a 3:00 a. m.) se entiende que termina al
@@ -35,7 +37,7 @@ export default async function HoursPage() {
           return (
             <fieldset
               key={d}
-              className="flex flex-wrap items-center gap-4 rounded-2xl bg-surface/70 px-4 py-3 ring-1 ring-ink/10"
+              className="panel-row flex flex-wrap items-center gap-4 rounded-2xl px-4 py-3"
             >
               <legend className="sr-only">{name}</legend>
               <label className="flex w-36 items-center gap-2 font-bold">
@@ -71,7 +73,7 @@ export default async function HoursPage() {
       </AdminForm>
 
       <section aria-labelledby="cierres">
-        <h2 id="cierres" className="text-xl font-extrabold">
+        <h2 id="cierres" className="font-display text-sm font-bold tracking-[0.18em] uppercase">
           Cierres especiales
         </h2>
         <p className="mt-1 text-sm text-ink-muted">Festivos, eventos privados, mantenimiento.</p>
@@ -79,7 +81,7 @@ export default async function HoursPage() {
           {closures.map((c) => (
             <li
               key={c.date}
-              className="flex items-center justify-between gap-3 rounded-xl bg-surface/70 px-4 py-2 ring-1 ring-ink/10"
+              className="panel-row flex items-center justify-between gap-3 rounded-2xl px-4 py-2"
             >
               <span>
                 <span className="font-bold">{c.date}</span>

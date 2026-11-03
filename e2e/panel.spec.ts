@@ -51,9 +51,11 @@ test("la barra recibe el pedido en vivo y al moverlo el cliente lo ve", async ({
   await tablet.getByRole("button", { name: "Vincular" }).click();
   await tablet.waitForURL(/\/barra$/);
 
-  // Ingreso con PIN (si hay una sola persona con PIN, el teclado ya la tiene elegida).
+  // Ingreso con PIN (si hay una sola persona con PIN, el teclado ya la tiene elegida). Se espera a
+  // que cargue una de las dos pantallas antes de decidir.
   const chooser = tablet.getByRole("button", { name: STAFF });
-  if (await chooser.count()) await chooser.click();
+  await chooser.or(tablet.getByRole("button", { name: "1", exact: true })).first().waitFor();
+  if (await chooser.isVisible()) await chooser.click();
   for (const digit of PIN) await tablet.getByRole("button", { name: digit, exact: true }).click();
   await tablet.waitForURL("**/barra/pedidos");
   await expect(tablet.getByText("En vivo")).toBeVisible();

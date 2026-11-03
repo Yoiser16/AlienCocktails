@@ -66,20 +66,22 @@ export default async function ZonesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-3xl font-black uppercase">Domicilios</h1>
+        <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+          Domicilios
+        </h1>
         <p className="mt-2 max-w-2xl text-ink-muted">
           Zonas a las que llegan, con su costo y pedido mínimo. Desactiva una zona para dejar de
           recibir pedidos de esos barrios sin borrarla.
         </p>
       </div>
       {zones.map((z) => (
-        <section key={z.id} className="rounded-2xl bg-surface/70 p-5 ring-1 ring-ink/10">
+        <section key={z.id} className="panel-card rounded-[1.75rem] p-6 md:p-7">
           <AdminForm action={saveZoneAction}>
             <ZoneFields zone={z} />
           </AdminForm>
         </section>
       ))}
-      <section className="rounded-2xl bg-surface/40 p-5 ring-1 ring-ink/10">
+      <section className="panel-card rounded-[1.75rem] p-6 md:p-7">
         <h2 className="mb-3 text-lg font-extrabold">Nueva zona</h2>
         <AdminForm action={saveZoneAction} submit="Crear zona" resetOnSuccess>
           <ZoneFields />

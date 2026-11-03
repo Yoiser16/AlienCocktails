@@ -28,7 +28,9 @@ export default async function StaffPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="font-display text-3xl font-black uppercase">Personal</h1>
+        <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+          Personal
+        </h1>
         <p className="mt-2 max-w-2xl text-ink-muted">
           El personal de barra entra en la tablet con su nombre y un PIN de 4 números. Los
           administradores entran con correo y contraseña (se crean con el comando del manual).
@@ -37,13 +39,7 @@ export default async function StaffPage() {
 
       <ul className="space-y-3">
         {staff.map((s) => (
-          <li
-            key={s.id}
-            className={cn(
-              "rounded-2xl bg-surface/70 p-4 ring-1 ring-ink/10",
-              !s.active && "opacity-60",
-            )}
-          >
+          <li key={s.id} className={cn("panel-row rounded-2xl p-4", !s.active && "opacity-60")}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p>
                 <span className="font-extrabold">{s.name}</span>{" "}
@@ -70,7 +66,7 @@ export default async function StaffPage() {
         ))}
       </ul>
 
-      <section className="rounded-2xl bg-surface/40 p-5 ring-1 ring-ink/10">
+      <section className="panel-card rounded-[1.75rem] p-6 md:p-7">
         <h2 className="mb-3 text-lg font-extrabold">Agregar persona de barra</h2>
         <AdminForm
           action={createBarStaffAction}
@@ -86,7 +82,7 @@ export default async function StaffPage() {
       </section>
 
       <section aria-labelledby="tablets">
-        <h2 id="tablets" className="text-xl font-extrabold">
+        <h2 id="tablets" className="font-display text-sm font-bold tracking-[0.18em] uppercase">
           Tablets vinculadas
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
@@ -96,7 +92,7 @@ export default async function StaffPage() {
           {devices.map((d) => (
             <li
               key={d.id}
-              className="flex items-center justify-between gap-3 rounded-xl bg-surface/70 px-4 py-3 ring-1 ring-ink/10"
+              className="panel-row flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
             >
               <span>
                 <span className="font-bold">{d.name}</span>{" "}

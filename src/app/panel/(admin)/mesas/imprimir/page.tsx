@@ -24,7 +24,9 @@ export default async function PrintTablesPage() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-4 print:hidden">
-        <h1 className="font-display text-3xl font-black uppercase">QR de las mesas</h1>
+        <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+          QR de las mesas
+        </h1>
         <PrintButton />
         <p className="w-full text-sm text-ink-muted">
           Imprime en papel adhesivo o cartulina. Cada tarjeta mide unos 9 cm. Los QR apuntan a{" "}

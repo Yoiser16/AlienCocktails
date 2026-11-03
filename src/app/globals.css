@@ -198,6 +198,28 @@ html[data-age-ok] .age-gate {
   }
 }
 
+/*
+ * Tarjeta del panel con doble bisel en un solo elemento: placa interior con filo de luz arriba y
+ * una bandeja exterior dibujada con sombras (anillo tenue + filo), como vidrio en aluminio.
+ */
+.panel-card {
+  background: linear-gradient(to bottom, #07130f, #040a09);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 0 0 6px rgb(255 255 255 / 0.02),
+    0 0 0 7px rgb(255 255 255 / 0.05);
+}
+
+.panel-row {
+  background: rgb(255 255 255 / 0.025);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  transition: background-color 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.panel-row:hover {
+  background: rgb(255 255 255 / 0.045);
+}
+
 /* Entrada con masa: sube y aparece; el retraso escalonado llega por --delay. */
 .rise-in {
   animation: rise-in 0.9s cubic-bezier(0.32, 0.72, 0, 1) var(--delay, 0ms) both;

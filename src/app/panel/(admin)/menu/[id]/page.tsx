@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = { title: "Editar producto" };
 
-const card = "rounded-2xl bg-surface/70 p-5 ring-1 ring-ink/10";
+const card = "panel-card rounded-[1.75rem] p-6 md:p-7";
 
 export default async function ProductAdminPage({ params }: PageProps<"/panel/menu/[id]">) {
   const { id } = await params;
@@ -32,7 +32,7 @@ export default async function ProductAdminPage({ params }: PageProps<"/panel/men
       </div>
 
       <section aria-labelledby="general" className={card}>
-        <h2 id="general" className="text-lg font-extrabold">
+        <h2 id="general" className="font-display text-sm font-bold tracking-[0.18em] uppercase">
           General
         </h2>
         <AdminForm action={saveProductAction} className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -86,7 +86,7 @@ export default async function ProductAdminPage({ params }: PageProps<"/panel/men
       </section>
 
       <section aria-labelledby="variantes" className={card}>
-        <h2 id="variantes" className="text-lg font-extrabold">
+        <h2 id="variantes" className="font-display text-sm font-bold tracking-[0.18em] uppercase">
           Tamaños y precios
         </h2>
         <ul className="mt-4 space-y-4">
@@ -141,7 +141,10 @@ export default async function ProductAdminPage({ params }: PageProps<"/panel/men
       {p.option_groups.map((g) => (
         <section key={g.id} aria-labelledby={`g-${g.id}`} className={card}>
           <div className="flex items-center justify-between gap-3">
-            <h2 id={`g-${g.id}`} className="text-lg font-extrabold">
+            <h2
+              id={`g-${g.id}`}
+              className="font-display text-sm font-bold tracking-[0.18em] uppercase"
+            >
               {g.name}
             </h2>
             <ActionButton
@@ -274,8 +277,10 @@ export default async function ProductAdminPage({ params }: PageProps<"/panel/men
         </section>
       ))}
 
-      <section className="rounded-2xl bg-surface/40 p-5 ring-1 ring-ink/10">
-        <h2 className="text-lg font-extrabold">Agregar grupo de opciones</h2>
+      <section className="panel-card rounded-[1.75rem] p-6 md:p-7">
+        <h2 className="font-display text-sm font-bold tracking-[0.18em] uppercase">
+          Agregar grupo de opciones
+        </h2>
         <p className="mt-1 text-sm text-ink-muted">
           Por ejemplo: Sabor (elige 1), Toppings (3 gratis), Licor.
         </p>

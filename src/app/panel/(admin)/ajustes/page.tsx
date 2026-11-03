@@ -12,11 +12,15 @@ export default async function SettingsPage() {
   const holder = nequi?.holder ?? daviplata?.holder ?? "";
   return (
     <div className="space-y-10">
-      <h1 className="font-display text-3xl font-black uppercase">Ajustes</h1>
+      <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+        Ajustes
+      </h1>
 
       <AdminForm action={saveSettingsAction} className="space-y-6">
-        <section className="rounded-2xl bg-surface/70 p-5 ring-1 ring-ink/10">
-          <h2 className="text-lg font-extrabold">Pedidos en la web</h2>
+        <section className="panel-card rounded-[1.75rem] p-6 md:p-7">
+          <h2 className="font-display text-sm font-bold tracking-[0.18em] uppercase">
+            Pedidos en la web
+          </h2>
           <div className="mt-3">
             <Check
               name="ordering_enabled"
@@ -62,8 +66,8 @@ export default async function SettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl bg-surface/70 p-5 ring-1 ring-ink/10">
-          <h2 className="text-lg font-extrabold">Contacto</h2>
+        <section className="panel-card rounded-[1.75rem] p-6 md:p-7">
+          <h2 className="font-display text-sm font-bold tracking-[0.18em] uppercase">Contacto</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <Field label="WhatsApp" hint="Con 57 adelante, sin espacios: 573005728022">
               <input name="whatsapp" defaultValue={s.whatsapp} required className={inputClass} />
@@ -77,8 +81,10 @@ export default async function SettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl bg-surface/70 p-5 ring-1 ring-ink/10">
-          <h2 className="text-lg font-extrabold">Transferencias</h2>
+        <section className="panel-card rounded-[1.75rem] p-6 md:p-7">
+          <h2 className="font-display text-sm font-bold tracking-[0.18em] uppercase">
+            Transferencias
+          </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <Field label="Número Nequi" hint="Vacío si no reciben Nequi">
               <input
@@ -103,11 +109,8 @@ export default async function SettingsPage() {
         </section>
       </AdminForm>
 
-      <section
-        aria-labelledby="promos"
-        className="rounded-2xl bg-surface/70 p-5 ring-1 ring-ink/10"
-      >
-        <h2 id="promos" className="text-lg font-extrabold">
+      <section aria-labelledby="promos" className="panel-card rounded-[1.75rem] p-6 md:p-7">
+        <h2 id="promos" className="font-display text-sm font-bold tracking-[0.18em] uppercase">
           Promociones
         </h2>
         <ul className="mt-3 space-y-3">

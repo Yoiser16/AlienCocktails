@@ -13,7 +13,9 @@ export default async function TablesPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-black uppercase">Mesas y QR</h1>
+          <h1 className="font-display text-4xl leading-none font-black tracking-tight uppercase sm:text-5xl">
+            Mesas y QR
+          </h1>
           <p className="mt-2 max-w-2xl text-ink-muted">
             Cada mesa tiene su QR. Si un QR se pierde o alguien se lo lleva, usa “Cambiar QR”: el
             impreso deja de funcionar y hay que imprimir el nuevo.
@@ -28,13 +30,7 @@ export default async function TablesPage() {
       </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tables.map((t) => (
-          <li
-            key={t.id}
-            className={cn(
-              "rounded-2xl bg-surface/70 p-4 ring-1 ring-ink/10",
-              !t.active && "opacity-60",
-            )}
-          >
+          <li key={t.id} className={cn("panel-row rounded-2xl p-4", !t.active && "opacity-60")}>
             <p className="font-display text-xl font-black">{t.label}</p>
             <p className="mt-1 text-sm text-ink-muted">{t.active ? "Activa" : "Desactivada"}</p>
             <div className="mt-3 flex flex-wrap gap-2">
