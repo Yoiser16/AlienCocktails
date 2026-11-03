@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8" />
+<title>Propuesta — Plataforma de pedidos para Alien Ice Cocktails · Vórtice Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --void: #000a14; --panel: #06110d; --panel-2: #0a1712; --line: rgba(255,255,255,.09);
+    --ink: #f4faf6; --muted: #a9bab0; --neon: #00e600; --alien: #32dc6e; --lime: #b9ec5c; --pink: #ff4fd8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--void); color: var(--ink); font-family: Manrope, system-ui, sans-serif; font-size: 11.5pt; line-height: 1.6; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 17mm 16mm; position: relative; overflow: hidden; break-after: page; background: var(--void); display: flex; flex-direction: column; }
+  .page:last-child { break-after: auto; }
+  /* Luz ambiente de la marca, como en la web (imagen rasterizada no; radiales simples). */
+  .page::before { content: ""; position: absolute; width: 150mm; height: 150mm; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,230,0,.12), transparent); top: -60mm; right: -50mm; }
+  .page > * { position: relative; }
+  h1, h2, h3 { font-family: Unbounded, sans-serif; margin: 0; line-height: 1.05; letter-spacing: -0.3pt; }
+  h2 { font-size: 30pt; font-weight: 900; text-transform: uppercase; }
+  h3 { font-size: 11pt; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5pt; }
+  p { margin: 0 0 3mm; }
+  .eyebrow { display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: 2.4pt; text-transform: uppercase; color: var(--neon); border: 0.3mm solid rgba(0,230,0,.45); border-radius: 20mm; padding: 1.2mm 3.5mm; margin-bottom: 7mm; align-self: flex-start; }
+  .num { font-family: Unbounded, sans-serif; color: var(--neon); font-size: 8pt; font-weight: 800; letter-spacing: 1pt; }
+  .lead { font-size: 13.5pt; color: var(--muted); max-width: 150mm; }
+  .muted { color: var(--muted); }
+  .script { font-family: "Kaushan Script", cursive; color: var(--pink); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .neon { color: var(--neon); }
+  /* Tarjeta de doble bisel, como en la web. */
+  .card { border-radius: 5mm; background: rgba(255,255,255,.03); padding: 1.4mm; border: 0.3mm solid var(--line); break-inside: avoid; }
+  .card > .in { border-radius: 3.8mm; background: var(--panel); padding: 6.5mm; height: 100%; box-shadow: inset 0 0.3mm 0.3mm rgba(255,255,255,.06); }
+  .card h4 { font-family: Unbounded, sans-serif; font-size: 11pt; margin: 0 0 1.5mm; }
+  .card p { font-size: 10.3pt; color: var(--muted); margin: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .shot { border-radius: 4mm; border: 0.3mm solid rgba(0,230,0,.25); display: block; width: 100%; object-fit: cover; object-position: top; }
+  .cap { font-size: 9pt; color: var(--muted); margin-top: 2mm; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 7.5pt; color: rgba(169,186,176,.7); letter-spacing: 1.2pt; text-transform: uppercase; padding-top: 6mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.4pt; }
+  th { text-align: left; font-family: Unbounded, sans-serif; font-size: 7.5pt; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 2.5mm 3mm; border-bottom: 0.3mm solid rgba(255,255,255,.18); }
+  td { padding: 3.6mm 3mm; border-bottom: 0.3mm solid var(--line); vertical-align: top; }
+  table.tight td { padding: 2.4mm 3mm; }
+  .yes { color: var(--neon); font-weight: 800; }
+  .no { color: #ff7a93; font-weight: 700; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li { padding: 2.6mm 0 2.6mm 7mm; position: relative; font-size: 10.6pt; border-bottom: 0.3mm solid var(--line); }
+  .check li::before { content: ""; position: absolute; left: 0; top: 3.9mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--neon); box-shadow: 0 0 2.5mm rgba(0,230,0,.6); }
+  .check.x li::before { background: transparent; border: 0.4mm solid rgba(255,255,255,.3); box-shadow: none; }
+  .card .price, .price { font-family: Unbounded, sans-serif; font-weight: 900; font-size: 30pt; line-height: 1; color: var(--ink); }
+  .pill { display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--void); background: var(--neon); border-radius: 20mm; padding: 1mm 3mm; }
+
+  /* Portada */
+  .cover { padding: 0; }
+  .cover .bg { position: absolute; inset: 0; background: var(--void) url(../fuente/cover-bg.jpg) center / cover no-repeat; }
+  .cover .content { position: relative; height: 100%; display: flex; flex-direction: column; padding: 20mm 18mm 16mm; }
+  .cover .brand { display: flex; align-items: center; gap: 4mm; }
+  .cover .brand img { width: 30mm; }
+  .cover .by { margin-left: auto; text-align: right; font-size: 8pt; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--muted); }
+  .cover .by b { display: block; font-family: Unbounded, sans-serif; color: var(--ink); font-size: 11pt; letter-spacing: 0.5pt; text-transform: none; }
+  .cover h1 { font-size: 36pt; font-weight: 900; text-transform: uppercase; margin-top: 22mm; }
+  .cover h1 .script { display: block; font-size: 34pt; margin-top: 2mm; }
+  .cover .hero { margin-top: auto; border-radius: 5mm; border: 0.4mm solid rgba(0,230,0,.4); width: 100%; height: 92mm; object-fit: cover; object-position: top; }
+  .cover .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 8mm; font-size: 8.5pt; color: var(--muted); }
+  .cover .meta b { display: block; color: var(--ink); font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<div class="page cover">
+  <div class="bg"></div>
+  <div class="content">
+    <div class="brand">
+      <img src="../fuente/logo.png" alt="Alien Ice Cocktails" />
+      <div class="by">Propuesta preparada por<b>Vórtice Digital</b>vorticedigital.site</div>
+    </div>
+    <h1>Tu propia app<br />de pedidos<span class="script">abducida por Alien</span></h1>
+    <p class="lead" style="margin-top:7mm">Una plataforma con la marca Alien para recibir pedidos a domicilio, para recoger y desde la mesa por QR, sin pagar comisión por cada pedido.</p>
+    <img class="hero" src="../fuente/hero.jpg" alt="Página de inicio de la plataforma" />
+    <div class="meta">
+      <div><b>Para</b>Alien Ice Cocktails · Niquía, Bello</div>
+      <div><b>Fecha</b>Noviembre de 2026</div>
+      <div><b>Vigencia</b>30 días</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 · LA OPORTUNIDAD -->
+<div class="page">
+  <span class="eyebrow">La oportunidad</span>
+  <h2>Hoy cada pedido<br />depende de un <span class="neon">chat</span></h2>
+  <p class="lead" style="margin-top:6mm">Los pedidos llegan por WhatsApp o con el mesero. Funciona, pero en las noches de más movimiento eso se convierte en mensajes sin responder, pedidos mal anotados y clientes esperando.</p>
+  <div class="grid2" style="margin-top:8mm">
+    <div class="card"><div class="in"><span class="num">01</span><h4 style="margin-top:2mm">Tiempo de la barra</h4><p>Alguien tiene que leer, preguntar sabor, tamaño, toppings y dirección, calcular el total y pasarlo a la barra. Uno por uno.</p></div></div>
+    <div class="card"><div class="in"><span class="num">02</span><h4 style="margin-top:2mm">Errores y reclamos</h4><p>Un topping que no se anotó, un precio mal sumado o un domicilio a una zona que no cubren. Cada error cuesta plata y paciencia.</p></div></div>
+    <div class="card"><div class="in"><span class="num">03</span><h4 style="margin-top:2mm">Mesas esperando</h4><p>En el local, el cliente espera a que el mesero pase para pedir otra ronda. Pedidos que se pierden porque nadie los tomó a tiempo.</p></div></div>
+    <div class="card"><div class="in"><span class="num">04</span><h4 style="margin-top:2mm">Comisiones de las apps</h4><p>Las apps de domicilios suelen cobrar entre el 15% y el 30% de cada pedido, ponen su marca por encima de la tuya y se quedan con los datos de tus clientes.</p></div></div>
+  </div>
+  <div class="card" style="margin-top:8mm"><div class="in" style="display:flex;gap:6mm;align-items:center">
+    <span style="font-family:Unbounded;font-weight:900;font-size:26pt" class="neon">0%</span>
+    <p style="font-size:10.5pt;color:var(--ink)">Con una plataforma propia, <b>cada peso del pedido se queda en el negocio</b>, el cliente pide en segundos desde su celular y la barra recibe todo ordenado, con los precios calculados y sin errores de digitación.</p>
+  </div></div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 3 · LA SOLUCIÓN -->
+<div class="page">
+  <span class="eyebrow">La solución</span>
+  <h2>Una plataforma,<br />tres formas de pedir</h2>
+  <p class="lead" style="margin-top:6mm">La página ya está construida y funcionando con la carta real de Alien. Así queda para el cliente y para la barra:</p>
+  <div class="grid3" style="margin-top:7mm">
+    <div class="card"><div class="in"><span class="num">A DOMICILIO</span><h4 style="margin-top:3mm">Llega a tu casa</h4><p>El cliente elige su barrio y la página calcula sola el envío y el pedido mínimo de esa zona.</p></div></div>
+    <div class="card"><div class="in"><span class="num">PARA RECOGER</span><h4 style="margin-top:3mm">Listo al llegar</h4><p>Pide antes de salir y lo recoge en la barra sin hacer fila, con el tiempo estimado a la vista.</p></div></div>
+    <div class="card"><div class="in"><span class="num">MESA CON QR</span><h4 style="margin-top:3mm">Sin esperar al mesero</h4><p>Cada mesa tiene su QR. El cliente lo escanea, pide la siguiente ronda y la barra sabe a qué mesa va.</p></div></div>
+  </div>
+  <h3 style="margin-top:8mm">Cómo viaja un pedido</h3>
+  <table class="tight" style="margin-top:2mm">
+    <tr><th style="width:10%">Paso</th><th>Qué pasa</th></tr>
+    <tr><td class="neon"><b>1</b></td><td><b>El cliente arma su pedido</b>: elige sabor, tamaño, sus 3 toppings gratis y jeringas, y ve el precio en vivo.</td></tr>
+    <tr><td class="neon"><b>2</b></td><td><b>Confirma en una sola pantalla</b>: efectivo, Nequi o Daviplata. El precio final siempre lo calcula la tienda, nunca el celular.</td></tr>
+    <tr><td class="neon"><b>3</b></td><td><b>La barra lo recibe al instante</b> en una tablet, con sonido, y con un toque lo pasa a "Preparando".</td></tr>
+    <tr><td class="neon"><b>4</b></td><td><b>El cliente ve el estado en vivo</b>: Recibido, Preparando, Listo, En camino y Entregado, sin llamar a preguntar.</td></tr>
+  </table>
+  <div class="card" style="margin-top:6mm"><div class="in" style="padding:5mm 6mm"><p style="color:var(--ink)"><b>Incluye además:</b> verificación de edad (+18), avisos legales de alcohol y tratamiento de datos, botón de WhatsApp siempre visible, promoción 2x1 de los miércoles automática y protección contra pedidos falsos.</p></div></div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 4 · PARA TUS CLIENTES -->
+<div class="page">
+  <span class="eyebrow">Para tus clientes</span>
+  <h2>Pedir se vuelve<br />parte de la <span class="script" style="font-size:28pt">experiencia</span></h2>
+  <p class="lead" style="margin-top:5mm">Diseño de discoteca neón con el alien del logo en 3D, el vaso real de Alien que el cliente arma a su gusto y un pago claro, sin pasos de más.</p>
+  <div class="grid2" style="margin-top:6mm">
+    <div><img class="shot" src="../fuente/studio.jpg" style="height:72mm;object-fit:contain;background:#050b0a" alt="Configurador 3D" /><p class="cap">Configurador: el vaso 3D cambia de color, tamaño y recibe los toppings.</p></div>
+    <div><img class="shot" src="../fuente/checkout.jpg" style="height:72mm" alt="Checkout" /><p class="cap">Pago por pasos: domicilio o recoger, datos y forma de pago.</p></div>
+    <div><img class="shot" src="../fuente/drawer.jpg" style="height:72mm" alt="Panel del carrito" /><p class="cap">Carrito a un toque, desde cualquier página.</p></div>
+    <div><img class="shot" src="../fuente/tracking.jpg" style="height:72mm" alt="Seguimiento" /><p class="cap">Seguimiento en vivo del pedido.</p></div>
+  </div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 5 · PARA EL NEGOCIO -->
+<div class="page">
+  <span class="eyebrow">Para el negocio</span>
+  <h2>La barra y el panel,<br />en tus manos</h2>
+  <div class="grid2" style="margin-top:7mm;align-items:start">
+    <div>
+      <img class="shot" src="../fuente/board.jpg" style="height:62mm" alt="Tablero de la barra" />
+      <p class="cap">Barra en tablet: pedidos por columnas, tiempo de espera, mesa y acciones de un toque.</p>
+    </div>
+    <div>
+      <img class="shot" src="../fuente/panel.jpg" style="height:62mm" alt="Panel de administración" />
+      <p class="cap">Panel: ventas del día, pedidos en curso y accesos rápidos.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:6mm">
+    <ul class="check">
+      <li><b>Sonido</b> cuando entra un pedido y pantalla siempre encendida.</li>
+      <li><b>Agotados</b> con un toque: desaparecen de la carta al instante.</li>
+      <li><b>Cada empleado entra con su PIN</b> y queda registrado quién movió cada pedido.</li>
+      <li><b>Comprobantes</b> de Nequi y Daviplata a la vista para verificarlos.</li>
+    </ul>
+    <ul class="check">
+      <li><b>Carta editable</b>: precios, tamaños, sabores y toppings sin llamar a nadie.</li>
+      <li><b>Horario, cierres</b> y zonas de domicilio con su costo.</li>
+      <li><b>QR de las mesas</b> listos para imprimir; si uno se pierde, se anula.</li>
+      <li><b>Pausar pedidos</b> de la web cuando la barra esté a reventar.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 6 · PROPIA VS APPS -->
+<div class="page">
+  <span class="eyebrow">¿Por qué una plataforma propia?</span>
+  <h2>Tu marca, tus clientes,<br /><span class="neon">tu plata</span></h2>
+  <table style="margin-top:9mm">
+    <tr><th style="width:36%"></th><th style="width:32%">Plataforma propia Alien</th><th>Apps de domicilios</th></tr>
+    <tr><td>Comisión por pedido</td><td class="yes">0%</td><td class="no">Suele ser 15% – 30%</td></tr>
+    <tr><td>Pedidos desde la mesa con QR</td><td class="yes">Sí</td><td class="no">No</td></tr>
+    <tr><td>Marca y diseño</td><td class="yes">100% Alien, con experiencia 3D</td><td class="no">La de la app, junto a la competencia</td></tr>
+    <tr><td>Datos de los clientes</td><td class="yes">Del negocio</td><td class="no">De la app</td></tr>
+    <tr><td>Precios y promociones</td><td class="yes">Los pones tú (2x1, combos)</td><td class="no">Con reglas de la app</td></tr>
+    <tr><td>Configurador del granizado</td><td class="yes">Sabor, tamaño, toppings, jeringas</td><td class="no">Opciones limitadas</td></tr>
+  </table>
+  <div class="card" style="margin-top:10mm"><div class="in">
+    <h3>Un ejemplo para hacer cuentas</h3>
+    <p style="margin-top:3mm">Si la web vende <b>$8.000.000 al mes</b> (unos 320 pedidos de $25.000), una comisión del 20% serían <b>$1.600.000 cada mes</b> que se irían en comisiones. Con la plataforma propia ese dinero se queda en el negocio: en pocos meses la inversión se paga sola.</p>
+    <p class="muted" style="font-size:8pt;margin:0">Ejemplo ilustrativo; las comisiones reales dependen de cada app y su plan. La plataforma propia puede convivir con las apps mientras los clientes se pasan a pedir directo.</p>
+  </div></div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 7 · QUÉ INCLUYE -->
+<div class="page">
+  <span class="eyebrow">Qué incluye</span>
+  <h2>Todo listo<br />para despegar</h2>
+  <div class="grid2" style="margin-top:8mm;align-items:start">
+    <div>
+      <h3 style="margin-bottom:3mm">Incluido</h3>
+      <ul class="check">
+        <li>Sitio web con la marca Alien: inicio 3D, carta completa y configurador.</li>
+        <li>Carrito, pago por pasos y seguimiento en vivo.</li>
+        <li>Domicilio por zonas, recoger y pedidos por QR en cada mesa.</li>
+        <li>Pagos en efectivo, Nequi y Daviplata con comprobante.</li>
+        <li>Barra en tablet con sonido y PIN por empleado.</li>
+        <li>Panel de administración completo.</li>
+        <li>Reportes de ventas por día, productos más vendidos y horas pico.</li>
+        <li>Carga de la carta real, horarios, zonas y QR impresos de las mesas.</li>
+        <li>Publicación en servidor propio con dominio, candado de seguridad y copias diarias.</li>
+        <li>Capacitación a la barra y manual en español.</li>
+        <li>1 mes de garantía para corregir cualquier falla.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:3mm">No incluido (se cotiza aparte)</h3>
+      <ul class="check x">
+        <li>Pago con tarjeta en línea (Wompi): la plataforma ya está preparada para agregarlo.</li>
+        <li>App en tiendas (Play Store / App Store); la web funciona en cualquier celular.</li>
+        <li>Fotografía profesional de productos.</li>
+        <li>Pauta en redes sociales.</li>
+        <li>Impresora de comandas.</li>
+      </ul>
+      <div class="card" style="margin-top:8mm"><div class="in">
+        <h4>Lo que no hay que comprar</h4>
+        <p>Ni licencias mensuales por usuario ni comisiones. El negocio es dueño de su dominio, su servidor y sus datos.</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 8 · INVERSIÓN -->
+<div class="page">
+  <span class="eyebrow">Inversión</span>
+  <h2>Cuánto cuesta</h2>
+  <div class="grid2" style="margin-top:8mm;align-items:stretch">
+    <div class="card"><div class="in" style="background:linear-gradient(to bottom,#0a1f14,#06110d)">
+      <span class="pill">Pago único</span>
+      <h3 style="margin-top:5mm">Desarrollo e instalación</h3>
+      <p class="price" style="margin-top:4mm">$7.500.000</p>
+      <p class="muted" style="font-size:8.5pt;margin-top:1.5mm">COP · todo lo de la página anterior</p>
+      <table style="margin-top:4mm;font-size:8.8pt">
+        <tr><td style="padding-left:0">50% al aprobar la propuesta</td><td style="text-align:right">$3.750.000</td></tr>
+        <tr><td style="padding-left:0;border:0">50% el día del lanzamiento</td><td style="text-align:right;border:0">$3.750.000</td></tr>
+      </table>
+    </div></div>
+    <div class="card"><div class="in">
+      <span class="pill" style="background:var(--pink);color:#fff">Opcional · mensual</span>
+      <h3 style="margin-top:5mm">Plan de soporte</h3>
+      <p class="price" style="margin-top:4mm">$190.000</p>
+      <p class="muted" style="font-size:8.5pt;margin-top:1.5mm">COP al mes · desde el segundo mes</p>
+      <ul class="check" style="margin-top:3mm">
+        <li style="font-size:8.6pt">Servidor administrado, vigilado y actualizado.</li>
+        <li style="font-size:8.6pt">Copias de seguridad diarias de pedidos y datos.</li>
+        <li style="font-size:8.6pt">Hasta 2 horas al mes de cambios (promos, textos, fotos).</li>
+        <li style="font-size:8.6pt">Soporte por WhatsApp y atención urgente si la página se cae.</li>
+      </ul>
+    </div></div>
+  </div>
+  <h3 style="margin-top:9mm">Costos de operación (los paga el negocio, a su nombre)</h3>
+  <table style="margin-top:3mm">
+    <tr><th>Concepto</th><th>Costo</th><th>Nota</th></tr>
+    <tr><td>Servidor (VPS Hostinger KVM 2, 2 años)</td><td>$669.600</td><td>Equivale a $27.900 al mes</td></tr>
+    <tr><td>Dominio .com (1 año)</td><td>~$60.000</td><td>Ej. aliencocktails.com</td></tr>
+    <tr><td>Base de datos, protección y copias</td><td>$0</td><td>Planes gratuitos al inicio (Supabase y Cloudflare)</td></tr>
+    <tr><td><b>Total para arrancar</b></td><td><b>~$730.000</b></td><td>Cubre los primeros 2 años de servidor</td></tr>
+  </table>
+  <p class="muted" style="font-size:8pt;margin-top:3mm">Cuando el volumen de pedidos crezca se recomienda la base de datos en plan Pro (~US$25 al mes) por sus copias de seguridad propias. Precios de terceros a noviembre de 2026; pueden cambiar.</p>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 9 · ARRANQUE -->
+<div class="page">
+  <span class="eyebrow">Cómo arrancamos</span>
+  <h2>De la aprobación<br />al lanzamiento</h2>
+  <table style="margin-top:9mm">
+    <tr><th style="width:20%">Cuándo</th><th>Qué se hace</th></tr>
+    <tr><td class="neon"><b>Semana 1</b></td><td><b>Datos reales y montaje.</b> Cargamos horario, zonas y costos de domicilio, toppings, cuentas de Nequi/Daviplata y mesas. Publicamos en el servidor con el dominio del negocio.</td></tr>
+    <tr><td class="neon"><b>Semana 2</b></td><td><b>Prueba interna.</b> El equipo hace pedidos reales, la barra los atiende en la tablet y ajustamos lo que haga falta. Imprimimos los QR de las mesas y capacitamos a la barra.</td></tr>
+    <tr><td class="neon"><b>Semana 3</b></td><td><b>Lanzamiento.</b> Se anuncia en Instagram y WhatsApp, y los QR se ponen en las mesas. Acompañamiento durante el primer fin de semana.</td></tr>
+  </table>
+  <h3 style="margin-top:10mm">Lo que necesitamos del negocio</h3>
+  <div class="grid2" style="margin-top:4mm">
+    <ul class="check">
+      <li>Horario de atención real.</li>
+      <li>Barrios a los que llegan y costo de cada zona.</li>
+      <li>Lista de toppings y precio del topping extra.</li>
+    </ul>
+    <ul class="check">
+      <li>Números de Nequi y Daviplata.</li>
+      <li>Cantidad de mesas.</li>
+      <li>Una tablet para la barra y el nombre del dominio que les guste.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:9mm"><div class="in">
+    <p style="color:var(--ink);margin:0"><b>Sin sorpresas:</b> el código queda a nombre del negocio, el servidor y el dominio se compran a su nombre y la carta se puede actualizar desde el panel sin depender de nosotros.</p>
+  </div></div>
+  <div class="foot"><span>Vórtice Digital</span><span>Propuesta · Alien Ice Cocktails</span></div>
+</div>
+
+<!-- 10 · SIGUIENTE PASO -->
+<div class="page" style="justify-content:center">
+  <img src="../fuente/logo.png" alt="" style="width:46mm" />
+  <h2 style="margin-top:12mm;font-size:30pt">¿Listos para<br />el <span class="script" style="font-size:36pt">despegue?</span></h2>
+  <p class="lead" style="margin-top:7mm">Les mostramos la plataforma funcionando con su carta, en el celular, en la reunión. Si les gusta, con la aprobación arrancamos la semana siguiente y en unas tres semanas los clientes de Alien ya estarán pidiendo directo.</p>
+  <div class="card" style="margin-top:12mm;max-width:130mm"><div class="in">
+    <span class="num">PROPUESTA DE</span>
+    <p style="font-family:Unbounded;font-size:16pt;font-weight:900;margin:2mm 0 1mm">Vórtice Digital</p>
+    <p class="neon" style="font-size:11pt;font-weight:700;margin:0">vorticedigital.site</p>
+  </div></div>
+  <p class="muted" style="font-size:8pt;margin-top:auto">Propuesta válida por 30 días a partir de noviembre de 2026. Valores en pesos colombianos.</p>
+</div>
+
+</body>
+</html>

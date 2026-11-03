@@ -18,7 +18,8 @@
     "db:seed": "node --env-file=.env.local scripts/run-sql.mjs supabase/seed.sql",
     "render:cups": "node --env-file=.env.local scripts/render-cups.mjs",
     "admin:create": "node --env-file=.env.local scripts/create-admin.mjs",
-    "docs:pdf": "node scripts/render-docs.mjs"
+    "docs:pdf": "node scripts/render-docs.mjs documentacion",
+    "propuesta:pdf": "node scripts/render-docs.mjs propuesta"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",

@@ -289,7 +289,7 @@ supabase/
 ├── migrations/     SQL versionado (esquema y create_order)
 └── seed.sql        Carta real del negocio
 e2e/                Pruebas de punta a punta con Playwright
-docs/               Esta documentación: fuente HTML (docs/fuente) y PDF</pre>
+docs/               Documentación técnica (docs/fuente) y propuesta comercial (docs/propuesta), con sus PDF</pre>
   <h3>Convenciones de cada dominio</h3>
   <table>
     <tr><th style="width:26%">Archivo</th><th>Responsabilidad</th></tr>
@@ -585,11 +585,11 @@ total de línea  = precio unitario × cantidad</pre>
     <tr><td>Movimiento con masa</td><td>Transiciones con curva <code>cubic-bezier(0.32, 0.72, 0, 1)</code>, entradas escalonadas que suben y aparecen, y panel lateral que entra deslizándose. Solo se animan <code>transform</code> y <code>opacity</code>.</td></tr>
     <tr><td>Más allá del granizado</td><td>La marca vende cócteles, shots, chelas, botellas y más: el carrito vacío muestra la carta entera en mosaico y los productos sin vaso usan el ícono de su categoría.</td></tr>
   </table>
-  <div class="grid2">
+  <div class="grid3">
     <figure><img src="checkout.jpg" alt="Checkout por pasos" /><figcaption>Checkout por pasos con tarjetas de elección y resumen fijo.</figcaption></figure>
-    <figure><img src="empty-cart.jpg" alt="Carrito vacío con la carta en mosaico" /><figcaption>Carrito vacío: titular editorial y la carta en mosaico por categorías.</figcaption></figure>
+    <figure><img src="empty-cart.jpg" alt="Carrito vacío con la carta en mosaico" /><figcaption>Carrito vacío: la carta en mosaico por categorías.</figcaption></figure>
+    <figure><img src="drawer.jpg" alt="Panel lateral del carrito" /><figcaption>Panel lateral: cantidades, total y "Vaciar pedido".</figcaption></figure>
   </div>
-  <figure><img src="drawer.jpg" alt="Panel lateral del carrito" style="max-height:85mm;width:auto;margin:0 auto" /><figcaption>Panel lateral del pedido: cantidades, quitar, total, "Continuar al pago" y "Vaciar pedido" con confirmación.</figcaption></figure>
 </section>
 
 <!-- ═══════════ 14 ═══════════ -->
@@ -667,6 +667,7 @@ npm run db:push       # aplica migraciones a Supabase
 npm run db:seed       # carga la carta real
 npm run render:cups   # genera las fotos del vaso por sabor
 npm run docs:pdf      # regenera este PDF desde docs/fuente
+npm run propuesta:pdf # regenera la propuesta comercial desde docs/propuesta
 $env:ADMIN_PASSWORD="clave"; npm run admin:create -- correo@ejemplo.com "Nombre"</pre>
   <h3>Ambientes</h3>
   <ul>
@@ -786,7 +787,7 @@ $env:ADMIN_PASSWORD="clave"; npm run admin:create -- correo@ejemplo.com "Nombre"
     <tr><td>Datos</td><td>Dirección de la sede Niquía, Instagram @alien.cocktails y "narguile" (antes "nargila") en la carta, los términos y la dirección del producto.</td></tr>
     <tr><td>Calidad</td><td>En verde las 78 pruebas unitarias (3 nuevas) y las 6 E2E; la prueba de la barra ahora espera a que cargue la elección de personal antes de digitar el PIN.</td></tr>
     <tr><td>Hospedaje</td><td>VPS + Supabase con copias diarias propias y su presupuesto (sección 17). El código quedó sin supuestos de Vercel: <code>APP_ENV</code> para producción (3 pruebas nuevas) e IP real desde <code>cf-connecting-ip</code>.</td></tr>
-    <tr><td>Documentación</td><td>La fuente del PDF vive en el repositorio (<code>docs/fuente</code>), se regenera con <code>npm run docs:pdf</code> y se actualiza con cada cambio importante.</td></tr>
+    <tr><td>Documentación</td><td>La fuente del PDF vive en el repositorio (<code>docs/fuente</code>), se regenera con <code>npm run docs:pdf</code> y se actualiza con cada cambio importante. Propuesta comercial de Vórtice Digital para el negocio en <code>docs/propuesta</code> (<code>npm run propuesta:pdf</code>).</td></tr>
   </table>
 </section>
 
